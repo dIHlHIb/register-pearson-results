@@ -1,0 +1,28 @@
+{
+  "dense": {
+    "profiles": 2439,
+    "window_tests": 30124,
+    "independent_dot_products": 5879
+  },
+  "packet_offsets": 6279,
+  "ov": {
+    "instances": 35,
+    "pairs": 184,
+    "example_text": 5119744,
+    "example_pattern": 5105920,
+    "example_starts": [
+      0,
+      7680,
+      9216,
+      10752,
+      12288
+    ]
+  },
+  "three": 10,
+  "trillion": [
+    [
+      0,
+      998999999999
+    ]
+  ]
+}

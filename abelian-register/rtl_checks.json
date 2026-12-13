@@ -1,0 +1,489 @@
+{
+  "source": "adder_tree.v",
+  "source_sha256": "b7e84c7d60c00dad57697700164c8291d34c8df860e39aff99dbac3c0aa450a4",
+  "passes": "read_verilog adder_tree.v; hierarchy -top TOP; proc; flatten; write_json raw.json",
+  "coverage": "all 2^2048 binary input words, combinational elaboration before LUT mapping",
+  "variants": {
+    "exact256": {
+      "input_bytes": 256,
+      "leaf_input_values_each": 256,
+      "leaf_checks": 65536,
+      "gain": 1,
+      "output_offset": 0,
+      "initial_lanes": 256,
+      "initial_cap": 255,
+      "remaining_cap": 255,
+      "unshared_adders": 255,
+      "sum_bits": 16,
+      "levels": [
+        {
+          "depth": 1,
+          "adders": 128,
+          "widths": [
+            16
+          ],
+          "maximum_subtree_sum": 510
+        },
+        {
+          "depth": 2,
+          "adders": 64,
+          "widths": [
+            16
+          ],
+          "maximum_subtree_sum": 1020
+        },
+        {
+          "depth": 3,
+          "adders": 32,
+          "widths": [
+            16
+          ],
+          "maximum_subtree_sum": 2040
+        },
+        {
+          "depth": 4,
+          "adders": 16,
+          "widths": [
+            16
+          ],
+          "maximum_subtree_sum": 4080
+        },
+        {
+          "depth": 5,
+          "adders": 8,
+          "widths": [
+            16
+          ],
+          "maximum_subtree_sum": 8160
+        },
+        {
+          "depth": 6,
+          "adders": 4,
+          "widths": [
+            16
+          ],
+          "maximum_subtree_sum": 16320
+        },
+        {
+          "depth": 7,
+          "adders": 2,
+          "widths": [
+            16
+          ],
+          "maximum_subtree_sum": 32640
+        },
+        {
+          "depth": 8,
+          "adders": 1,
+          "widths": [
+            16
+          ],
+          "maximum_subtree_sum": 65280
+        }
+      ],
+      "reachable_sum_range": [
+        0,
+        65280
+      ],
+      "decoder_values_checked": 65281,
+      "report_range": [
+        0,
+        65280
+      ],
+      "exact_report_minus_input_sum_range": [
+        0,
+        0
+      ],
+      "worst_absolute_error": 0,
+      "operators": {
+        "$add": 256
+      }
+    },
+    "shift255": {
+      "input_bytes": 256,
+      "leaf_input_values_each": 256,
+      "leaf_checks": 65536,
+      "gain": 32,
+      "output_offset": 4080,
+      "initial_lanes": 255,
+      "initial_cap": 7,
+      "remaining_cap": 0,
+      "unshared_adders": 255,
+      "sum_bits": 11,
+      "levels": [
+        {
+          "depth": 1,
+          "adders": 128,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 14
+        },
+        {
+          "depth": 2,
+          "adders": 64,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 28
+        },
+        {
+          "depth": 3,
+          "adders": 32,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 56
+        },
+        {
+          "depth": 4,
+          "adders": 16,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 112
+        },
+        {
+          "depth": 5,
+          "adders": 8,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 224
+        },
+        {
+          "depth": 6,
+          "adders": 4,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 448
+        },
+        {
+          "depth": 7,
+          "adders": 2,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 896
+        },
+        {
+          "depth": 8,
+          "adders": 1,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 1785
+        }
+      ],
+      "reachable_sum_range": [
+        0,
+        1785
+      ],
+      "decoder_values_checked": 1786,
+      "report_range": [
+        4080,
+        61200
+      ],
+      "exact_report_minus_input_sum_range": [
+        -4080,
+        4080
+      ],
+      "worst_absolute_error": 4080,
+      "operators": {
+        "$add": 256
+      }
+    },
+    "shift256": {
+      "input_bytes": 256,
+      "leaf_input_values_each": 256,
+      "leaf_checks": 65536,
+      "gain": 32,
+      "output_offset": 3968,
+      "initial_lanes": 256,
+      "initial_cap": 7,
+      "remaining_cap": 7,
+      "unshared_adders": 255,
+      "sum_bits": 11,
+      "levels": [
+        {
+          "depth": 1,
+          "adders": 128,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 14
+        },
+        {
+          "depth": 2,
+          "adders": 64,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 28
+        },
+        {
+          "depth": 3,
+          "adders": 32,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 56
+        },
+        {
+          "depth": 4,
+          "adders": 16,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 112
+        },
+        {
+          "depth": 5,
+          "adders": 8,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 224
+        },
+        {
+          "depth": 6,
+          "adders": 4,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 448
+        },
+        {
+          "depth": 7,
+          "adders": 2,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 896
+        },
+        {
+          "depth": 8,
+          "adders": 1,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 1792
+        }
+      ],
+      "reachable_sum_range": [
+        0,
+        1792
+      ],
+      "decoder_values_checked": 1793,
+      "report_range": [
+        3968,
+        61312
+      ],
+      "exact_report_minus_input_sum_range": [
+        -3968,
+        3968
+      ],
+      "worst_absolute_error": 3968,
+      "operators": {
+        "$add": 256
+      }
+    },
+    "clip29": {
+      "input_bytes": 256,
+      "leaf_input_values_each": 256,
+      "leaf_checks": 65536,
+      "gain": 29,
+      "output_offset": 3596,
+      "initial_lanes": 255,
+      "initial_cap": 8,
+      "remaining_cap": 7,
+      "unshared_adders": 255,
+      "sum_bits": 11,
+      "levels": [
+        {
+          "depth": 1,
+          "adders": 128,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 16
+        },
+        {
+          "depth": 2,
+          "adders": 64,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 32
+        },
+        {
+          "depth": 3,
+          "adders": 32,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 64
+        },
+        {
+          "depth": 4,
+          "adders": 16,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 128
+        },
+        {
+          "depth": 5,
+          "adders": 8,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 256
+        },
+        {
+          "depth": 6,
+          "adders": 4,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 512
+        },
+        {
+          "depth": 7,
+          "adders": 2,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 1024
+        },
+        {
+          "depth": 8,
+          "adders": 1,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 2047
+        }
+      ],
+      "reachable_sum_range": [
+        0,
+        2047
+      ],
+      "decoder_values_checked": 2048,
+      "report_range": [
+        3596,
+        62959
+      ],
+      "exact_report_minus_input_sum_range": [
+        -3596,
+        3596
+      ],
+      "worst_absolute_error": 3596,
+      "operators": {
+        "$add": 256,
+        "$lt": 2048,
+        "$mul": 1,
+        "$mux": 2047
+      }
+    },
+    "clip32": {
+      "input_bytes": 256,
+      "leaf_input_values_each": 256,
+      "leaf_checks": 65536,
+      "gain": 32,
+      "output_offset": 4096,
+      "initial_lanes": 248,
+      "initial_cap": 7,
+      "remaining_cap": 6,
+      "unshared_adders": 255,
+      "sum_bits": 11,
+      "levels": [
+        {
+          "depth": 1,
+          "adders": 128,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 14
+        },
+        {
+          "depth": 2,
+          "adders": 64,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 28
+        },
+        {
+          "depth": 3,
+          "adders": 32,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 56
+        },
+        {
+          "depth": 4,
+          "adders": 16,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 112
+        },
+        {
+          "depth": 5,
+          "adders": 8,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 224
+        },
+        {
+          "depth": 6,
+          "adders": 4,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 448
+        },
+        {
+          "depth": 7,
+          "adders": 2,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 896
+        },
+        {
+          "depth": 8,
+          "adders": 1,
+          "widths": [
+            11
+          ],
+          "maximum_subtree_sum": 1784
+        }
+      ],
+      "reachable_sum_range": [
+        0,
+        1784
+      ],
+      "decoder_values_checked": 1785,
+      "report_range": [
+        4096,
+        61184
+      ],
+      "exact_report_minus_input_sum_range": [
+        -4096,
+        4096
+      ],
+      "worst_absolute_error": 4096,
+      "operators": {
+        "$add": 256,
+        "$and": 16,
+        "$not": 8
+      }
+    }
+  },
+  "yosys_creator": "Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)"
+}

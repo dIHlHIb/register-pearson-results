@@ -1,0 +1,32 @@
+{
+  "exact256": {
+    "lut4_count": 4579,
+    "lut_depth": 20,
+    "cases": 1300,
+    "largest_observed_error": 0
+  },
+  "shift256": {
+    "lut4_count": 1807,
+    "lut_depth": 17,
+    "cases": 1300,
+    "largest_observed_error": 3968
+  },
+  "shift255": {
+    "lut4_count": 1795,
+    "lut_depth": 17,
+    "cases": 1300,
+    "largest_observed_error": 4080
+  },
+  "clip29": {
+    "lut4_count": 9048,
+    "lut_depth": 26,
+    "cases": 1300,
+    "largest_observed_error": 3596
+  },
+  "clip32": {
+    "lut4_count": 1740,
+    "lut_depth": 17,
+    "cases": 1300,
+    "largest_observed_error": 4096
+  }
+}

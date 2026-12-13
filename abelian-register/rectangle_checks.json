@@ -1,0 +1,78 @@
+{
+  "small_budgets": 22165,
+  "integer_gains": 354640,
+  "byte_budgets": 257,
+  "affine_examples": [
+    {
+      "M": 1793,
+      "D": 3968,
+      "step": 32,
+      "cap": 7,
+      "larger": 0
+    },
+    {
+      "M": 1824,
+      "D": 3968,
+      "step": 32,
+      "cap": 7,
+      "larger": 31
+    },
+    {
+      "M": 1874,
+      "D": 3968,
+      "step": 32,
+      "cap": 7,
+      "larger": 81
+    },
+    {
+      "M": 1879,
+      "D": 3968,
+      "step": 32,
+      "cap": 7,
+      "larger": 86
+    },
+    {
+      "M": 1880,
+      "D": 3968,
+      "step": 32,
+      "cap": 7,
+      "larger": 87
+    },
+    {
+      "M": 1881,
+      "D": 3968,
+      "step": 32,
+      "cap": 7,
+      "larger": 88
+    },
+    {
+      "M": 2017,
+      "D": 3968,
+      "step": 29,
+      "cap": 7,
+      "larger": 224
+    },
+    {
+      "M": 2018,
+      "D": 3956,
+      "step": 29,
+      "cap": 7,
+      "larger": 225
+    },
+    {
+      "M": 2048,
+      "D": 3596,
+      "step": 29,
+      "cap": 7,
+      "larger": 255
+    },
+    {
+      "M": 2049,
+      "D": 3584,
+      "step": 29,
+      "cap": 8,
+      "larger": 0
+    }
+  ],
+  "exclusions_at_D3967": 88
+}

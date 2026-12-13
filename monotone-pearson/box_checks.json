@@ -1,0 +1,22 @@
+{
+  "accepted_hash": 19851,
+  "atom_positions": 17437,
+  "calls": 210,
+  "certified": 189,
+  "direct_pairs": 0,
+  "dual": 337,
+  "full_windows": 6248,
+  "hashed": 57306,
+  "inexact_centers": 432,
+  "leaves": 24741,
+  "long_certified": 92,
+  "long_checks": 100,
+  "nonzero_errors": 6693,
+  "packets": 37229,
+  "production_certified": 63,
+  "production_checks": 70,
+  "products": 892088,
+  "retries": 610710,
+  "text": 182,
+  "visited": 96297
+}

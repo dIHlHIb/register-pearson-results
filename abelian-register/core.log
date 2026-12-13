@@ -1,0 +1,371 @@
+phase tests reproduced
+interval and affine tests reproduced
+Checking Counting.lean
+'Counting.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counting.union_bound' depends on axioms: [propext, Quot.sound]
+'Counting.single_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counting.message_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniqueSum.lean
+'UniqueSum.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueSum.inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueSum.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueSum.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueSum.scherk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegisterBridge.lean
+'RegisterBridge.cyclicGroup' depends on axioms: [propext, Quot.sound]
+'RegisterBridge.card_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterBridge.groupOfPositive' depends on axioms: [propext, Quot.sound]
+'RegisterBridge.list_sum_val' depends on axioms: [propext]
+'RegisterBridge.accum_val' depends on axioms: [propext]
+'RegisterBridge.accum_no_wrap' depends on axioms: [propext]
+Checking RegisterLower.lean
+'RegisterLower.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLower.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DetUpper.lean
+'DetUpper.floor_protocol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DetUpper.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DetUpper.cyclic_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DetUpper.padded_protocol' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Register.lean
+'Register.implements' depends on axioms: [propext, Quot.sound]
+'Register.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Register.exactSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Register.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Register.threeBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Register.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Register.bitWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegisterSharp.lean
+'RegisterSharp.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterSharp.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwoBit.lean
+'TwoBit.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBit.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBit.hardware' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Shift.lean
+'Shift.levels' depends on axioms: [propext, Quot.sound]
+'Shift.round_params' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.hardware' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shift.hardware_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ChipExample.lean
+'ChipExample.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChipExample.eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MaxLoss.lean
+'MaxLoss.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaxLoss.maximize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LossFrontier.lean
+'LossFrontier.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProductBound.lean
+'ProductBound.lowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductBound.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FactorTwo.lean
+'FactorTwo.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OneBit.lean
+'OneBit.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.fineGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneBit.hardware' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OneNecessary.lean
+'OneNecessary.mixedWorks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneNecessary.uniformWorks' depends on axioms: [propext, Quot.sound]
+'OneNecessary.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShiftNecessary.lean
+'ShiftNecessary.ordinaryGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNecessary.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNecessary.shift_lower' depends on axioms: [propext, Quot.sound]
+'ShiftNecessary.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNecessary.arbitrary_decoder' depends on axioms: [propext, Quot.sound]
+Checking ShiftTwo.lean
+'ShiftTwo.hardware' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExactCoarse.lean
+'ExactCoarse.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactCoarse.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactCoarse.hardware' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sharp.lean
+'Sharp.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.anyDecoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridConverse.lean
+'GridConverse.necessary' depends on axioms: [propext, Quot.sound]
+'GridConverse.gridWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ParityFamily.lean
+'ParityFamily.uniformWorks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityFamily.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityFamily.optimalWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityFamily.family' depends on axioms: [propext, Quot.sound]
+Checking InfiniteSharp.lean
+'InfiniteSharp.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteSharp.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfiniteSharp.shiftFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WrapCost.lean
+'WrapCost.sufficient' depends on axioms: [propext, Quot.sound]
+Checking WrapWitness.lean
+'WrapWitness.necessary' depends on axioms: [propext, Quot.sound]
+Checking NoWrap.lean
+'NoWrap.fixed' depends on axioms: [propext, Quot.sound]
+'NoWrap.chooseStep' depends on axioms: [propext, Quot.sound]
+'NoWrap.eliminate' depends on axioms: [propext, Quot.sound]
+'NoWrap.characterize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoWrap.shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ChipFrontier.lean
+'ChipFrontier.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChipFrontier.rectangleRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChipFrontier.shiftWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChipFrontier.shiftParameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChipFrontier.shiftRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChipFrontier.divisionWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChipFrontier.divisionParameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChipFrontier.divisionRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChipFrontier.states4096' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChipFrontier.groupRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChipFrontier.clippedProtocol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChipFrontier.clippedEleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChipFrontier.clipped4096' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AffineLift.lean
+'AffineLift.lift' depends on axioms: [propext, Quot.sound]
+Checking AffineLocal.lean
+'AffineLocal.localBound' depends on axioms: [propext, Quot.sound]
+Checking Balanced.lean
+'Balanced.support' depends on axioms: [propext, Quot.sound]
+'Balanced.attained' depends on axioms: [propext, Quot.sound]
+'Balanced.minimum' depends on axioms: [propext, Quot.sound]
+'Balanced.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AffineOptimal.lean
+'AffineOptimal.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineOptimal.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineOptimal.chip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineOptimal.chip4096' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Slope.lean
+Checking SlopeWitness.lean
+'Slope.labeledWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.rootedWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.fixedWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.valid_perm' depends on axioms: [propext, Quot.sound]
+Checking SlopeLocal.lean
+'Slope.localPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.tightTypes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.tightRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.sampleCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SlopeMatch.lean
+'Slope.safe_perm' does not depend on any axioms
+'Slope.safe_head' does not depend on any axioms
+'Slope.safe_tail' does not depend on any axioms
+'Slope.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SlopeCritical.lean
+'Slope.sharedProgression' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SlopePair.lean
+'Slope.regularPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.localPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.tightTypes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.pairStraight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SlopeSpan.lean
+'Slope.spanCyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.spanBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.denseLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.lowRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SlopeRescue.lean
+'Slope.fullStep' depends on axioms: [propext, Quot.sound]
+'Slope.rescueMany' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.enoughMany' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.rescue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SlopeSelect.lean
+'Slope.manyLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SlopeUpper.lean
+'Slope.clippedMany' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.clippedFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SlopeExact.lean
+'Slope.cyclicNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.noncyclicEleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.exactRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.exactStates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.elevenStates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SlopePeak.lean
+'Slope.peakAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.peakZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SlopeDual.lean
+'Slope.Dual.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Dual.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SlopeCover.lean
+'Slope.Dual.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SevenSelect.lean
+'Slope.Seven.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Seven.lowerSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Seven.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SevenExact.lean
+'Slope.Seven.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Seven.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Seven.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Seven.exactRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Seven.exactStates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Seven.chip4096' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Seven.chip1785' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Corner.lean
+Checking CornerBudget.lean
+'Slope.Corner.largeBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Corner.tests' depends on axioms: [propext, Quot.sound]
+Checking CornerUpper.lean
+'Slope.Corner.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Corner.rectangle' depends on axioms: [propext, Quot.sound]
+Checking CornerPrice.lean
+'Slope.Corner.denseCert' depends on axioms: [propext, Quot.sound]
+'Slope.Corner.stepsCert' depends on axioms: [propext, Quot.sound]
+Checking CornerSelect.lean
+'Slope.Corner.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CornerExact.lean
+'Slope.Corner.atZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Corner.withCharges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Corner.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Corner.exactInBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Corner.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Corner.rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CornerCatalog.lean
+'Slope.Entry.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Entry.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BytePrices.lean
+'Slope.Bytes.valid' depends on axioms: [propext]
+'Slope.Bytes.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Plateau.lean
+Checking PlateauBase.lean
+'Slope.rawCost' depends on axioms: [propext, Quot.sound]
+'Slope.shortWay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PlateauBad.lean
+'Slope.badPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.badShort' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PlateauFull.lean
+'Slope.fullTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.fullPathFromZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.fullPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PlateauCore.lean
+'Slope.fullDominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.allClean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PlateauDecode.lean
+'Slope.forcedDecoder' depends on axioms: [propext, Quot.sound]
+Checking PlateauPrice.lean
+'Slope.tangentStrict' depends on axioms: [propext, Quot.sound]
+'Slope.priceByte' depends on axioms: [propext, Quot.sound]
+Checking PlateauMatch.lean
+'Slope.strictPeel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PlateauExact.lean
+'Slope.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.bytePlateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.chipPlateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PlateauReverse.lean
+'Slope.backFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.frontBad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.pathsJoin' does not depend on any axioms
+Checking PlateauBand.lean
+'_private.PlateauBand.0.Slope.payBack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.belowUniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.twoSided' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ChipRanges.lean
+'Slope.Bytes.lowerBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Bytes.upperBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PhaseTable.lean
+'Slope.phaseTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PhaseLocal.lean
+'Slope.localBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.phaseHead' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PhaseGlobal.lean
+'Slope.phaseAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.phaseRestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PhaseCapacity.lean
+'Slope.phaseCapacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.generatesDistinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.phaseSufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PhaseExact.lean
+'Slope.phaseCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.phaseClassification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.phaseByte' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.chipClassification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PhaseUnique.lean
+'Slope.phaseUnique' depends on axioms: [propext, Quot.sound]
+Checking PhaseDecoder.lean
+'Slope.phaseForcedDecoder' depends on axioms: [propext, Quot.sound]
+Checking PhaseFreedom.lean
+'Slope.phaseDecoderIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReservePrice.lean
+'Slope.Reserve.tariff' does not depend on any axioms
+'Slope.Reserve.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReserveLift.lean
+'Slope.Reserve.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Reserve.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReserveJump.lean
+'Slope.Reserve.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Reserve.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReserveBad.lean
+'Slope.Reserve.bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Reserve.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReservePay.lean
+'Slope.Reserve.endJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Reserve.reversePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Reserve.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReserveFlex.lean
+'Slope.Reserve.shortPay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Reserve.flex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReserveFund.lean
+'Slope.Reserve.gather' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReserveExact.lean
+'Slope.Reserve.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Reserve.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Reserve.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Reserve.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReserveLocal.lean
+'Slope.Reserve.localTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Reserve.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReserveStructure.lean
+'Slope.Reserve.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Reserve.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReservePhase.lean
+'Slope.Reserve.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Reserve.chip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AffineRectangle.lean
+'AffineRectangle.lower' depends on axioms: [propext, Quot.sound]
+'AffineRectangle.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineRectangle.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineRectangle.byte' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReserveLimit.lean
+'Slope.Reserve.noFlexRepricing' depends on axioms: [propext, Quot.sound]
+'Slope.Reserve.ceiling' depends on axioms: [propext, Quot.sound]
+'Slope.Reserve.noRepricing' depends on axioms: [propext, Quot.sound]
+'Slope.Reserve.affineGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Reserve.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Reserve.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReserveCyclic.lean
+'Slope.Reserve.seedLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Reserve.cyclicByte' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IntervalRows.lean
+'IntervalRows.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalRows.neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IntervalPrice.lean
+'IntervalRows.refund' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalRows.saving' depends on axioms: [propext, Quot.sound]
+'IntervalRows.prices' depends on axioms: [propext, Quot.sound]
+Checking IntervalReverse.lean
+'IntervalRows.reverseJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalRows.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalRows.repay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IntervalSplit.lean
+'IntervalRows.priced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IntervalWrap.lean
+'IntervalRows.wrap' depends on axioms: [propext, Quot.sound]
+'IntervalRows.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IntervalExact.lean
+'IntervalRows.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalRows.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalRows.byte' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalRows.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalRows.physical' depends on axioms: [propext, Quot.sound]
+Checking IntervalGroup.lean
+'IntervalRows.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalRows.commonStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+All core proofs compiled. Register data reproduced.

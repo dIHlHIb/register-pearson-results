@@ -1,0 +1,9 @@
+{
+  "charged_edges": 5870,
+  "constant_range": 14,
+  "flat_edges": 1655,
+  "guarded_families": 73,
+  "guarded_intervals": 129532,
+  "long_signals": 231,
+  "signals": 487
+}

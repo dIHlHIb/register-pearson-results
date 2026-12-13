@@ -1,0 +1,94 @@
+# 压缩波形上的精确滑窗 Pearson 匹配
+
+[联合最坏输出定理](JOINT.md) · [任意斜率搜索](BOX.md) · [变差界与紧例](VARIATION.md) · [受限增量搜索](DYADIC.md) · [输出界与下界族](MARGIN.md) · [可复核的实测](MEASUREMENTS.md) · [完整验证日志](verification.log)
+
+**联合输出界。** 若窗口范数的最大倍比至多为 2^(H−1)，间隔至少为 1/G，模板长度为 W，文本长度可在 W 到 2W 中变化，总段数至多为 R，则最坏输出区间数为 **Θ(min{W,R²,RG²,RG√H})**。阈值固定为零就能达到下界。条件和证据见[联合定理](JOINT.md)与 [Coherent.attain](CoherentSharp.lean)。
+
+**给出分段等差整数波形，直接返回所有通过阈值的连续起点区间。** 自动模式支持升降、跳变和常量段，无需事先提供间隔。对于相邻增量在 3 至 5 的特殊输入，另有可证明的最优间隔指数。若 W≤N≤2W、每个窗口与阈值至少相距 γ，则在下述整数运算模型下，列出所有区间的期望时间为 Õ(R γ^(−1/6))。随机散列影响耗时，结果由整数证书或完整精算保证。
+
+新入口 `box` 支持任意整数段。对 W≤N≤2W，在同样的间隔条件下，期望工作量有 Õ(R+min{rs,W,r/γ²,√(rsH)/γ}) 的理论界。H 衡量窗口去均值范数的倍比。固定倍比与不限振幅时，线性 R 界的间隔指数分别为 1 与 2，均有显式输出下界。任意 N≥W 还保留 Õ(R+r/γ²) 的界。计量模型和程序中实际采用的截断规则见 [BOX.md](BOX.md)。
+
+两个输入各只增加 3、4 或 5，相关阈值固定在 0.9999。这样的信号仍能把两组布尔向量的**所有交集阈值判定**写进一条滑窗匹配结果。若文本与模板长度之比至多为二、每个窗口与阈值至少相距 γ，则答案所需区间数至多为 **O(R γ^(−1/6))**，其中 R 为输入总段数。保持线性 R 因子，1/6 不可再减小。
+
+| 研究问题 | 结论与入口 |
+|---|---|
+| 如何处理任意跳变 | [对齐长段与包卷积](BOX.md)按能量分块，传播带误差上界的仿射函数。[下界](PulseRange.lean)可把窗口范数比控制在二以内 |
+| 如何达到紧指数 | [分层卷积与自动模式](DYADIC.md)从粗到细估计四阶差分卷积，在能证实结果时停止。R=r+s，严格间隔下期望时间 Õ(R+min{rs,W,(rs/γ)^(1/4)}) |
+| 如何精确计算 | [四阶差分卷积与整数判定](MONOTONE.md)适用于一般分段等差整数信号。对 r、s 段输入，单位代价整数模型下时间 O(rs(log(r+s)+log N))，空间 O(r+s+K)，K 是输出区间数 |
+| 信号能表达什么 | [等重编码](INTERSECTION.md)支持交集大小、汉明球、布尔矩阵乘积、固定模板多数判定。包括按位投影、受限布尔电路下界与阈值电路上界 |
+| 最坏要写出多少答案 | [间隔与 1/6 指数](MARGIN.md)给出与构造匹配的统一输出界。不要求间隔时，无条件存在 K=Ω(R²) 的例子 |
+| 如何跳过不必要的精算 | [两套误差证书](SCREENING.md)在严格递增的特定斜率模型下计算两份列表，只在两份表一致时提前返回 |
+
+## 试运行
+
+Python 只需标准库。输入每一行给出 **样本个数、首样本值、每步增量**。段之间可以不连续。输出为闭区间，Python 起点从 0 开始，MATLAB 从 1 开始。常量窗口或常量模板判为不匹配。精确阈值请传有理数。
+
+    python3 -B monotone_ov.py
+
+[样例输入](monotone_ov.py)有三行红向量和三行蓝向量。信号展开分别有 5,119,744 和 5,105,920 个点，存储为 55 和 169 个段。命中的零基起点为 0、7,680、9,216、10,752、12,288。除以 1,536 后再对 3 取商和余数，即得到行对 (0,0)、(1,2)、(2,0)、(2,1)、(2,2)。
+
+    from fractions import Fraction
+    from ramp_match import matches
+    from literal_pearson import side
+    A, B = [[1,0],[0,1]], [[1,0],[0,1]]
+    x, y = side(A,0,False,True), side(B,0,True,True)
+    print(matches(x,y,Fraction(9999,10000)))
+    # [(10240, 10240), (20480, 20480)]
+
+MATLAB 在此目录中运行。需要 MATLAB 可用的 Python 环境。传入 int64，单条信号总长度也必须能用 int64 表示。内部使用 Python 大整数，未将严格判定转换为浮点数。
+
+    x = int64(readmatrix('ov_text.csv'));
+    y = int64(readmatrix('ov_pattern.csv'));
+    p = int64(9999);
+    q = int64(10000);
+    hits = pwlPearsonMatches(x, y, p, q);
+    assert(isequal(hits, int64(readmatrix('ov_starts.csv'))))
+    [a, earlyA] = pwlPearsonMatches(x, y, p, q, int64(8));
+    [b, earlyB] = pwlPearsonMatches(x, y, p, q, "events", int64([1 10000]));
+    [c, cert] = pwlPearsonMatches(x, y, p, q, "auto");
+    [d, proved] = pwlPearsonMatches(x, y, p, q, "dyadic", int64([1 1000]));
+    assert(isequal(hits,a,b,c,d))
+
+另可对任意整数波形使用 `pwlPearsonMatches(x,y,p,q,"box")`，或者添加第六个参数 `int64([1 4])` 仅尝试一次指定容差。Python 对应 `from box_grid import solve`，然后 `hits, certified = solve(text_runs, pattern_runs, limit=Fraction(1,2))`。当精度不足时两种接口都会精算。对小规模、极小间隔或已知高稀疏性的输入，请同时参考[负对照](MEASUREMENTS.md)。
+
+四参数入口做完整精算。第五参数为 "auto" 时自动选择精度，两者都允许任意整数段。传整数块数或 "events" 要求相邻增量为 3、4 或 5，包括所有跨段位置。"chord"、"bucket"、"dyadic" 还要求 W≤N≤2W，最后的整数对为尝试使用的正有理容差。容差给得过大时仍能得到精确判定。第二返回值表示筛选或局部证书是否足够，直接调用完整求解器会返回 false。建议在新 MATLAB 会话中运行，避免 Python 模块缓存指向旧目录。
+
+Python 的自动入口为 `from adaptive_grid import auto`，随后调用 `intervals,cert = auto(text_runs,pattern_runs,Fraction(97,100))`。
+
+## 运行数据
+
+[八组自动模式对照](MEASUREMENTS.md)同时计时两种 FFT 长度与完整压缩算法，列出有优势与落后的样本。以下为四参数求解器的独立实验。
+
+[原始计时](pearson_timing.csv) · [脚本](benchPearson.m) · [MATLAB 核验](matlab_pearson.log)
+
+第一组为 MATLAB R2026b 单计算线程、预热后五次交替运行的中位数。输入为合成三角波。模板 4 段，W=N/4，τ=0.37。两端均预先准备好所需的输入表示。稠密版使用循环 FFT 的有效位移和前缀能量，压缩版计入 MATLAB 到 Python 的调用。两者都要给出区间列表，计时前核对输出相等，并确认浮点基线离阈值足够远。
+
+| 文本样本 N | 文本段数 | 稠密 FFT 毫秒 | 压缩精算毫秒 | 时间比 |
+|---:|---:|---:|---:|---:|
+| 16,384 | 4 | 0.454 | 1.249 | 0.36× |
+| 131,072 | 4 | 3.880 | 1.438 | 2.70× |
+| 1,048,576 | 4 | 29.683 | 1.405 | 21.13× |
+| 1,048,576 | 16 | 33.674 | 1.541 | 21.85× |
+| 1,048,576 | 64 | 31.733 | 2.047 | 15.50× |
+| 1,048,576 | 128 | 31.798 | 3.585 | 8.87× |
+
+若输入只有稠密数组，获得分段描述本身也需要读取数据。若分段来自有损拟合，精确性只针对拟合后的样本。这组测试不能说明在普通噪声波形上有相同加速。第二组约 2.46 亿点的测试在[筛选说明](SCREENING.md)中，以完整的压缩精算为基线，不能把两组加速比相乘。
+
+## 复核与范围
+
+在解压目录执行如下命令。Lean 4.19.0 只用 Std，Python 3.10 以上。环境变量 LEAN 与 MATLAB 可以分别指向可执行文件路径。
+
+    sh verify_pearson.sh
+    RUN_MATLAB=1 sh verify_pearson.sh
+
+计时单独执行，不对机器相关的数字做相等断言。
+
+    matlab -singleCompThread -batch "benchPearson; benchCertificate; benchEvents; benchGrid; benchAdaptive; benchBox"
+
+[验证记录](verification.log)包括从空的模块目录编译 104 个模块、408 项公理依赖检查和九套 Python 对照。程序覆盖[密集逐窗核验与 OV](match_checks.json)、[等重投影](projection_checks.json)、[块误差](certified_checks.json)、[样条事件](events_checks.json)、[分层碰撞](grid_checks.json)、[自动模式](adaptive_checks.json)、[包卷积](box_checks.json)、[变差及插值](variation_checks.json)与[联合下界](joint_checks.json)。MATLAB 检查包括 56 组稠密相关对照、相等阈值、常量输入、万亿样本的单斜坡、单调编码实例和筛选回退。
+
+**新结果的证明范围**见 [BOX.md](BOX.md#形式化边界)。[对齐和局部矩](BoxPackets.lean)、[路径到判定](BoxCertificate.lean)、[费用估计](BoxWork.lean) 与 [脉冲下界](PulseFamily.lean) 分开核验。全局分块及部分复杂度推导依赖书面证明。
+
+**受限增量结果及通用整数内核的形式化入口**为 [Placed.reduction](OVSignal.lean)、[Placed.independent](IntersectionSignal.lean)、[Buffered.rawWithPadding](BufferedGate.lean)、[MarginFamily.family](MarginFamily.lean)、[积分矩重建](SparseReadout.lean)、[Screen.certified](Screen.lean) 与 [PieceSigns.jointRuns](PieceSigns.lean)。归约及判定使用精确的整数协方差不等式。[上界](MarginUpper.lean)、[同模型的下界](MarginSharp.lean)、[有间隔的判定](DyadicAlgorithm.lean)及[自动试算的正确性](Adaptive.lean)均有 Lean 总定理。外部复杂度结果、实数归一化、程序到形式模型的逐行等价与总运行时间推导仍依赖文献或书面论证。位复杂度另计。形式化核验不确立学术优先权。
+
+归约中的相邻两类得分可能只相差约 W⁻³，使用双精度直接比较可能无法分开。决策问题在通用字 RAM 上的近二次时间下界仍以直接的低维双色正交向量假设为前提。无条件结果包括显式输出规模下界和基于已有多数函数定理的受限电路下界。

@@ -1,0 +1,65 @@
+{
+  "profiles": 120,
+  "signed_products": 182,
+  "methods": {
+    "chord": {
+      "windows": 4577,
+      "nonzero": 2087,
+      "unique": 91,
+      "nonempty": 63,
+      "heavy": 0
+    },
+    "bucket": {
+      "windows": 4577,
+      "nonzero": 631,
+      "unique": 112,
+      "nonempty": 75,
+      "heavy": 0
+    },
+    "refine": {
+      "windows": 4577,
+      "nonzero": 1197,
+      "unique": 102,
+      "nonempty": 66,
+      "heavy": 1224
+    },
+    "dyadic": {
+      "windows": 4577,
+      "nonzero": 795,
+      "unique": 108,
+      "nonempty": 72,
+      "heavy": 24,
+      "retries": 0,
+      "passes": 6,
+      "hashed_passes": 0,
+      "accepted_slack": 0,
+      "depth": 1
+    },
+    "stress": {
+      "windows": 4577,
+      "nonzero": 865,
+      "unique": 104,
+      "nonempty": 69,
+      "heavy": 1771,
+      "retries": 6070,
+      "passes": 1762,
+      "hashed_passes": 1247,
+      "accepted_slack": 0,
+      "depth": 7
+    }
+  },
+  "collision_case": {
+    "products": 131,
+    "passes": 5,
+    "hashed_passes": 3,
+    "max_slots": 32,
+    "retries": 4,
+    "accepted_slack": 2,
+    "heavy": 4,
+    "depth": 2,
+    "width": 256,
+    "B": 8,
+    "leaves": 9,
+    "windows": 1025
+  }
+}

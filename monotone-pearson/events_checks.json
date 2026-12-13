@@ -1,0 +1,62 @@
+{
+  "profiles": 142,
+  "windows": 12857,
+  "nonzero_errors": 427,
+  "output_family": [
+    {
+      "m": 1,
+      "W": 4409600,
+      "gap_den": 171485570793472000000,
+      "intervals": 1,
+      "runs": 153
+    },
+    {
+      "m": 2,
+      "W": 5638400,
+      "gap_den": 358507002462208000000,
+      "intervals": 4,
+      "runs": 183
+    },
+    {
+      "m": 4,
+      "W": 10553600,
+      "gap_den": 2350887704461312000000,
+      "intervals": 16,
+      "runs": 291
+    },
+    {
+      "m": 8,
+      "W": 30214400,
+      "gap_den": 55166053835603968000000,
+      "intervals": 64,
+      "runs": 515
+    },
+    {
+      "m": 16,
+      "W": 108857600,
+      "gap_den": 2579920129479933952000000,
+      "intervals": 256,
+      "runs": 955
+    }
+  ],
+  "large": [
+    {
+      "gamma_den": 100,
+      "full": 8927,
+      "condensed": 389,
+      "agree": true
+    },
+    {
+      "gamma_den": 10000,
+      "full": 8927,
+      "condensed": 533,
+      "agree": true
+    },
+    {
+      "gamma_den": 1000000,
+      "full": 8927,
+      "condensed": 1011,
+      "agree": true
+    }
+  ]
+}

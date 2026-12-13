@@ -1,0 +1,523 @@
+Checking CorrelationKernel.lean
+'CorrelationKernel.conv_eq_sum' depends on axioms: [propext, Quot.sound]
+'CorrelationKernel.d_conv_left' depends on axioms: [propext, Quot.sound]
+'CorrelationKernel.d_conv_right' depends on axioms: [propext, Quot.sound]
+'CorrelationKernel.d4_conv' depends on axioms: [propext, Quot.sound]
+'CorrelationKernel.d4_conv_zero_off' depends on axioms: [propext, Quot.sound]
+'CorrelationKernel.d2_zero_of_equal_step' depends on axioms: [propext, Quot.sound]
+Checking SparseReadout.lean
+'SparseReadout.reconstruct' depends on axioms: [propext, Quot.sound]
+'SparseReadout.convolution_readout' depends on axioms: [propext, Quot.sound]
+'SparseReadout.four_moments' depends on axioms: [propext, Quot.sound]
+'SparseReadout.convolution_four_moments' depends on axioms: [propext, Quot.sound]
+Checking MovingVariance.lean
+'MovingVariance.win_step' depends on axioms: [propext, Quot.sound]
+'MovingVariance.fifth_difference_zero' depends on axioms: [propext, Quot.sound]
+'MovingVariance.exact_recovery' depends on axioms: [propext, Quot.sound]
+Checking TentLoss.lean
+'TentLoss.shifted_energy' depends on axioms: [propext, Quot.sound]
+'TentLoss.ramp_loss' depends on axioms: [propext, Quot.sound]
+'TentLoss.autocorrelation' depends on axioms: [propext, Quot.sound]
+'TentLoss.gated' depends on axioms: [propext, Quot.sound]
+Checking TentPacket.lean
+'TentPacket.packet_zero_sum' depends on axioms: [propext, Quot.sound]
+'TentPacket.packet_zero_moment' depends on axioms: [propext, Quot.sound]
+'TentPacket.packet_energy' depends on axioms: [propext, Quot.sound]
+Checking Packing.lean
+'Packing.coin_formula' depends on axioms: [propext, Quot.sound]
+'Packing.exists_greedy' depends on axioms: [propext, Quot.sound]
+'Packing.halving' depends on axioms: [propext, Quot.sound]
+'Packing.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing.pack_with_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PearsonGate.lean
+'PearsonGate.covariance' depends on axioms: [propext, Quot.sound]
+'PearsonGate.pearson' depends on axioms: [propext, Quot.sound]
+'PearsonGate.gate' depends on axioms: [propext, Quot.sound]
+'PearsonGate.gate_four' depends on axioms: [propext, Quot.sound]
+Checking Calibration.lean
+'Calibration.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OVGate.lean
+'OVGate.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OVGate.decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PacketOverlap.lean
+'PacketOverlap.center' depends on axioms: [propext, Quot.sound]
+'PacketOverlap.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketOverlap.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketOverlap.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Alignments.lean
+'Alignments.offset_injective' depends on axioms: [propext, Quot.sound]
+'Alignments.offset_lt' depends on axioms: [propext, Quot.sound]
+'Alignments.unique_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alignments.shifted_gap_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alignments.unique_coincidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alignments.coordinate_hit_iff' depends on axioms: [propext, Quot.sound]
+'Alignments.active_at_center_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alignments.pairs_complete' depends on axioms: [propext, Quot.sound]
+'Alignments.pairs_nodup' depends on axioms: [propext, Quot.sound]
+'Alignments.cleanCenters_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alignments.clean_count_eq_orthogonal_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Combined.lean
+'Combined.packet_ramp' depends on axioms: [propext, Quot.sound]
+'Combined.packet_center' depends on axioms: [propext, Quot.sound]
+'Combined.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Combined.normalized_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Combined.scale' depends on axioms: [propext, Quot.sound]
+'Combined.window_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Combined.parameter_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Combined.concrete_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Combined.uniform_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Combined.uniform_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Placed.lean
+Checking PlaceAtoms.lean
+'Placed.putGood' depends on axioms: [propext, Quot.sound]
+'Placed.packetGood' depends on axioms: [propext, Quot.sound]
+'Placed.waveGood' depends on axioms: [propext, Quot.sound]
+'Placed.padGood' depends on axioms: [propext, Quot.sound]
+Checking PlaceMix.lean
+'Placed.plusGood' depends on axioms: [propext, Quot.sound]
+'Placed.mixGood' depends on axioms: [propext, Quot.sound]
+'Placed.mixCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Placed.mixZero' depends on axioms: [propext]
+Checking PlaceCross.lean
+'Placed.crossRow' depends on axioms: [propext, Quot.sound]
+Checking PlaceSteps.lean
+'Placed.packetGentle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Placed.waveGentle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Placed.padGentle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Placed.plusGentle' depends on axioms: [propext]
+'Placed.putGentle' depends on axioms: [propext, Quot.sound]
+'Placed.negGentle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WindowGeometry.lean
+'Placed.selected' depends on axioms: [propext, Quot.sound]
+'Placed.farOther' depends on axioms: [propext, Quot.sound]
+'Placed.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WindowBasis.lean
+'Placed.fillerExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Placed.windowed' depends on axioms: [propext, Quot.sound]
+'Placed.asMoments' depends on axioms: [propext]
+Checking PlaceSlope.lean
+'Placed.nonnegativeSlopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WindowLayout.lean
+'Placed.redGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Placed.blueGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Placed.wholeGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Placed.allCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OVSignal.lean
+'Placed.atShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Placed.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Quadratic.lean
+'Quadratic.canonical' depends on axioms: [propext, Quot.sound]
+'Quadratic.intervalsLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quadratic.hitSlots' depends on axioms: [propext, Quot.sound]
+'Quadratic.signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SparseShape.lean
+'Placed.sparsePacket' depends on axioms: [propext, Quot.sound]
+'Placed.sparseWave' depends on axioms: [propext, Quot.sound]
+'Placed.sparsePad' depends on axioms: [propext, Quot.sound]
+'Placed.sparsePut' depends on axioms: [propext, Quot.sound]
+'Placed.sparseRow' depends on axioms: [propext, Quot.sound]
+'Placed.sparseMix' depends on axioms: [propext, Quot.sound]
+'Placed.sparseSignals' depends on axioms: [propext, Quot.sound]
+Checking BalancedRows.lean
+'Placed.balancedOnes' depends on axioms: [propext, Quot.sound]
+'Placed.balancedHits' depends on axioms: [propext]
+'Placed.countAgainst' depends on axioms: [propext]
+Checking ThresholdWindow.lean
+'Placed.threshold_classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Placed.threshold_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Placed.threshold_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Placed.threshold_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IntersectionSignal.lean
+'Placed.intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Placed.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Placed.countCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BitDependence.lean
+'Placed.sampleLookup' depends on axioms: [propext, Quot.sound]
+'Placed.localDependency' depends on axioms: [propext, Quot.sound]
+'Placed.literalInput' depends on axioms: [propext, Quot.sound]
+Checking SampleProjection.lean
+'Placed.textLiteral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Placed.patternLiteral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BooleanProduct.lean
+'Placed.centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Placed.booleanProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Placed.mismatch' depends on axioms: [propext, Quot.sound]
+'Placed.hammingBalls' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BlockError.lean
+'BlockError.residualBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockError.steepVariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StrictSandwich.lean
+'StrictSandwich.sandwich' depends on axioms: [propext, Quot.sound]
+Checking Screen.lean
+'Screen.oneBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Screen.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Screen.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Buffered.lean
+'Buffered.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buffered.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BufferedGate.lean
+'Buffered.perturbedZero' depends on axioms: [propext]
+'Buffered.withPadding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buffered.allWindows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buffered.rawWithPadding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PieceSigns.lean
+'PieceSigns.jointRuns' depends on axioms: [propext, Quot.sound]
+'PieceSigns.degreeBound' depends on axioms: [propext, Quot.sound]
+'PieceSigns.jointWindow' depends on axioms: [propext, Quot.sound]
+Checking SplineTail.lean
+'SplineTail.inclusiveTail' depends on axioms: [propext, Quot.sound]
+'SplineTail.strictTail' depends on axioms: [propext, Quot.sound]
+'SplineTail.reconstructionError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplineTail.convolutionError' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OutputBudget.lean
+'OutputBudget.witness' depends on axioms: [propext, Quot.sound]
+'OutputBudget.outputBound' depends on axioms: [propext, Quot.sound]
+'OutputBudget.fromGap' depends on axioms: [propext, Quot.sound]
+Checking CutBudget.lean
+'CutBudget.charge' depends on axioms: [propext, Quot.sound]
+'CutBudget.batches' depends on axioms: [propext, Quot.sound]
+'CutBudget.count' depends on axioms: [propext, Quot.sound]
+Checking MarginFamily.lean
+'MarginFamily.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BucketCost.lean
+'BucketCost.work' depends on axioms: [propext, Quot.sound]
+'BucketCost.dominant' depends on axioms: [propext, Quot.sound]
+'BucketCost.shrink' depends on axioms: [propext, Quot.sound]
+'BucketCost.allLayers' depends on axioms: [propext, Quot.sound]
+'BucketCost.scaled' depends on axioms: [propext, Quot.sound]
+'BucketCost.layer' depends on axioms: [propext, Quot.sound]
+'BucketCost.fifth' depends on axioms: [propext, Quot.sound]
+Checking BucketMoment.lean
+'BucketMoment.eleventh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketMoment.monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketMoment.expand' depends on axioms: [propext, Quot.sound]
+'BucketMoment.bucketSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketMoment.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BucketTail.lean
+'BucketTail.shifted' depends on axioms: [propext, Quot.sound]
+'BucketTail.mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketTail.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketTail.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DyadicBudget.lean
+'DyadicBudget.heavy' depends on axioms: [propext, Quot.sound]
+'DyadicBudget.geometric' depends on axioms: [propext, Quot.sound]
+'DyadicBudget.path' depends on axioms: [propext, Quot.sound]
+'DyadicBudget.charge' depends on axioms: [propext, Quot.sound]
+'DyadicBudget.layer' depends on axioms: [propext, Quot.sound]
+'DyadicBudget.allLayers' depends on axioms: [propext, Quot.sound]
+'DyadicBudget.sixth' depends on axioms: [propext, Quot.sound]
+Checking DyadicHash.lean
+'DyadicHash.disjoint' depends on axioms: [propext, Quot.sound]
+'DyadicHash.carry' depends on axioms: [propext, Quot.sound]
+'DyadicHash.exactHit' depends on axioms: [propext, Quot.sound]
+'DyadicHash.adjacent' depends on axioms: [propext, Quot.sound]
+'DyadicHash.falseHit' depends on axioms: [propext, Quot.sound]
+Checking EventMass.lean
+'EventMass.subadditive' depends on axioms: [propext, Quot.sound]
+'EventMass.single' depends on axioms: [propext, Quot.sound]
+'EventMass.convolved' depends on axioms: [propext, Quot.sound]
+Checking GridChord.lean
+'GridChord.chord' depends on axioms: [propext, Quot.sound]
+'GridChord.approx' depends on axioms: [propext, Quot.sound]
+Checking GridCurvature.lean
+'GridCurvature.residual' depends on axioms: [propext, Quot.sound]
+'GridCurvature.summationByParts' depends on axioms: [propext, Quot.sound]
+'GridCurvature.curvature' depends on axioms: [propext, Quot.sound]
+Checking LocalDegree.lean
+'LocalDegree.Vanishes.product' depends on axioms: [propext, Quot.sound]
+'LocalDegree.Vanishes.slide' depends on axioms: [propext, Quot.sound]
+'LocalDegree.localSwitch' depends on axioms: [propext, Quot.sound]
+Checking MarginSpline.lean
+'MarginSpline.degree' depends on axioms: [propext, Quot.sound]
+'MarginSpline.error' depends on axioms: [propext, Quot.sound]
+Checking PartExponent.lean
+'PartExponent.sixth' depends on axioms: [propext, Quot.sound]
+Checking WindowPartition.lean
+'WindowPartition.atRank' depends on axioms: [propext, Quot.sound]
+'WindowPartition.partition' depends on axioms: [propext, Quot.sound]
+'WindowPartition.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BucketBridge.lean
+'BucketBridge.channelFast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketBridge.massFast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketBridge.fineFast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketBridge.coarseExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketBridge.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketBridge.subExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketBridge.headExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketBridge.fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BucketBudget.lean
+'BucketBudget.bounded' depends on axioms: [propext, Quot.sound]
+'BucketBudget.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketBudget.fine' depends on axioms: [propext, Quot.sound]
+Checking DyadicOdds.lean
+'DyadicOdds.oddsEven' depends on axioms: [propext, Quot.sound]
+'DyadicOdds.badCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicOdds.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DyadicRetry.lean
+'DyadicRetry.inheritance' depends on axioms: [propext, Quot.sound]
+'DyadicRetry.payoff' depends on axioms: [propext, Quot.sound]
+'DyadicRetry.average' depends on axioms: [propext, Quot.sound]
+'DyadicRetry.third' depends on axioms: [propext, Quot.sound]
+'DyadicRetry.half' depends on axioms: [propext, Quot.sound]
+'DyadicRetry.union' depends on axioms: [propext]
+'DyadicRetry.repeated' depends on axioms: [propext]
+'DyadicRetry.selector' depends on axioms: [propext, Quot.sound]
+Checking DyadicStep.lean
+'DyadicStep.weightedUpdate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicStep.massMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicStep.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicStep.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicStep.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicStep.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicStep.recenter' depends on axioms: [propext, Quot.sound]
+'DyadicStep.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicStep.radius' depends on axioms: [propext, Quot.sound]
+'DyadicStep.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicStep.correctionBound' depends on axioms: [propext, Quot.sound]
+Checking MarginEngine.lean
+'MarginEngine.costBound' depends on axioms: [propext, Quot.sound]
+'MarginEngine.shortPiece' depends on axioms: [propext, Quot.sound]
+'MarginEngine.exactCount' depends on axioms: [propext, Quot.sound]
+'MarginEngine.approxCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarginGap.lean
+'MarginGap.stable' depends on axioms: [propext, Quot.sound]
+Checking MarginRows.lean
+'MarginRows.Segments.knots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarginRows.input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarginRows.inputFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BucketReconstruct.lean
+'BucketReconstruct.reconstruct' depends on axioms: [propext, Quot.sound]
+'BucketReconstruct.divided' depends on axioms: [propext, Quot.sound]
+'BucketReconstruct.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketReconstruct.fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BucketWork.lean
+'BucketWork.fineCellMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketWork.coarseBill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketWork.fineBill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketWork.adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DyadicNoise.lean
+'DyadicNoise.pollution' depends on axioms: [propext, Quot.sound]
+'DyadicNoise.included' depends on axioms: [propext, Quot.sound]
+'DyadicNoise.corrected' depends on axioms: [propext, Quot.sound]
+'DyadicNoise.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicNoise.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicNoise.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DyadicWork.lean
+'DyadicWork.dominant' depends on axioms: [propext, Quot.sound]
+'DyadicWork.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicWork.dispatch' depends on axioms: [propext, Quot.sound]
+Checking MarginBuffer.lean
+'MarginBuffer.fromPerturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarginEnergy.lean
+'MarginEnergy.sharpUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarginEnergy.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarginError.lean
+'MarginError.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarginReverse.lean
+'MarginRows.reverseSecond' depends on axioms: [propext, Quot.sound]
+'MarginRows.reverseInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarginRows.dot' depends on axioms: [propext, Quot.sound]
+Checking MarginScale.lean
+'MarginScale.many' depends on axioms: [propext, Quot.sound]
+'MarginScale.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarginScale.budget' depends on axioms: [propext, Quot.sound]
+'MarginScale.witness' depends on axioms: [propext, Quot.sound]
+Checking DyadicRoutes.lean
+'DyadicRoutes.correctionRoute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicRoutes.lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicRoutes.hashLookup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicRoutes.cover' depends on axioms: [propext, Quot.sound]
+'DyadicRoutes.parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicRoutes.child' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridGate.lean
+'GridGate.truth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridGate.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridGate.confidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridGate.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridGate.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridIdentity.lean
+'GridIdentity.residualGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridIdentity.residualTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridIdentity.regularData' depends on axioms: [propext, Quot.sound]
+'GridIdentity.uniformGrid' depends on axioms: [propext, Quot.sound]
+'GridIdentity.gridError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridIdentity.splitDot' depends on axioms: [propext, Quot.sound]
+'GridIdentity.center' depends on axioms: [propext, Quot.sound]
+'GridIdentity.residualError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridIdentity.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarginRaw.lean
+'MarginRaw.literal' depends on axioms: [propext, Quot.sound]
+'MarginRaw.robustness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarginRaw.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarginTransfer.lean
+'MarginEnergy.covEq' depends on axioms: [propext]
+'MarginEnergy.transferAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarginEnergy.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarginEnergy.transferTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DyadicMean.lean
+'DyadicMean.route' depends on axioms: [propext, Quot.sound]
+'DyadicMean.mean' depends on axioms: [propext, Quot.sound]
+Checking DyadicProducts.lean
+'DyadicProducts.translate' depends on axioms: [propext, Quot.sound]
+'DyadicProducts.globalEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicProducts.lookup24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicProducts.productPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicProducts.massProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicProducts.correctionProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicProducts.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicProducts.readExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DyadicTerminal.lean
+'DyadicTerminal.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicTerminal.cap' depends on axioms: [propext, Quot.sound]
+'DyadicTerminal.propagate' depends on axioms: [propext, Quot.sound]
+'DyadicTerminal.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicTerminal.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridInterpolated.lean
+'GridInterpolated.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridInterpolated.proxyNode' depends on axioms: [propext, Quot.sound]
+'GridInterpolated.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarginUpper.lean
+'MarginRaw.tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarginRaw.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DyadicCoin.lean
+'DyadicCoin.collisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicCoin.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DyadicInput.lean
+'DyadicInput.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicInput.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DyadicPath.lean
+'DyadicPath.radiusBound' depends on axioms: [propext, Quot.sound]
+'DyadicPath.endToEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicPath.decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicPath.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicPath.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicPath.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicPath.interiorBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicPath.convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarginSharp.lean
+'MarginRaw.actualTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarginRaw.examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarginRaw.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DyadicAlgorithm.lean
+'DyadicAlgorithm.safeDecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicAlgorithm.allWindows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicAlgorithm.stepProductEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicAlgorithm.runProductEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicAlgorithm.certifiedIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicAlgorithm.decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DyadicSkew.lean
+'DyadicSkew.arithmetic' depends on axioms: [propext, Quot.sound]
+'DyadicSkew.rounding' depends on axioms: [propext, Quot.sound]
+'DyadicSkew.sharp' does not depend on any axioms
+'DyadicSkew.rootBound' depends on axioms: [propext, Quot.sound]
+'DyadicSkew.root86' depends on axioms: [propext, Quot.sound]
+'DyadicSkew.root144' depends on axioms: [propext, Quot.sound]
+'DyadicSkew.sixth' depends on axioms: [propext, Quot.sound]
+'DyadicSkew.selector' depends on axioms: [propext, Quot.sound]
+'DyadicSkew.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicSkew.absoluteMean' depends on axioms: [propext, Quot.sound]
+'DyadicSkew.mean' depends on axioms: [propext, Quot.sound]
+'DyadicSkew.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Adaptive.lean
+'Adaptive.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.decideWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Adaptive.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AdaptiveCost.lean
+'Adaptive.path' depends on axioms: [propext, Quot.sound]
+'Adaptive.radius' depends on axioms: [propext, Quot.sound]
+'Adaptive.splitCost' depends on axioms: [propext, Quot.sound]
+'Adaptive.perLevel' depends on axioms: [propext, Quot.sound]
+Checking AdaptiveRetry.lean
+'Adaptive.loss' depends on axioms: [propext, Quot.sound]
+'Adaptive.fraction' depends on axioms: [propext, Quot.sound]
+'Adaptive.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RampEnergy.lean
+'RampEnergy.ramp_mass_a' depends on axioms: [propext, Quot.sound]
+'RampEnergy.ramp_mass_d' depends on axioms: [propext, Quot.sound]
+Checking PulseWindows.lean
+'Pulses.inner' depends on axioms: [propext, Quot.sound]
+'Pulses.pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PulseMass.lean
+'Pulses.moments' depends on axioms: [propext, Quot.sound]
+'Pulses.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PulseSignal.lean
+'Pulses.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulses.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulses.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PulseFamily.lean
+'Pulses.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulses.smallAlphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PulseRange.lean
+'Pulses.leadSums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulses.leadEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulses.fixedRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BoxPackets.lean
+'BoxPackets.diagonals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxPackets.alignedCases' depends on axioms: [propext, Quot.sound]
+'BoxPackets.refineRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxPackets.resolved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxPackets.finished' depends on axioms: [propext, Quot.sound]
+'BoxPackets.moments' depends on axioms: [propext, Quot.sound]
+'BoxPackets.extension' depends on axioms: [propext, Quot.sound]
+'BoxPackets.packet' depends on axioms: [propext]
+'BoxPackets.edges' depends on axioms: [propext, Quot.sound]
+Checking BoxCertificate.lean
+'BoxCertificate.surplus' depends on axioms: [propext]
+'BoxCertificate.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCertificate.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCertificate.nextTrial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCertificate.leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxCertificate.combine' depends on axioms: [propext, Quot.sound]
+'BoxCertificate.decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BoxWork.lean
+'BoxWork.bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoxWork.active' depends on axioms: [propext, Quot.sound]
+'BoxWork.oneSide' depends on axioms: [propext, Quot.sound]
+'BoxWork.twoSides' depends on axioms: [propext, Quot.sound]
+'BoxWork.balance' depends on axioms: [propext, Quot.sound]
+'BoxWork.converse' depends on axioms: [propext, Quot.sound]
+'BoxWork.retry' depends on axioms: [propext, Quot.sound]
+Checking VariationBudget.lean
+'VariationBudget.telescope' depends on axioms: [propext, Quot.sound]
+'VariationBudget.clipped' depends on axioms: [propext, Quot.sound]
+'VariationBudget.perSegment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VariationBudget.edgeSum' depends on axioms: [propext, Quot.sound]
+'VariationBudget.runsBound' depends on axioms: [propext, Quot.sound]
+Checking Coherent.lean
+'Coherent.coherent' depends on axioms: [propext, Quot.sound]
+'Coherent.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coherent.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coherent.signTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CoherentMass.lean
+'Coherent.prefixTrain' depends on axioms: [propext, Quot.sound]
+'Coherent.windowTotal' depends on axioms: [propext, Quot.sound]
+'Coherent.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CoherentPower.lean
+'Coherent.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coherent.rawBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coherent.padded' depends on axioms: [propext, Quot.sound]
+Checking CoherentGap.lean
+'Coherent.norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coherent.algebra' depends on axioms: [propext, Quot.sound]
+'Coherent.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CoherentSharp.lean
+'Coherent.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coherent.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CoherentScale.lean
+'Coherent.quota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coherent.selector' depends on axioms: [propext, Quot.sound]
+match data reproduced
+projection data reproduced
+certified data reproduced
+events data reproduced
+grid data reproduced
+adaptive data reproduced
+box data reproduced
+variation data reproduced
+joint data reproduced
+PASS 3 signed box pulse families, 56 dense Pearson cases, ties, constants, trillion-sample ramp, monotone OV, five screens, auto and fallback.
+All requested checks passed.

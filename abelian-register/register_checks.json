@@ -1,0 +1,472 @@
+{
+ "invariants": {
+  "clipped_all_gains": 7728,
+  "modular_diameters": 960,
+  "byte_thresholds": 103
+ },
+ "grid_width_exact": 31077,
+ "grid_states_exact": 20896,
+ "grid_cases": 34688,
+ "states_exact": 21666,
+ "width_gap": {
+  "0": 32192,
+  "1": 2496
+ },
+ "tested_words": 32025,
+ "examples": [
+  {
+   "t": 3,
+   "n": 3,
+   "D": 1,
+   "required_states_at_least": 6,
+   "clipped": {
+    "step": 1,
+    "cap": 2,
+    "larger": 1,
+    "bias": 1,
+    "states": 8
+   },
+   "clipped_bits": 3,
+   "affine_states_proven_optimal": true,
+   "bits_low": 3,
+   "grid_bits": 4,
+   "bits_high": 3,
+   "shift_bits": 4,
+   "grid": {
+    "active": 3,
+    "step": 1,
+    "bias": 0,
+    "states": 10
+   },
+   "shift": {
+    "active": 3,
+    "step": 1,
+    "bias": 0,
+    "states": 10
+   },
+   "searched_all_grid_sizes": true,
+   "supporting_line": {
+    "a": 1,
+    "b": 2,
+    "p": 3,
+    "lower": 6
+   },
+   "band_certificate": null
+  },
+  {
+   "t": 3,
+   "n": 13,
+   "D": 9,
+   "required_states_at_least": 4,
+   "clipped": {
+    "step": 7,
+    "cap": 1,
+    "larger": 0,
+    "bias": 9,
+    "states": 4
+   },
+   "clipped_bits": 2,
+   "affine_states_proven_optimal": true,
+   "bits_low": 2,
+   "grid_bits": 2,
+   "bits_high": 2,
+   "shift_bits": 4,
+   "grid": {
+    "active": 3,
+    "step": 7,
+    "bias": 9,
+    "states": 4
+   },
+   "shift": {
+    "active": 3,
+    "step": 4,
+    "bias": 4,
+    "states": 10
+   },
+   "searched_all_grid_sizes": true,
+   "supporting_line": {
+    "a": 2,
+    "b": 1,
+    "p": 8,
+    "lower": 4
+   },
+   "band_certificate": null
+  },
+  {
+   "t": 10000,
+   "n": 1,
+   "D": 1000,
+   "required_states_at_least": 8001,
+   "clipped": {
+    "step": 1,
+    "cap": 0,
+    "larger": 8000,
+    "bias": 1000,
+    "states": 8001
+   },
+   "clipped_bits": 13,
+   "affine_states_proven_optimal": true,
+   "bits_low": 13,
+   "grid_bits": 13,
+   "bits_high": 13,
+   "shift_bits": 13,
+   "grid": {
+    "active": 8000,
+    "step": 1,
+    "bias": 1000,
+    "states": 8001
+   },
+   "shift": {
+    "active": 8000,
+    "step": 1,
+    "bias": 1000,
+    "states": 8001
+   },
+   "searched_all_grid_sizes": true,
+   "supporting_line": {
+    "a": 1,
+    "b": 1,
+    "p": 1,
+    "lower": 8001
+   },
+   "band_certificate": null
+  },
+  {
+   "t": 1024,
+   "n": 65535,
+   "D": 2000000,
+   "required_states_at_least": 16167,
+   "clipped": {
+    "step": 3856,
+    "cap": 15,
+    "larger": 1011,
+    "bias": 1998720,
+    "states": 16372
+   },
+   "clipped_bits": 14,
+   "affine_states_proven_optimal": true,
+   "bits_low": 14,
+   "grid_bits": 15,
+   "bits_high": 14,
+   "shift_bits": 15,
+   "grid": {
+    "active": 1024,
+    "step": 3856,
+    "bias": 1973760,
+    "states": 16385
+   },
+   "shift": {
+    "active": 995,
+    "step": 2048,
+    "bias": 1968640,
+    "states": 30846
+   },
+   "searched_all_grid_sizes": true,
+   "supporting_line": {
+    "a": 240,
+    "b": 1,
+    "p": 7695,
+    "lower": 16167
+   },
+   "band_certificate": {
+    "rule": "plateau",
+    "c": 15,
+    "g": 4096,
+    "extra": 0
+   }
+  },
+  {
+   "t": 256,
+   "n": 255,
+   "D": 4096,
+   "required_states_at_least": 1785,
+   "clipped": {
+    "step": 32,
+    "cap": 6,
+    "larger": 248,
+    "bias": 4096,
+    "states": 1785
+   },
+   "clipped_bits": 11,
+   "affine_states_proven_optimal": true,
+   "bits_low": 11,
+   "grid_bits": 11,
+   "bits_high": 11,
+   "shift_bits": 11,
+   "grid": {
+    "active": 255,
+    "step": 32,
+    "bias": 4080,
+    "states": 1786
+   },
+   "shift": {
+    "active": 255,
+    "step": 32,
+    "bias": 4080,
+    "states": 1786
+   },
+   "searched_all_grid_sizes": true,
+   "supporting_line": {
+    "a": 5,
+    "b": 1,
+    "p": 66,
+    "lower": 1742
+   },
+   "band_certificate": {
+    "rule": "Entry.necessary",
+    "c": 7,
+    "k": 9
+   }
+  },
+  {
+   "t": 256,
+   "n": 255,
+   "D": 3595,
+   "required_states_at_least": 2049,
+   "clipped": {
+    "step": 29,
+    "cap": 8,
+    "larger": 0,
+    "bias": 3584,
+    "states": 2049
+   },
+   "clipped_bits": 12,
+   "affine_states_proven_optimal": true,
+   "bits_low": 12,
+   "grid_bits": 12,
+   "bits_high": 12,
+   "shift_bits": 12,
+   "grid": {
+    "active": 256,
+    "step": 29,
+    "bias": 3584,
+    "states": 2049
+   },
+   "shift": {
+    "active": 243,
+    "step": 16,
+    "bias": 3480,
+    "states": 3646
+   },
+   "searched_all_grid_sizes": true,
+   "supporting_line": {
+    "a": 6,
+    "b": 2,
+    "p": 104,
+    "lower": 2042
+   },
+   "band_certificate": {
+    "rule": "Entry.necessary",
+    "c": 8,
+    "k": 1
+   }
+  },
+  {
+   "t": 256,
+   "n": 255,
+   "D": 3596,
+   "required_states_at_least": 2048,
+   "clipped": {
+    "step": 29,
+    "cap": 7,
+    "larger": 255,
+    "bias": 3596,
+    "states": 2048
+   },
+   "clipped_bits": 11,
+   "affine_states_proven_optimal": true,
+   "bits_low": 11,
+   "grid_bits": 12,
+   "bits_high": 11,
+   "shift_bits": 12,
+   "grid": {
+    "active": 256,
+    "step": 29,
+    "bias": 3584,
+    "states": 2049
+   },
+   "shift": {
+    "active": 243,
+    "step": 16,
+    "bias": 3480,
+    "states": 3646
+   },
+   "searched_all_grid_sizes": true,
+   "supporting_line": {
+    "a": 6,
+    "b": 2,
+    "p": 104,
+    "lower": 2041
+   },
+   "band_certificate": {
+    "rule": "Entry.necessary",
+    "c": 8,
+    "k": 2
+   }
+  },
+  {
+   "t": 256,
+   "n": 255,
+   "D": 3608,
+   "required_states_at_least": 2047,
+   "clipped": {
+    "step": 29,
+    "cap": 7,
+    "larger": 254,
+    "bias": 3608,
+    "states": 2047
+   },
+   "clipped_bits": 11,
+   "affine_states_proven_optimal": true,
+   "bits_low": 11,
+   "grid_bits": 12,
+   "bits_high": 11,
+   "shift_bits": 12,
+   "grid": {
+    "active": 256,
+    "step": 29,
+    "bias": 3584,
+    "states": 2049
+   },
+   "shift": {
+    "active": 242,
+    "step": 16,
+    "bias": 3600,
+    "states": 3631
+   },
+   "searched_all_grid_sizes": true,
+   "supporting_line": {
+    "a": 6,
+    "b": 2,
+    "p": 104,
+    "lower": 2033
+   },
+   "band_certificate": {
+    "rule": "Entry.necessary",
+    "c": 8,
+    "k": 3
+   }
+  },
+  {
+   "t": 256,
+   "n": 255,
+   "D": 3620,
+   "required_states_at_least": 2046,
+   "clipped": {
+    "step": 29,
+    "cap": 7,
+    "larger": 253,
+    "bias": 3620,
+    "states": 2046
+   },
+   "clipped_bits": 11,
+   "affine_states_proven_optimal": true,
+   "bits_low": 11,
+   "grid_bits": 12,
+   "bits_high": 11,
+   "shift_bits": 12,
+   "grid": {
+    "active": 256,
+    "step": 29,
+    "bias": 3584,
+    "states": 2049
+   },
+   "shift": {
+    "active": 242,
+    "step": 16,
+    "bias": 3600,
+    "states": 3631
+   },
+   "searched_all_grid_sizes": true,
+   "supporting_line": {
+    "a": 6,
+    "b": 2,
+    "p": 104,
+    "lower": 2025
+   },
+   "band_certificate": {
+    "rule": "Entry.necessary",
+    "c": 8,
+    "k": 4
+   }
+  },
+  {
+   "t": 1048576,
+   "n": 1024,
+   "D": 32768,
+   "required_states_at_least": 1040187393,
+   "clipped": {
+    "step": 1,
+    "cap": 1023,
+    "larger": 983040,
+    "bias": 32768,
+    "states": 1073676289
+   },
+   "clipped_bits": 30,
+   "affine_states_proven_optimal": true,
+   "bits_low": 30,
+   "grid_bits": 30,
+   "bits_high": 30,
+   "shift_bits": 30,
+   "grid": {
+    "active": 1048512,
+    "step": 1,
+    "bias": 32768,
+    "states": 1073676289
+   },
+   "shift": {
+    "active": 1048512,
+    "step": 1,
+    "bias": 32768,
+    "states": 1073676289
+   },
+   "searched_all_grid_sizes": true,
+   "supporting_line": {
+    "a": 1,
+    "b": 512,
+    "p": 1024,
+    "lower": 1040187393
+   },
+   "band_certificate": {
+    "rule": "plateau",
+    "c": 204,
+    "g": 5,
+    "extra": 29959
+   }
+  },
+  {
+   "t": 1000000000,
+   "n": 1000000000,
+   "D": 100000000000000,
+   "required_states_at_least": 4998975005126,
+   "clipped": {
+    "step": 200000,
+    "cap": 4999,
+    "larger": 0,
+    "bias": 100000000000000,
+    "states": 4999000000001
+   },
+   "clipped_bits": 43,
+   "affine_states_proven_optimal": true,
+   "bits_low": 43,
+   "grid_bits": 43,
+   "bits_high": 43,
+   "shift_bits": 43,
+   "grid": {
+    "active": 1000000000,
+    "step": 200001,
+    "bias": 100000000000000,
+    "states": 4999000000001
+   },
+   "shift": {
+    "active": 999931062,
+    "step": 131072,
+    "bias": 99999982113701,
+    "states": 7628474071999
+   },
+   "searched_all_grid_sizes": false,
+   "supporting_line": null,
+   "band_certificate": null
+  }
+ ]
+}

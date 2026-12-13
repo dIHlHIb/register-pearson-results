@@ -1,0 +1,14 @@
+{
+  "cases": 314,
+  "windows": 17713,
+  "tested_radii": 8208,
+  "constant_windows": 208,
+  "ties": 7,
+  "mixed": 88,
+  "multislab": 57,
+  "repeated": 12,
+  "fallback": 49,
+  "local": 21,
+  "retries": 801,
+  "strict_promise": 45
+}

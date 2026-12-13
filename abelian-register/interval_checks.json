@@ -1,0 +1,18 @@
+{
+  "exhaustive": {
+    "rows": 300,
+    "unordered_pairs_times_moduli": 135450,
+    "wrapped": 128507,
+    "disordered": 133866,
+    "minimum_spread": {
+      "3": 4,
+      "4": 4,
+      "5": 2
+    }
+  },
+  "reverse": {
+    "rows": 21258,
+    "all_jump_sizes": 94584
+  },
+  "constructions": 840
+}
