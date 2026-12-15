@@ -37,7 +37,7 @@ private theorem deltaNotZero {a : RowN N G} (ha : Regular a) {i j : Nat} (ij : i
   exact (forward ha ij hj).2 h.symm
 
 /-- An element from the second row cannot take an ordered sample of the first row backwards. -/
-private theorem noBack {a b : RowN N G} (ha : Regular a) (ok : Compatible a b)
+theorem noBack {a b : RowN N G} (ha : Regular a) (ok : Compatible a b)
     {i j : Nat} (ij : i<j) (hj : j≤q a) {y : G} (hy : B b y) :
     sample a j+y≠sample a i := by
   intro eq

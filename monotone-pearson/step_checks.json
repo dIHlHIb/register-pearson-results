@@ -1,0 +1,8 @@
+{
+  "binary_slices": 8190,
+  "multiple_slices": 5000,
+  "small_cases": 5442,
+  "dense_windows": 69232,
+  "long_cases": 600,
+  "polynomial_cases": 12000
+}

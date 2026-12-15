@@ -74,42 +74,79 @@ private theorem scale (G p q V C : Int) :
   rw [Int.mul_sub]
   congr 1 <;> ac_rfl
 
+theorem sureHit {G p q V C : Int} (gp : 0<G) (qp : 0<q) (vp : 0<V) (pp : 0≤p)
+    (hc : 0<C) (high : 36*(G*p+q)*(G*p+q)*V≤(G*q*C)*(G*q*C))
+    (z : Int) (tiny : (G*(C-z))*(G*(C-z)) < 36*V) : test p q V z=true := by
+  have pos := Int.mul_pos gp gp
+  have swap : (G*(z-C))*(G*(z-C)) < 36*V := by
+    rwa [show z-C=-(C-z) by omega, Int.mul_neg, Int.neg_mul_neg]
+  have no : ¬(z≤0 ∨ (G*q*z)*(G*q*z)≤36*(G*p)*(G*p)*V) := by
+    intro fail
+    exact Int.not_lt.mpr high (increase gp qp vp
+      (Int.mul_nonneg (Int.le_of_lt gp) pp) fail swap hc)
+  have hz : 0<z := by omega
+  have hit : 0<q*q*z*z-36*p*p*V := by
+    apply Int.lt_of_not_ge
+    intro weak
+    have neg := Int.mul_nonpos_of_nonneg_of_nonpos (Int.le_of_lt pos) weak
+    rw [← scale] at neg
+    omega
+  simp [test,hz,hit]
+
+theorem sureMiss {G p q V C : Int} (gp : 0<G) (qp : 0<q) (vp : 0<V)
+    (side : q≤G*p) (low : C≤0 ∨ (G*q*C)*(G*q*C)≤36*(G*p-q)*(G*p-q)*V)
+    (z : Int) (tiny : (G*(C-z))*(G*(C-z)) < 36*V) : test p q V z=false := by
+  have pos := Int.mul_pos gp gp
+  by_cases hz : 0<z
+  · have bound := increase gp qp vp (by omega) low tiny hz
+    rw [show G*p-q+q=G*p by omega] at bound
+    have miss : ¬(0<q*q*z*z-36*p*p*V) := by
+      intro yes
+      have eq := Int.mul_pos pos yes
+      rw [← scale] at eq
+      omega
+    simp [test,miss]
+  · simp [test,hz]
+
 theorem stable {G p q V C Z : Int} (gp : 0<G) (pp : 0≤p) (qp : 0<q) (vp : 0<V)
     (gap : Gap G p q V C) (err : (G*(C-Z))*(G*(C-Z)) < 36*V) :
     test p q V C = test p q V Z := by
   have zero : (G*(C-C))*(G*(C-C)) < 36*V := by
     rw [Int.sub_self,Int.mul_zero,Int.zero_mul]
     omega
-  have pos := Int.mul_pos gp gp
   rcases gap with ⟨hc,high⟩|⟨side,low⟩
-  · have yes (z : Int) (tiny : (G*(C-z))*(G*(C-z)) < 36*V) : test p q V z=true := by
-      have swap : (G*(z-C))*(G*(z-C)) < 36*V := by
-        rwa [show z-C=-(C-z) by omega, Int.mul_neg, Int.neg_mul_neg]
-      have no : ¬(z≤0 ∨ (G*q*z)*(G*q*z)≤36*(G*p)*(G*p)*V) := by
-        intro fail
-        exact Int.not_lt.mpr high (increase gp qp vp
-          (Int.mul_nonneg (Int.le_of_lt gp) pp) fail swap hc)
-      have hz : 0<z := by omega
-      have hit : 0<q*q*z*z-36*p*p*V := by
-        apply Int.lt_of_not_ge
-        intro weak
-        have neg := Int.mul_nonpos_of_nonneg_of_nonpos (Int.le_of_lt pos) weak
-        rw [← scale] at neg
-        omega
-      simp [test,hz,hit]
-    rw [yes C zero,yes Z err]
-  · have no (z : Int) (tiny : (G*(C-z))*(G*(C-z)) < 36*V) : test p q V z=false := by
-      by_cases hz : 0<z
-      · have bound := increase gp qp vp (by omega) low tiny hz
-        rw [show G*p-q+q=G*p by omega] at bound
-        have miss : ¬(0<q*q*z*z-36*p*p*V) := by
-          intro yes
-          have eq := Int.mul_pos pos yes
-          rw [← scale] at eq
-          omega
-        simp [test,miss]
-      · simp [test,hz]
-    rw [no C zero,no Z err]
+  · rw [sureHit gp qp vp pp hc high C zero,sureHit gp qp vp pp hc high Z err]
+  rw [sureMiss gp qp vp side low C zero,sureMiss gp qp vp side low Z err]
 
+/-- Strict comparison to -p/q, for positive energy and p>0. -/
+def belowZero (p q V C : Int) : Bool :=
+  decide (0≤C) || decide (q*q*C*C<36*p*p*V)
+
+theorem flip {G p q V C : Int} (gp : 0<G) (pp : 0≤p) (qp : 0<q) (vp : 0<V)
+    (gap : Gap G p q V C) : belowZero p q V (-C)=(!test p q V C) := by
+  have err : (G*(C-C))*(G*(C-C))<36*V := by simp; omega
+  unfold belowZero
+  rw [Int.mul_neg (q*q),Int.neg_mul_neg]
+  rcases gap with ⟨hc,high⟩|⟨side,low⟩
+  · have ht := sureHit gp qp vp pp hc high C err
+    have comp : 36*p*p*V<q*q*C*C := by
+      simp only [test,Bool.and_eq_true,decide_eq_true_eq] at ht
+      omega
+    simp [ht,show ¬0≤ -C by omega,show ¬q*q*C*C<36*p*p*V by omega]
+  rw [sureMiss gp qp vp side low C err]
+  by_cases hz : 0<C
+  · have bound := increase gp qp vp (by omega) low err hz
+    rw [show G*p-q+q=G*p by omega] at bound
+    have neg : q*q*C*C<36*p*p*V := by
+      apply Int.lt_of_not_ge
+      intro h
+      have v := Int.mul_nonneg (Int.mul_nonneg (Int.le_of_lt gp) (Int.le_of_lt gp))
+        (show 0≤q*q*C*C-36*p*p*V by omega)
+      rw [←scale] at v
+      omega
+    simp [neg]
+  simp [show 0≤-C by omega]
+
+#print axioms flip
 #print axioms stable
 end MarginGap

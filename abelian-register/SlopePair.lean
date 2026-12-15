@@ -68,7 +68,7 @@ private theorem firstValue {a : RowN N G} (ha : Regular a) {d : G}
 
 /-- In the first cell the observations at sample 2 and at the last sample
     restrict every intermediate value to one of the two endpoint levels. -/
-private theorem twoLevels {a b : RowN N G} (ha : Regular a) (hb : Regular b) (ok : Compatible a b)
+theorem twoLevels {a b : RowN N G} (ha : Regular a) (hb : Regular b) (ok : Compatible a b)
     {d : G} (pa : ∀ i, i≤q a → sample a i=mul d i)
     (pb : ∀ i, i≤q b → sample b i=mul d i) (x : Nat) (hx : x<a.r+1) :
     a.f x=a.f 0 ∨ a.f x=d+a.f 0 := by
@@ -120,7 +120,7 @@ private theorem twoLevels {a b : RowN N G} (ha : Regular a) (hb : Regular b) (ok
     rw [f,add_assoc] at eqk
     exact Or.inr (RegisterLower.cancel _ _ _ eqk).symm
 
-private theorem straighten {a b : RowN N G} (ha : Regular a) (hb : Regular b) (ok : Compatible a b)
+theorem straighten {a b : RowN N G} (ha : Regular a) (hb : Regular b) (ok : Compatible a b)
     {d : G} (pa : ∀ i, i≤q a → sample a i=mul d i)
     (pb : ∀ i, i≤q b → sample b i=mul d i) : Straight a d := by
   have first := firstValue ha pa

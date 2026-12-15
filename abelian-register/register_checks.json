@@ -4,13 +4,13 @@
   "modular_diameters": 960,
   "byte_thresholds": 103
  },
- "grid_width_exact": 31077,
- "grid_states_exact": 20896,
+ "grid_width_exact": 31078,
+ "grid_states_exact": 20904,
  "grid_cases": 34688,
- "states_exact": 21666,
+ "states_exact": 21699,
  "width_gap": {
-  "0": 32192,
-  "1": 2496
+  "0": 32193,
+  "1": 2495
  },
  "tested_words": 32025,
  "examples": [

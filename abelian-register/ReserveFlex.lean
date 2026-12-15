@@ -4,7 +4,7 @@ namespace Slope.Reserve
 open UniqueSum UniqueSum.Group
 variable {G : Type} [Group G] {d : G} {g : List (Row G)}
 
-private theorem reorder {r : List (Row G)} {u v : Nat} {z : G}
+theorem reorder {r : List (Row G)} {u v : Nat} {z : G}
     (perm : g.Perm r) (p : Raw g z u v) : Raw r z u v := by
   induction perm generalizing u v z with
   | nil => exact p

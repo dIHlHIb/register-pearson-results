@@ -1,0 +1,53 @@
+{
+  "exact": {
+    "row_luts": 0,
+    "tree_luts": 4080,
+    "decoder_luts": 0,
+    "lut4_count": 4080,
+    "lut_depth": 22,
+    "stage_depths": [
+      22,
+      0
+    ],
+    "register_bits": 16,
+    "max_code": 65280,
+    "signed_residual": [
+      0,
+      0
+    ]
+  },
+  "shift": {
+    "row_luts": 0,
+    "tree_luts": 1530,
+    "decoder_luts": 17,
+    "lut4_count": 1547,
+    "lut_depth": 19,
+    "stage_depths": [
+      17,
+      9
+    ],
+    "register_bits": 11,
+    "max_code": 1792,
+    "signed_residual": [
+      -3968,
+      3968
+    ]
+  },
+  "fast29": {
+    "row_luts": 1020,
+    "tree_luts": 2024,
+    "decoder_luts": 59,
+    "lut4_count": 3103,
+    "lut_depth": 30,
+    "stage_depths": [
+      19,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2047,
+    "signed_residual": [
+      -3596,
+      3596
+    ]
+  }
+}

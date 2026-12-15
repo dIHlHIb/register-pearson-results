@@ -1,4 +1,5 @@
 function checkPearson()
+checkStep64();
 rng(42017,'twister')
 n=0;
 for j=1:14
@@ -11,7 +12,7 @@ for j=1:14
         c=corrcoef(u(k:k+numel(v)-1),v);
         rho(k)=c(1,2);
     end
-    for p=[12,37,81,99]
+    for p=[-81,-37,12,37,81,99]
         assert(all(abs(rho-p/100)>1e-9 | isnan(rho)))
         ismatch=rho>p/100;
         expct=int64([find(diff([false,ismatch])==1).',find(diff([ismatch,false])==-1).']);
@@ -60,7 +61,18 @@ for m=[2 5 12]
     assert(isequal(ansbox,[want want]) && proved)
 end
 assert(isequal(r,pwlPearsonMatches(int64([1000000000000 7 4]),int64([1000000001 5 3]),int64(99),int64(100),"box")))
-fprintf('PASS 3 signed box pulse families, %d dense Pearson cases, ties, constants, trillion-sample ramp, monotone OV, five screens, auto and fallback.\n',n);
+assert(isempty(pwlPearsonMatches(int64([9 0 0]),int64([3 0 1]),int64(-1),int64(1))))
+% The first valid window equals the strict threshold -1/2.
+assert(isempty(pwlPearsonMatches(int64([2 0 1;1 -1 0]),int64([3 -1 1]),int64(-1),int64(2))))
+[bigx,bigy,expected]=trillionCase();
+assert(isequal(pwlPearsonMatches(bigx,bigy), expected))
+[dx,dy,deltaExpected]=trillionCase(true);
+assert(isequal(pwlPearsonMatches(dx,dy),deltaExpected))
+% A solitary match at an index that cannot be represented as a double.
+far=bitshift(int64(1),55)+1;
+actual=pwlPearsonMatches([far,0,0;1,1,0],int64([1 0 0;1 1 0]));
+assert(isequal(actual,[far far]))
+fprintf('PASS 2^40 starts and 65536 intervals, 768 with drift, 3 signed box pulse families, %d dense Pearson cases, ties, constants, trillion-sample ramp, monotone OV, five screens, auto and fallback.\n',n);
 end
 
 function v=dense(x)

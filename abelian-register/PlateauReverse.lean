@@ -7,7 +7,7 @@ variable {N c r : Nat} {G : Type} [Group G] {d : G}
 
 /-- The upper input can stay at the last point of the first cell in
     every row, while the lower inputs are cell origins. -/
-private theorem reverseGrid {good : List (RowN N G)}
+theorem reverseGrid {good : List (RowN N G)}
     (hc : 2≤c) (rect : (r+1)*(c+1)=N+1)
     (inj : ∀ i j, i<j → j≤2*c → mul d i≠mul d j)
     (all : ∀ a∈good, Full c r a d) (k : Nat) (hk : k≤c*good.length) :

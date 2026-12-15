@@ -1,5 +1,6 @@
 phase tests reproduced
 interval and affine tests reproduced
+counter network checks reproduced
 Checking Counting.lean
 'Counting.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Counting.union_bound' depends on axioms: [propext, Quot.sound]
@@ -368,4 +369,72 @@ Checking IntervalExact.lean
 Checking IntervalGroup.lean
 'IntervalRows.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntervalRows.commonStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SlopeGrid.lean
+'Slope.Grid.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridLift.lean
+'Slope.Grid.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridRows.lean
+'Slope.Grid.decoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridTrade.lean
+'Slope.Grid.manyHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridDraw.lean
+'Slope.Grid.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridLedger.lean
+'Slope.Grid.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridRedeem.lean
+'Slope.Grid.redeem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridBalance.lean
+'Slope.Grid.funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridExact.lean
+'Slope.Grid.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridPhase.lean
+'Slope.Grid.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridPin.lean
+'Slope.Grid.pinnedSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridWindow.lean
+'Slope.Grid.lowWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.highWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridSloped.lean
+'Slope.Grid.necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.sufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.slopeClassification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BlockLift.lean
+'Slope.Blocks.rectify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BlockWord.lean
+'Slope.Blocks.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Blocks.words' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridCircuit.lean
+'GridCircuit.lanes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridCircuit.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridCircuit.encoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridCircuit.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridCircuit.compressor' does not depend on any axioms
+'GridCircuit.decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RectLift.lean
+'Slope.Rectangle.rectify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RectTrade.lean
+'Slope.Rectangle.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RectDraw.lean
+'Slope.Rectangle.draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RectFee.lean
+'Slope.Rectangle.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Rectangle.cash' depends on axioms: [propext, Quot.sound]
+Checking RectLedger.lean
+'Slope.Rectangle.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Rectangle.funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RectExact.lean
+'Slope.Rectangle.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Rectangle.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Rectangle.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
 All core proofs compiled. Register data reproduced.

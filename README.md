@@ -10,7 +10,7 @@ Use a clean checkout, a POSIX shell, Lean **4.19.0** and Python **3.10+**. The r
 sh verify.sh
 ```
 
-The script verifies both SHA-256 manifests, builds the Lean modules in fresh temporary directories with warnings treated as errors, compares 680 axiom dependency reports against the included logs, and reruns the integer tests. A dependency report can use `propext`, `Classical.choice` and `Quot.sound`. The counts describe the checks performed, not a count of independent results.
+The script verifies both SHA-256 manifests, builds the Lean modules in fresh temporary directories with warnings treated as errors, compares 759 axiom dependency reports against the included logs, and reruns the integer tests. A dependency report can use `propext`, `Classical.choice` and `Quot.sound`. The counts describe the checks performed, not a count of independent results.
 
 To include the MATLAB interface tests, use `RUN_MATLAB=1 sh verify.sh`. MATLAB must have a working Python interface. Set `LEAN` or `MATLAB` to specify the corresponding executable. Optional synthesis and machine-specific timing experiments have separate scripts in the two project directories. Timings are examples for the stated synthetic workloads. Absolute times and speedups can differ across machines. The manifests cover the research files, so use the individual project scripts if deliberately editing the sources.
 
@@ -18,11 +18,12 @@ To include the MATLAB interface tests, use `RUN_MATLAB=1 sh verify.sh`. MATLAB m
 
 Each of t input positions uses its own table to encode an integer. Only the group sum is observed. Error is the maximum absolute error in recovering the ordinary sum over all input tuples.
 
-* For 256 byte inputs, a budget of 2,048 states permits minimum error **3,596** with arbitrary tables, decoder and choice of finite abelian group. Error **3,968** is optimal throughout 1,793–1,880 states. The classification of all optimal tables extends through 1,879 states.
-* For byte inputs and t≥2, suppose each table uses a common group direction, independent translations and a scalar image covering every integer from zero to its maximum, with those endpoints attained at inputs 0 and 255. Interior order is unrestricted. For 7t+1≤M≤8t+1 the minimum error over M-state schemes with arbitrary decoding is **⌈min{31t,28t+24(8t+1−M)}/2⌉**.
-* These hypotheses matter. For error at most 3,967 the unrestricted 256-input problem still has a state-count interval of 1,881–2,018. Logic mapping data do not establish silicon area, timing or power.
+* For byte inputs, t≥96 and 7t+1≤M≤8t+1, the optimum is **⌈min{31t,28t+24(8t+1−M)}/2⌉**. For 256 bytes this gives 257 exact budgets. Error below 3,968 requires 2,018 states. All optimal encoders are characterized at 255 of those 257 budgets.
+* For inputs in 0…N with N+1=s(s+1), s≥4, t≥3s+1 and (s−1)t+1≤M≤st+1, the optimum is **⌈min{st,(s−1)t+s(st+1−M)}/2⌉**. Both theorems allow arbitrary encoders and decoders and optimize over all abelian groups of the given order.
+* The optimal 11-bit circuit for 256 bytes attains error 3,596. In a generic LUT4 mapping it uses 3,936 tables at depth 22 versus 4,142 at depth 18 for exact summation with the same generator. Optimality concerns error. These numbers do not establish silicon area, timing or power.
+* A separate [inverse theorem](abelian-register/SEGMENTS.md) concerns sums obtained by choosing at most one consecutive block per row of group elements.
 
-[Model and reproduction](abelian-register/README.md) · [Classification](abelian-register/RIGIDITY_GRID.md) · [Interval theorem](abelian-register/INTERVAL.md) · [Lean frontier](abelian-register/IntervalExact.lean) · [Group reduction](abelian-register/IntervalGroup.lean) · [Build log](abelian-register/core.log)
+[Model and reproduction](abelian-register/README.md) · [Frontiers and classification](abelian-register/FRONTIER.md) · [Interval theorem](abelian-register/INTERVAL.md) · [Byte proof](abelian-register/GridExact.lean) · [Infinite family](abelian-register/RectExact.lean) · [Optimal encoders](abelian-register/GridSloped.lean) · [Group reduction](abelian-register/IntervalGroup.lean) · [Build log](abelian-register/core.log)
 
 ## 2. Exact interval reporting for compressed sliding Pearson correlation
 
@@ -32,11 +33,16 @@ For integer R≥16, W≥4, H≥1 and G≥5, the worst number of intervals is
 
     Θ(min{W, R², RG², RG√H}).
 
-The lower bound holds at threshold zero, including the constant-energy case H=1. A randomized search with certified answers matches this expression up to the input term and logarithmic factors under the stated exact convolution cost model. The proof uses a theoretical choice of algorithms. The executable version uses trial budgets and an exact fallback. A separate theorem gives the tight exponent 1/6 for increments restricted to 3, 4 and 5.
+At threshold zero this includes the constant-energy case H=1. For **every fixed threshold −1<τ<1** the same order holds for all sufficiently large G depending on τ, even for piecewise constant integer inputs. Lower-bound constants can depend on τ. A randomized search with certified answers matches this expression up to the input term and logarithmic factors under the stated exact convolution cost model. The proof uses a theoretical choice of algorithms. The executable version uses trial budgets and an exact fallback. A separate theorem gives the tight exponent 1/6 for increments restricted to 3, 4 and 5.
 
-[Model and usage](monotone-pearson/README.md) · [Joint bound](monotone-pearson/JOINT.md) · [Variation proof](monotone-pearson/VARIATION.md) · [Search and proof scope](monotone-pearson/BOX.md) · [Lean witness](monotone-pearson/CoherentSharp.lean) · [Path certificate](monotone-pearson/BoxCertificate.lean) · [Timing and controls](monotone-pearson/MEASUREMENTS.md) · [Build log](monotone-pearson/verification.log)
+For integer step signals, it suffices to find a common period of the text slices swept by the template jumps and endpoints. The three window moments can drift by constants each period. A two-dimensional convex integer search reports all K intervals in **(R + Λₚ + K) · poly(b)** bit operations, where Λₚ counts active jump pairs in the first period and b bounds input bit lengths. The [precise period convention and proof](monotone-pearson/PERIOD.md) cover short periods, aperiodic input, both threshold signs and constant windows.
 
-**Scope of verification.** The formal developments cover the stated register theorems and core Pearson constructions, identities and certificates. The global variation estimates, the complete amortized search analysis, padding the joint witness to every larger template length and the equivalence of the programs to the mathematical models include written arguments or tests. The Lean build does not certify the implementation or establish priority.
+* On two synthetic cases with W=10¹⁸, 2⁴⁰ possible starts, 1,546 input runs and threshold 0.9999, the MATLAB interface returns 65,536 intervals without drift and 768 with drift. Median times over eight rotated trials were 19.59 ms and 9.94 ms versus 222.90 ms and 222.33 ms for the corresponding full step sweeps with the same bulk transfer.
+* On twelve 30-day queries derived from [USGS catalogue](https://earthquake.usgs.gov/fdsnws/event/1/) event times, the bounded native MATLAB path took a median 0.57 ms at one-minute resolution versus 10.17 ms for a dense prefix method and 19.69 ms for an FFT method. Both dense methods reused text preprocessing. Both were faster at hourly resolution. The [benchmark](monotone-pearson/CATALOG.md) gives the full comparison and assumptions.
+
+[Periodic sweeps](monotone-pearson/PERIOD.md) · [Convexity](monotone-pearson/DriftCell.lean) · [Integer solver](monotone-pearson/integer_cell.py) · [Fixed thresholds](monotone-pearson/POSITIVE.md) · [Integer construction](monotone-pearson/CarrierCertificate.lean) · [Step algorithm and benchmark](monotone-pearson/STEPS.md) · [Model and usage](monotone-pearson/README.md) · [Joint bound](monotone-pearson/JOINT.md) · [Variation proof](monotone-pearson/VARIATION.md) · [Search and proof scope](monotone-pearson/BOX.md) · [Lean witness](monotone-pearson/CoherentSharp.lean) · [Path certificate](monotone-pearson/BoxCertificate.lean) · [Timing and controls](monotone-pearson/MEASUREMENTS.md) · [Build log](monotone-pearson/verification.log)
+
+**Scope of verification.** The formal developments cover the stated register theorems and core Pearson constructions, identities and certificates. The global variation estimates, the complete amortized search analysis, asymptotic parameter choices, rounding, padding in the zero-threshold construction, the integer solver, and the equivalence of the programs to the mathematical models include written arguments or tests. The Lean build does not certify the implementation or establish priority.
 
 ## Related work
 

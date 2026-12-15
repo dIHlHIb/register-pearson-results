@@ -1,0 +1,546 @@
+{
+  "2048": {
+    "row_luts": 1020,
+    "tree_luts": 2024,
+    "decoder_luts": 59,
+    "lut4_count": 3103,
+    "lut_depth": 30,
+    "stage_depths": [
+      19,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2047,
+    "signed_residual": [
+      -3596,
+      3596
+    ]
+  },
+  "2047": {
+    "row_luts": 1016,
+    "tree_luts": 2024,
+    "decoder_luts": 59,
+    "lut4_count": 3099,
+    "lut_depth": 30,
+    "stage_depths": [
+      19,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2046,
+    "signed_residual": [
+      -3608,
+      3608
+    ]
+  },
+  "2046": {
+    "row_luts": 1012,
+    "tree_luts": 2022,
+    "decoder_luts": 59,
+    "lut4_count": 3093,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2045,
+    "signed_residual": [
+      -3620,
+      3620
+    ]
+  },
+  "2045": {
+    "row_luts": 1008,
+    "tree_luts": 2022,
+    "decoder_luts": 59,
+    "lut4_count": 3089,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2044,
+    "signed_residual": [
+      -3632,
+      3632
+    ]
+  },
+  "2044": {
+    "row_luts": 1004,
+    "tree_luts": 2018,
+    "decoder_luts": 59,
+    "lut4_count": 3081,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2043,
+    "signed_residual": [
+      -3644,
+      3644
+    ]
+  },
+  "2043": {
+    "row_luts": 1000,
+    "tree_luts": 2018,
+    "decoder_luts": 59,
+    "lut4_count": 3077,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2042,
+    "signed_residual": [
+      -3656,
+      3656
+    ]
+  },
+  "2042": {
+    "row_luts": 996,
+    "tree_luts": 2016,
+    "decoder_luts": 59,
+    "lut4_count": 3071,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2041,
+    "signed_residual": [
+      -3668,
+      3668
+    ]
+  },
+  "2041": {
+    "row_luts": 992,
+    "tree_luts": 2016,
+    "decoder_luts": 59,
+    "lut4_count": 3067,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2040,
+    "signed_residual": [
+      -3680,
+      3680
+    ]
+  },
+  "2040": {
+    "row_luts": 988,
+    "tree_luts": 2010,
+    "decoder_luts": 59,
+    "lut4_count": 3057,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2039,
+    "signed_residual": [
+      -3692,
+      3692
+    ]
+  },
+  "2039": {
+    "row_luts": 984,
+    "tree_luts": 2010,
+    "decoder_luts": 59,
+    "lut4_count": 3053,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2038,
+    "signed_residual": [
+      -3704,
+      3704
+    ]
+  },
+  "2038": {
+    "row_luts": 980,
+    "tree_luts": 2008,
+    "decoder_luts": 59,
+    "lut4_count": 3047,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2037,
+    "signed_residual": [
+      -3716,
+      3716
+    ]
+  },
+  "2037": {
+    "row_luts": 976,
+    "tree_luts": 2008,
+    "decoder_luts": 59,
+    "lut4_count": 3043,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2036,
+    "signed_residual": [
+      -3728,
+      3728
+    ]
+  },
+  "2036": {
+    "row_luts": 972,
+    "tree_luts": 2004,
+    "decoder_luts": 59,
+    "lut4_count": 3035,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2035,
+    "signed_residual": [
+      -3740,
+      3740
+    ]
+  },
+  "2035": {
+    "row_luts": 968,
+    "tree_luts": 2004,
+    "decoder_luts": 59,
+    "lut4_count": 3031,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2034,
+    "signed_residual": [
+      -3752,
+      3752
+    ]
+  },
+  "2034": {
+    "row_luts": 964,
+    "tree_luts": 2002,
+    "decoder_luts": 59,
+    "lut4_count": 3025,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2033,
+    "signed_residual": [
+      -3764,
+      3764
+    ]
+  },
+  "2033": {
+    "row_luts": 960,
+    "tree_luts": 2002,
+    "decoder_luts": 59,
+    "lut4_count": 3021,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2032,
+    "signed_residual": [
+      -3776,
+      3776
+    ]
+  },
+  "2032": {
+    "row_luts": 956,
+    "tree_luts": 1994,
+    "decoder_luts": 59,
+    "lut4_count": 3009,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2031,
+    "signed_residual": [
+      -3788,
+      3788
+    ]
+  },
+  "2031": {
+    "row_luts": 952,
+    "tree_luts": 1994,
+    "decoder_luts": 59,
+    "lut4_count": 3005,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2030,
+    "signed_residual": [
+      -3800,
+      3800
+    ]
+  },
+  "2030": {
+    "row_luts": 948,
+    "tree_luts": 1992,
+    "decoder_luts": 59,
+    "lut4_count": 2999,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2029,
+    "signed_residual": [
+      -3812,
+      3812
+    ]
+  },
+  "2029": {
+    "row_luts": 944,
+    "tree_luts": 1992,
+    "decoder_luts": 59,
+    "lut4_count": 2995,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2028,
+    "signed_residual": [
+      -3824,
+      3824
+    ]
+  },
+  "2028": {
+    "row_luts": 940,
+    "tree_luts": 1988,
+    "decoder_luts": 59,
+    "lut4_count": 2987,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2027,
+    "signed_residual": [
+      -3836,
+      3836
+    ]
+  },
+  "2027": {
+    "row_luts": 936,
+    "tree_luts": 1988,
+    "decoder_luts": 59,
+    "lut4_count": 2983,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2026,
+    "signed_residual": [
+      -3848,
+      3848
+    ]
+  },
+  "2026": {
+    "row_luts": 932,
+    "tree_luts": 1986,
+    "decoder_luts": 59,
+    "lut4_count": 2977,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2025,
+    "signed_residual": [
+      -3860,
+      3860
+    ]
+  },
+  "2025": {
+    "row_luts": 928,
+    "tree_luts": 1986,
+    "decoder_luts": 59,
+    "lut4_count": 2973,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2024,
+    "signed_residual": [
+      -3872,
+      3872
+    ]
+  },
+  "2024": {
+    "row_luts": 924,
+    "tree_luts": 1980,
+    "decoder_luts": 59,
+    "lut4_count": 2963,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2023,
+    "signed_residual": [
+      -3884,
+      3884
+    ]
+  },
+  "2023": {
+    "row_luts": 920,
+    "tree_luts": 1980,
+    "decoder_luts": 59,
+    "lut4_count": 2959,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2022,
+    "signed_residual": [
+      -3896,
+      3896
+    ]
+  },
+  "2022": {
+    "row_luts": 916,
+    "tree_luts": 1978,
+    "decoder_luts": 59,
+    "lut4_count": 2953,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2021,
+    "signed_residual": [
+      -3908,
+      3908
+    ]
+  },
+  "2021": {
+    "row_luts": 912,
+    "tree_luts": 1978,
+    "decoder_luts": 59,
+    "lut4_count": 2949,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2020,
+    "signed_residual": [
+      -3920,
+      3920
+    ]
+  },
+  "2020": {
+    "row_luts": 908,
+    "tree_luts": 1974,
+    "decoder_luts": 59,
+    "lut4_count": 2941,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2019,
+    "signed_residual": [
+      -3932,
+      3932
+    ]
+  },
+  "2019": {
+    "row_luts": 904,
+    "tree_luts": 1974,
+    "decoder_luts": 59,
+    "lut4_count": 2937,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2018,
+    "signed_residual": [
+      -3944,
+      3944
+    ]
+  },
+  "2018": {
+    "row_luts": 900,
+    "tree_luts": 1972,
+    "decoder_luts": 59,
+    "lut4_count": 2931,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2017,
+    "signed_residual": [
+      -3956,
+      3956
+    ]
+  },
+  "2017": {
+    "row_luts": 896,
+    "tree_luts": 1972,
+    "decoder_luts": 59,
+    "lut4_count": 2927,
+    "lut_depth": 31,
+    "stage_depths": [
+      20,
+      13
+    ],
+    "register_bits": 11,
+    "max_code": 2016,
+    "signed_residual": [
+      -3968,
+      3968
+    ]
+  }
+}

@@ -1,4 +1,5 @@
 {
+  "rectangle_budgets": 2958,
   "small_budgets": 22165,
   "integer_gains": 354640,
   "byte_budgets": 257,
@@ -46,6 +47,13 @@
       "larger": 88
     },
     {
+      "M": 2016,
+      "D": 3968,
+      "step": 32,
+      "cap": 7,
+      "larger": 223
+    },
+    {
       "M": 2017,
       "D": 3968,
       "step": 29,
@@ -74,5 +82,5 @@
       "larger": 0
     }
   ],
-  "exclusions_at_D3967": 88
+  "exclusions_at_D3967": 225
 }

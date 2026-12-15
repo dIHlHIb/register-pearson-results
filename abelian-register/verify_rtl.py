@@ -224,6 +224,7 @@ def run():
     rtl = Path(__file__).with_name("adder_tree.v").read_bytes()
     env = dict(os.environ, RAYON_NUM_THREADS="1", PYTHONDONTWRITEBYTECODE="1")
     exe = env.get("YOSYS") or "yosys"
+    creator = None
     record = {
         "source": "adder_tree.v", "source_sha256": sha256(rtl).hexdigest(),
         "passes": "read_verilog adder_tree.v; hierarchy -top TOP; proc; flatten; write_json raw.json",
@@ -238,9 +239,10 @@ def run():
                            cwd=tmp, env=env, check=True)
             raw = tmp / "raw.json"
             netlist = json.loads(raw.read_bytes())
-            if "yosys_creator" in record:
-                require(record["yosys_creator"] == netlist["creator"], "Yosys build changed")
-            record["yosys_creator"] = netlist["creator"]
+            if creator is not None:
+                require(creator == netlist["creator"], "Yosys build changed")
+            creator = netlist["creator"]
+            record["yosys_creator"] = creator.partition(" (")[0]
             record["variants"][top] = verify(top, netlist["modules"][top])
             raw.unlink()
     return record

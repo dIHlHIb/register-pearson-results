@@ -23,7 +23,7 @@ private theorem swapped {a b : RowN N G} {l : List (RowN N G)} {g : G} {k : Nat}
     | skip r => exact .skip (.take ha na r)
     | take hb nb r => rw [commute]; exact .take hb nb (.take ha na r)
 
-private theorem trailPerm {l l' : List (RowN N G)} (p : l.Perm l') {g : G} {k : Nat}
+theorem trailPerm {l l' : List (RowN N G)} (p : l.Perm l') {g : G} {k : Nat}
     (h : Trail l g k) : Trail l' g k := by
   induction p generalizing g k with
   | nil => exact h
@@ -68,12 +68,12 @@ private theorem zeroWeight {l : List (RowN N G)} {x : G} {n : Nat}
   | skip _ ih => exact ih hn
   | take => omega
 
-private theorem joinReach (l r : List (RowN N G)) (x : G)
+theorem joinReach (l r : List (RowN N G)) (x : G)
     (hit : plus (Reach l) (Reach r) x) : Reach (l++r) x := by
   obtain ⟨a,b,⟨i,left⟩,⟨j,right⟩,rfl⟩ := hit
   exact ⟨i+j,concat left right⟩
 
-private theorem grow {l r : List (RowN N G)} (h : Safe (l++r)) :
+theorem grow {l r : List (RowN N G)} (h : Safe (l++r)) :
     card (Reach l)+card (Reach r) ≤ card (Reach (l++r))+1 := by
   have zeroUnique (a b : G) (left : Reach l a) (right : Reach r b) (eqn : a+b=0) :
       a=0 ∧ b=0 := by
@@ -87,7 +87,7 @@ private theorem grow {l r : List (RowN N G)} (h : Safe (l++r)) :
   have := mono (joinReach l r)
   omega
 
-private theorem oneReach (a : RowN N G) (x : G) (hx : B a x) : Reach [a] x := by
+theorem oneReach (a : RowN N G) (x : G) (hx : B a x) : Reach [a] x := by
   by_cases z : x=0
   · subst x; exact ⟨0,emptyChoice _⟩
   · exact ⟨1, by simpa only [rightZ] using Trail.take hx z Trail.nil⟩

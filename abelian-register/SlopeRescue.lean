@@ -141,7 +141,7 @@ private theorem helperCap (d : G) (l : List (Row G)) : helpers d l≤l.length :=
     change (if Straight a d ∧ a.r≤28 then 1 else 0)+helpers d l≤l.length+1
     split <;> omega
 
-private theorem pathAppend {a b : List (Row G)} {g h : G} {p q x y : Nat}
+theorem pathAppend {a b : List (RowN N G)} {g h : G} {p q x y : Nat}
     (left : Path a g p q) (right : Path b h x y) :
     Path (a++b) (g+h) (p+x) (q+y) := by
   induction left with

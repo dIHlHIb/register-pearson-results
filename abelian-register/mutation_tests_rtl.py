@@ -151,7 +151,7 @@ def run():
     return {
         "top": TOP, "rtl_sha256": sha256(rtl).hexdigest(),
         "checker_sha256": sha256((here / "verify_rtl.py").read_bytes()).hexdigest(),
-        "yosys_creator": original["creator"], "elaboration": ELABORATE,
+        "yosys_creator": original["creator"].partition(" (")[0], "elaboration": ELABORATE,
         "original_full_input_check": "passed", "faults": results,
     }
 

@@ -7,7 +7,7 @@ def Flat (n g : Nat) (f : Row) := ∃ x y, x≤n ∧ y≤n ∧ f x=f y ∧ y+(g-
 /-- Before the first value ≥ j, there are just j possible labels.
     If its predecessor by j is not close enough, the last j points
     sampled g apart plus that predecessor would have j+1 different labels. -/
-theorem reverseJump (all : Filled n f) (no : ¬Flat n g f)
+theorem reverseGap (all : Filled n f) (no : ¬Flat n (g+1) f)
     (gp : 0<g) (jp : 0<j) (fit : j≤f n) :
     ∃ x y, x≤n ∧ y≤n ∧ f x+j=f y ∧ y+(g-1)≤x+g*j := by
   obtain ⟨y,high,first⟩ := RegisterLower.least (fun i => j≤f i) n fit
@@ -55,6 +55,13 @@ theorem reverseJump (all : Filled n f) (no : ¬Flat n g f)
   change j+1≤ (RegisterBridge.cyclicGroup j).elems.length at bound
   rw [RegisterBridge.order] at bound
   omega
+
+theorem reverseJump (all : Filled n f) (no : ¬Flat n g f)
+    (gp : 0<g) (jp : 0<j) (fit : j≤f n) :
+    ∃ x y, x≤n ∧ y≤n ∧ f x+j=f y ∧ y+(g-1)≤x+g*j :=
+  reverseGap all (by
+    rintro ⟨x,y,hx,hy,eq,gap⟩
+    exact no ⟨x,y,hx,hy,eq,by omega⟩) gp jp fit
 
 theorem idle (all : ∀ f∈l, Flat n g f) :
     ∃ x y p, Pick n l x p ∧ Pick n l y p ∧ y+(g-1)*l.length≤x := by

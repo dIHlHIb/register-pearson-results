@@ -4,7 +4,7 @@ namespace Slope.Reserve
 open UniqueSum UniqueSum.Group
 variable {G : Type} [Group G] {d : G} {b g l : List (Row G)} {J D : Nat}
 
-private theorem totalEq (lower : ∀ a∈l, 31≤a.r) :
+theorem totalEq (lower : ∀ a∈l, 31≤a.r) :
     31*l.length≤total RowN.r l ∧
       (total RowN.r l≤31*l.length → ∀ a∈l, a.r≤31) := by
   induction l with

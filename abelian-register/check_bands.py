@@ -50,7 +50,7 @@ def replay():
         reach[str(c)]=dict(r=r,jump=jump,count=len(cells),last_k=max(cells),contiguous=cells==list(range(max(cells)+1)))
     assert bounds(256,255,4096)['required_states_at_least']==1785
     example=bounds(256,255,3967)
-    assert example['required_states_at_least']==1881
+    assert example['required_states_at_least']==2018
     assert example['clipped']['states']==2018
     for M in range(1793,2050):
         assert allocation(256,255,M).bias==min(3968,3584+12*(2049-M))

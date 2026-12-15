@@ -37,7 +37,7 @@ theorem localTest (safe : Safe ((a::b)++g)) (valid : Valid ((a::b)++g) D)
   have := coinSize coins
   omega
 
-private theorem edge (low : a.r≤31)
+theorem edge (low : a.r≤31)
     (caps : ∀ x, B a x → ∃ i, i≤J ∧ x=mul d i)
     (x y : Nat) (ij : x≤y) (hy : y≤255) (close : y≤x+32) :
     ∃ i j z, i≤J ∧ j≤J ∧ mul d i+(z+a.f x)=mul d j+(z+a.f y) := by

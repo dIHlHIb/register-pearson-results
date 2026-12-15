@@ -111,7 +111,7 @@ private theorem fromCollision {e : Code G} {t D : Nat} {l : List (RowN N G)}
   obtain ⟨x,y,fx,fy,rfl,rfl,eq⟩ := realize hm path
   exact c x y fx fy (by simpa only [hz,Group.zero_add] using eq)
 
-private theorem baseline (l : List (RowN N G)) : ∃ u v, Path l 0 u v ∧ u=v+total RowN.r l := by
+theorem baseline (l : List (RowN N G)) : ∃ u v, Path l 0 u v ∧ u=v+total RowN.r l := by
   induction l with
   | nil => exact ⟨0,0,.nil,rfl⟩
   | cons a l ih =>

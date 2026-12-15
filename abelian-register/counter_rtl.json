@@ -1,0 +1,32 @@
+[
+  {
+    "top": "exact",
+    "tables": 4080,
+    "registered_bits": 0
+  },
+  {
+    "top": "exact_pipe",
+    "tables": 4080,
+    "registered_bits": 16
+  },
+  {
+    "top": "shift",
+    "tables": 1547,
+    "registered_bits": 0
+  },
+  {
+    "top": "shift_pipe",
+    "tables": 1547,
+    "registered_bits": 11
+  },
+  {
+    "top": "fast29",
+    "tables": 3103,
+    "registered_bits": 0
+  },
+  {
+    "top": "fast29_pipe",
+    "tables": 3103,
+    "registered_bits": 11
+  }
+]

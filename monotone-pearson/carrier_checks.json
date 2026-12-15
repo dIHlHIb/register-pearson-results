@@ -1,0 +1,61 @@
+{
+  "totals": {
+    "literal_windows": 2096,
+    "instances": 35,
+    "intervals_checked": 678,
+    "constant_norm": 13,
+    "geometric_growth": 22
+  },
+  "examples": [
+    {
+      "threshold": "1/4",
+      "G": 9,
+      "H": 3,
+      "W": 24,
+      "N": 31,
+      "runs": 21,
+      "intervals": 3,
+      "largest_sample_bits": 6
+    },
+    {
+      "threshold": "2/3",
+      "G": 115,
+      "H": 2,
+      "W": 2304,
+      "N": 2623,
+      "runs": 145,
+      "intervals": 41,
+      "largest_sample_bits": 158
+    },
+    {
+      "threshold": "4/5",
+      "G": 1549,
+      "H": 1,
+      "W": 15000,
+      "N": 15499,
+      "runs": 175,
+      "intervals": 26,
+      "largest_sample_bits": 27
+    },
+    {
+      "threshold": "9/10",
+      "G": 548,
+      "H": 2,
+      "W": 215300,
+      "N": 215749,
+      "runs": 429,
+      "intervals": 19,
+      "largest_sample_bits": 448
+    },
+    {
+      "threshold": "1/2",
+      "G": 104,
+      "H": 4,
+      "W": 1000000000000,
+      "N": 1000000002303,
+      "runs": 315,
+      "intervals": 289,
+      "largest_sample_bits": 293
+    }
+  ]
+}

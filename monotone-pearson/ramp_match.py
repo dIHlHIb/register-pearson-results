@@ -1,8 +1,9 @@
-"""All strict, positive-threshold Pearson matches from integer affine runs.
+"""All strict Pearson matches from integer affine runs.
 Intervals are inclusive, zero-based starts. Constant windows never match.
 """
 from bisect import bisect_right
 from fractions import Fraction
+from step_sweep import match_steps
 from heapq import merge
 from itertools import groupby
 from pwl_variance import moments, newton_coefficients, positive_intervals, append_interval
@@ -100,10 +101,10 @@ def intersect(a,b):
 
 
 def matches(text_runs,pattern_runs,limit=Fraction(9999,10000)):
-    """Pearson > limit for 0 <= limit <= 1. Use Fraction to specify exact cutoffs."""
+    """Pearson > limit for -1 <= limit <= 1. Use Fraction to specify exact cutoffs."""
     limit=Fraction(limit)
-    if not 0<=limit<=1:
-        raise ValueError('threshold outside [0,1]')
+    if not -1<=limit<=1:
+        raise ValueError('threshold outside [-1,1]')
     text,pat=Signal(text_runs),Signal(pattern_runs)
     W=pat.n
     if W>text.n:
@@ -112,6 +113,30 @@ def matches(text_runs,pattern_runs,limit=Fraction(9999,10000)):
     Y=W*pat.squares[-1]-y*y
     if not Y or limit==1:
         return []
+    q2,p2=limit.denominator**2,limit.numerator**2
+    if all(length==1 or not d for seq in (text,pat) for length,_,d in seq.ramps):
+        pieces_out=match_steps(text,pat,q2,p2,y,Y,limit<0)
+        return complement(pieces_out,text.n-W) if limit<0 else pieces_out
+    return cubic_matches(text,pat,limit)
+
+
+def complement(intervals,end):
+    out=[]
+    start=0
+    for lo,hi in intervals:
+        if start<lo:
+            out.append((start,lo-1))
+        start=hi+1
+    if start<=end:
+        out.append((start,end))
+    return out
+
+
+def cubic_matches(text,pat,limit):
+    reject=limit<0
+    W=pat.n
+    y=pat.sums[-1]
+    Y=W*pat.squares[-1]-y*y
     q2,p2=limit.denominator**2,limit.numerator**2
     out=[]
     for lo,hi,c in pieces(text,pat):
@@ -122,12 +147,12 @@ def matches(text_runs,pattern_runs,limit=Fraction(9999,10000)):
             x=s1-s0
             C=W*dot_at(c,k+W-1)-x*y
             X=W*(q1-q0)-x*x
-            linear.append(C)
-            quad.append(q2*C*C-p2*X*Y)
+            linear.append(1-C if reject else C)
+            quad.append(q2*C*C-p2*X*Y+reject)
         length=hi-lo-1
         sign=positive_intervals(newton_coefficients(linear[:4]),length)
         if sign:
             strong=positive_intervals(newton_coefficients(quad),length)
             for a,b in intersect(sign,strong):
                 append_interval(out,a+lo,b+lo)
-    return out
+    return complement(out,text.n-W) if reject else out

@@ -2,7 +2,7 @@
 set -eu
 cd "$(dirname "$0")"
 build="$(mktemp -d)"
-sources="Counting UniqueSum RegisterBridge RegisterLower DetUpper Register RegisterSharp TwoBit Shift ChipExample MaxLoss LossFrontier ProductBound FactorTwo OneBit OneNecessary ShiftNecessary ShiftTwo ExactCoarse Sharp GridConverse ParityFamily InfiniteSharp WrapCost WrapWitness NoWrap ChipFrontier AffineLift AffineLocal Balanced AffineOptimal Slope SlopeWitness SlopeLocal SlopeMatch SlopeCritical SlopePair SlopeSpan SlopeRescue SlopeSelect SlopeUpper SlopeExact SlopePeak SlopeDual SlopeCover SevenSelect SevenExact Corner CornerBudget CornerUpper CornerPrice CornerSelect CornerExact CornerCatalog BytePrices Plateau PlateauBase PlateauBad PlateauFull PlateauCore PlateauDecode PlateauPrice PlateauMatch PlateauExact PlateauReverse PlateauBand ChipRanges PhaseTable PhaseLocal PhaseGlobal PhaseCapacity PhaseExact PhaseUnique PhaseDecoder PhaseFreedom ReservePrice ReserveLift ReserveJump ReserveBad ReservePay ReserveFlex ReserveFund ReserveExact ReserveLocal ReserveStructure ReservePhase AffineRectangle ReserveLimit ReserveCyclic IntervalRows IntervalPrice IntervalReverse IntervalSplit IntervalWrap IntervalExact IntervalGroup"
+sources="Counting UniqueSum RegisterBridge RegisterLower DetUpper Register RegisterSharp TwoBit Shift ChipExample MaxLoss LossFrontier ProductBound FactorTwo OneBit OneNecessary ShiftNecessary ShiftTwo ExactCoarse Sharp GridConverse ParityFamily InfiniteSharp WrapCost WrapWitness NoWrap ChipFrontier AffineLift AffineLocal Balanced AffineOptimal Slope SlopeWitness SlopeLocal SlopeMatch SlopeCritical SlopePair SlopeSpan SlopeRescue SlopeSelect SlopeUpper SlopeExact SlopePeak SlopeDual SlopeCover SevenSelect SevenExact Corner CornerBudget CornerUpper CornerPrice CornerSelect CornerExact CornerCatalog BytePrices Plateau PlateauBase PlateauBad PlateauFull PlateauCore PlateauDecode PlateauPrice PlateauMatch PlateauExact PlateauReverse PlateauBand ChipRanges PhaseTable PhaseLocal PhaseGlobal PhaseCapacity PhaseExact PhaseUnique PhaseDecoder PhaseFreedom ReservePrice ReserveLift ReserveJump ReserveBad ReservePay ReserveFlex ReserveFund ReserveExact ReserveLocal ReserveStructure ReservePhase AffineRectangle ReserveLimit ReserveCyclic IntervalRows IntervalPrice IntervalReverse IntervalSplit IntervalWrap IntervalExact IntervalGroup SlopeGrid GridLift GridRows GridTrade GridDraw GridLedger GridRedeem GridBalance GridExact GridPhase GridPin GridWindow GridSloped BlockLift BlockWord GridCircuit RectLift RectTrade RectDraw RectFee RectLedger RectExact"
 finish() {
   for src in $sources; do
     if test -f "$build/$src.olean"; then unlink "$build/$src.olean"; fi
@@ -20,6 +20,9 @@ echo 'phase tests reproduced'
 python3 -B check_intervals.py | diff -u interval_checks.json -
 python3 -B check_rectangles.py | diff -u rectangle_checks.json -
 echo 'interval and affine tests reproduced'
+python3 -B counter_tree.py | diff -u counter_checks.json -
+python3 -B counter_tree.py --sweep | diff -u counter_sweep.json -
+echo 'counter network checks reproduced'
 for src in $sources; do
   printf 'Checking %s.lean\n' "$src"
   "${LEAN:-lean}" -DwarningAsError=true -j1 -o "$build/$src.olean" "$src.lean"

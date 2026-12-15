@@ -1,1 +1,2 @@
-PASS 3 signed box pulse families, 56 dense Pearson cases, ties, constants, trillion-sample ramp, monotone OV, five screens, auto and fallback.
+PASS 1200 exact dense step comparisons, wide products, ties and overflow fallback.
+PASS 2^40 starts and 65536 intervals, 768 with drift, 3 signed box pulse families, 84 dense Pearson cases, ties, constants, trillion-sample ramp, monotone OV, five screens, auto and fallback.

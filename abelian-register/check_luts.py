@@ -60,6 +60,9 @@ def check(top,net):
             want=ref
         elif top=='clip32':
             want=32*(sum(x>>5 for x in v[:248])+sum(min(x>>5,6) for x in v[248:]))+4096
+        elif top=='fast29':
+            want=29*(sum(x//29 for x in v[:255])+v[-1]//32)+3596
+            assert abs(ref-got)<=3596
         elif top=='clip29':
             want=29*(sum(x//29 for x in v[:255])+min(v[-1]//29,7))+3596
             assert abs(ref-got)<=3596

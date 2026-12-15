@@ -1,5 +1,11 @@
 # 压缩波形上的精确滑窗 Pearson 匹配
 
+[局部周期与漂移](PERIOD.md) · [公开时间戳测量](CATALOG.md) · [固定阈值定理](POSITIVE.md) · [常值段加速及 MATLAB 复现](STEPS.md) · [Lean 主证书](CarrierCertificate.lean)
+
+模板长 10¹⁸ 的合成例有 2⁴⁰ 个候选起点，输入合计 1,546 段。严格按 0.9999 阈值返回 65,536 个区间。运行 `python3 -B trillion.py --full` 或 `matlab -singleCompThread -batch "benchTrillion"` 可核对答案。后者还测量四条压缩计算路径。用 `benchTrillion(true)` 复跑含漂移的 768 区间变体。用 `benchCatalog` 测量 12 个基于公开事件目录的查询。
+
+**只要求局部片段有共同周期。** 取模板跳变点及两端扫过的文本片段的共同周期 P≤(N−W)/2，找不到时令 P=N−W。设 Λₚ 计首周期内的有效跳变对。分段常值输入可用 (R+Λₚ+K)·poly(b) 位操作列出全部 K 个区间，b 为长度、样本及阈值参数的最大位数。无需窗口能量不变或阈值间隔。直接查询允许 −1≤τ≤1，负阈值也允许自动回退。
+
 当前版本另有适用于任意长度与任意整数斜率的 [box 入口](BOX.md)，用法见 [README](README.md)。
 
 [主结果、算法与证明](DYADIC.md) · [输出界与下界族](MARGIN.md) · [可复核的实测](MEASUREMENTS.md) · [完整验证日志](verification.log)

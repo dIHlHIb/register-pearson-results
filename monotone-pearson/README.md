@@ -1,8 +1,14 @@
 # 压缩波形上的精确滑窗 Pearson 匹配
 
+[局部周期与漂移](PERIOD.md) · [公开时间戳测量](CATALOG.md) · [固定阈值定理](POSITIVE.md) · [常值段加速及 MATLAB 复现](STEPS.md) · [Lean 主证书](CarrierCertificate.lean)
+
+模板长 10¹⁸ 的合成例有 2⁴⁰ 个候选起点，输入合计 1,546 段。严格按 0.9999 阈值返回 65,536 个区间。运行 `python3 -B trillion.py --full` 或 `matlab -singleCompThread -batch "benchTrillion"` 可核对答案。后者还测量四条压缩计算路径。用 `benchTrillion(true)` 复跑含漂移的 768 区间变体。用 `benchCatalog` 测量 12 个基于公开事件目录的查询。
+
+**只要求局部片段有共同周期。** 取模板跳变点及两端扫过的文本片段的共同周期 P≤(N−W)/2，找不到时令 P=N−W。设 Λₚ 计首周期内的有效跳变对。分段常值输入可用 (R+Λₚ+K)·poly(b) 位操作列出全部 K 个区间，b 为长度、样本及阈值参数的最大位数。无需窗口能量不变或阈值间隔。直接查询允许 −1≤τ≤1，负阈值也允许自动回退。
+
 [联合最坏输出定理](JOINT.md) · [任意斜率搜索](BOX.md) · [变差界与紧例](VARIATION.md) · [受限增量搜索](DYADIC.md) · [输出界与下界族](MARGIN.md) · [可复核的实测](MEASUREMENTS.md) · [完整验证日志](verification.log)
 
-**联合输出界。** 若窗口范数的最大倍比至多为 2^(H−1)，间隔至少为 1/G，模板长度为 W，文本长度可在 W 到 2W 中变化，总段数至多为 R，则最坏输出区间数为 **Θ(min{W,R²,RG²,RG√H})**。阈值固定为零就能达到下界。条件和证据见[联合定理](JOINT.md)与 [Coherent.attain](CoherentSharp.lean)。
+**联合输出界。** 若窗口范数的最大倍比至多为 2^(H−1)，间隔至少为 1/G，模板长度为 W，文本长度可在 W 到 2W 中变化，总段数至多为 R，则最坏输出区间数为 **Θ(min{W,R²,RG²,RG√H})**。对任意固定的 −1<τ<1，G 足够大时，分段常值信号就能达到同阶下界，常数可以依赖 τ。零阈值可取 G≥5。条件和证据见[联合定理](JOINT.md)与 [Coherent.attain](CoherentSharp.lean)。
 
 **给出分段等差整数波形，直接返回所有通过阈值的连续起点区间。** 自动模式支持升降、跳变和常量段，无需事先提供间隔。对于相邻增量在 3 至 5 的特殊输入，另有可证明的最优间隔指数。若 W≤N≤2W、每个窗口与阈值至少相距 γ，则在下述整数运算模型下，列出所有区间的期望时间为 Õ(R γ^(−1/6))。随机散列影响耗时，结果由整数证书或完整精算保证。
 
@@ -83,9 +89,9 @@ Python 的自动入口为 `from adaptive_grid import auto`，随后调用 `inter
 
 计时单独执行，不对机器相关的数字做相等断言。
 
-    matlab -singleCompThread -batch "benchPearson; benchCertificate; benchEvents; benchGrid; benchAdaptive; benchBox"
+    matlab -singleCompThread -batch "benchPearson; benchCertificate; benchEvents; benchGrid; benchAdaptive; benchBox; benchCatalog; benchTrillion(false); benchTrillion(true)"
 
-[验证记录](verification.log)包括从空的模块目录编译 104 个模块、408 项公理依赖检查和九套 Python 对照。程序覆盖[密集逐窗核验与 OV](match_checks.json)、[等重投影](projection_checks.json)、[块误差](certified_checks.json)、[样条事件](events_checks.json)、[分层碰撞](grid_checks.json)、[自动模式](adaptive_checks.json)、[包卷积](box_checks.json)、[变差及插值](variation_checks.json)与[联合下界](joint_checks.json)。MATLAB 检查包括 56 组稠密相关对照、相等阈值、常量输入、万亿样本的单斜坡、单调编码实例和筛选回退。
+[验证记录](verification.log)包括从空的模块目录编译 117 个模块、441 项公理依赖检查和十四套 Python 对照。程序覆盖[密集逐窗核验与 OV](match_checks.json)、[等重投影](projection_checks.json)、[块误差](certified_checks.json)、[样条事件](events_checks.json)、[分层碰撞](grid_checks.json)、[自动模式](adaptive_checks.json)、[包卷积](box_checks.json)、[变差及插值](variation_checks.json)、[联合下界](joint_checks.json)、[固定正阈值](carrier_checks.json)、[阶跃算法](step_checks.json)、[大规模压缩实例](trillion_checks.json)、[二维整点与漂移](drift_checks.json)和[事件目录](catalog_checks.json)。MATLAB 检查包括 1,200 组原生整数对照、84 组稠密相关对照、相等阈值、常量输入、万亿样本的单斜坡、单调编码实例和筛选回退。
 
 **新结果的证明范围**见 [BOX.md](BOX.md#形式化边界)。[对齐和局部矩](BoxPackets.lean)、[路径到判定](BoxCertificate.lean)、[费用估计](BoxWork.lean) 与 [脉冲下界](PulseFamily.lean) 分开核验。全局分块及部分复杂度推导依赖书面证明。
 

@@ -4,20 +4,20 @@ namespace Slope
 open UniqueSum UniqueSum.Group
 variable {N c r : Nat} {G : Type} [Group G] {d : G}
 
-theorem regularChain {a : RowN N G} (row : Full c r a d)
+theorem coveredChain {a : RowN N G} (radius : a.r=r) (reg : a.base=0)
+    (cap : ∀ x, B a x → ∃ i, i≤c ∧ x=mul d i)
     (inj : ∀ i j, i<j → j≤2*c → mul d i≠mul d j)
     (x : Nat → Nat) (fit : ∀ j, j≤c → x j≤N)
     (apart : ∀ i j, i<j → j≤c → x i+r<x j) :
     ∀ j, j≤c → a.f (x j)=mul d j+a.f (x 0) := by
-  obtain ⟨radius,size,reg,straight⟩ := row
   have difference (i j : Nat) (ij : i<j) (jc : j≤c) :
       ∃ k, 0<k ∧ k≤c ∧ a.f (x j)=mul d k+a.f (x i) := by
     have gap := apart i j ij jc
     rw [←radius] at gap
     let v := delta (a.f (x j)) (a.f (x i))
     have mem : B a v := Or.inr ⟨x j,x i,⟨fit j jc,fit i (by omega),by
-      rw [reg.1,zero_add]; exact (delta_spec _ _).symm⟩,gap⟩
-    obtain ⟨k,hk,eq⟩ := (straight.1 _).mp mem
+      rw [reg,zero_add]; exact (delta_spec _ _).symm⟩,gap⟩
+    obtain ⟨k,hk,eq⟩ := cap _ mem
     have val := (delta_eq _ _ _).mp eq
     refine ⟨k,?_,by omega,val⟩
     by_cases z : k=0
@@ -58,6 +58,15 @@ theorem regularChain {a : RowN N G} (row : Full c r a d)
   rw [Nat.zero_add] at lower
   rw [Nat.add_sub_of_le hj] at upper
   rwa [show index j=j by omega] at result
+
+theorem regularChain {a : RowN N G} (row : Full c r a d)
+    (inj : ∀ i j, i<j → j≤2*c → mul d i≠mul d j)
+    (x : Nat → Nat) (fit : ∀ j, j≤c → x j≤N)
+    (apart : ∀ i j, i<j → j≤c → x i+r<x j) :
+    ∀ j, j≤c → a.f (x j)=mul d j+a.f (x 0) :=
+  coveredChain row.1 row.2.2.1.1 (fun x hx => by
+    obtain ⟨i,hi,e⟩ := (row.2.2.2.1 x).mp hx
+    exact ⟨i,by rw [←row.2.1]; exact hi,e⟩) inj x fit apart
 
 private theorem phase {a : RowN N G} (row : Full c r a d)
     (rect : (r+1)*(c+1)=N+1) (inj : ∀ i j, i<j → j≤2*c → mul d i≠mul d j)

@@ -27,12 +27,22 @@ def replay():
         gap=min(3968,3584+12*(2049-M))
         sol=allocation(t,255,M)
         assert sol.bias==gap
-        if M<=1880:
+        assert bounds(t,255,gap-1)['required_states_at_least']>M
+        if M<=2017:
             excluded+=1
-            assert bounds(t,255,gap-1)['required_states_at_least']>M
-        if M in (1793,1824,1874,1879,1880,1881,2017,2018,2048,2049):
+        if M in (1793,1824,1874,1879,1880,1881,2016,2017,2018,2048,2049):
             cases.append(dict(M=M,D=gap,step=sol.step,cap=sol.cap,larger=sol.larger))
-    return dict(small_budgets=checked,integer_gains=gains,byte_budgets=257,
+    family=0
+    for s in range(4,21):
+        n=s*(s+1)-1
+        for t in (3*s+1,3*s+2,8*s):
+            for k in range(t+1):
+                M=s*t+1-k
+                gap=(min(s*t,(s-1)*t+s*k)+1)//2
+                assert allocation(t,n,M).bias==gap
+                assert bounds(t,n,gap-1)['required_states_at_least']>M
+                family+=1
+    return dict(rectangle_budgets=family,small_budgets=checked,integer_gains=gains,byte_budgets=257,
                 affine_examples=cases,exclusions_at_D3967=excluded)
 
 if __name__=='__main__':

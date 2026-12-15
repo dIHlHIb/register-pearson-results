@@ -1,0 +1,26 @@
+{
+  "exact": {
+    "lut4_count": 4142,
+    "lut_depth": 18,
+    "cases": 1300,
+    "largest_observed_error": 0
+  },
+  "shift": {
+    "lut4_count": 1557,
+    "lut_depth": 15,
+    "cases": 1300,
+    "largest_observed_error": 3968
+  },
+  "fast29": {
+    "lut4_count": 3936,
+    "lut_depth": 22,
+    "cases": 1300,
+    "largest_observed_error": 3596
+  },
+  "fused29": {
+    "lut4_count": 4014,
+    "lut_depth": 26,
+    "cases": 1300,
+    "largest_observed_error": 3596
+  }
+}

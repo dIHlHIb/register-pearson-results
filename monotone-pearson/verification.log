@@ -284,6 +284,7 @@ Checking MarginEngine.lean
 'MarginEngine.exactCount' depends on axioms: [propext, Quot.sound]
 'MarginEngine.approxCount' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking MarginGap.lean
+'MarginGap.flip' depends on axioms: [propext, Quot.sound]
 'MarginGap.stable' depends on axioms: [propext, Quot.sound]
 Checking MarginRows.lean
 'MarginRows.Segments.knots' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -510,6 +511,51 @@ Checking CoherentSharp.lean
 Checking CoherentScale.lean
 'Coherent.quota' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Coherent.selector' depends on axioms: [propext, Quot.sound]
+Checking CarrierBlock.lean
+'Carrier.product' depends on axioms: [propext, Quot.sound]
+'Carrier.squared' depends on axioms: [propext, Quot.sound]
+Checking CarrierLayout.lean
+'Carrier.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CarrierLaw.lean
+'Carrier.Data.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.Data.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CarrierGuard.lean
+'Carrier.Data.check' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CarrierReport.lean
+'Carrier.Data.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.Data.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CarrierScale.lean
+'Carrier.Data.initial' depends on axioms: [propext, Quot.sound]
+'Carrier.Data.geometricReport' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CarrierCuts.lean
+'Carrier.Data.textCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.Data.patternCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CarrierCertificate.lean
+'Carrier.Data.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CarrierExample.lean
+'Carrier.Example.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.Example.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CarrierNegative.lean
+'Carrier.Data.negativeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.sameCuts' does not depend on any axioms
+Checking StepSweep.lean
+'StepSweep.negativeGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StepSweep.event' depends on axioms: [propext, Quot.sound]
+'StepSweep.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StepSweep.polynomial' depends on axioms: [propext, Quot.sound]
+'StepSweep.discriminant' depends on axioms: [propext, Quot.sound]
+Checking EdgePeriod.lean
+'StepSweep.byParts' depends on axioms: [propext, Quot.sound]
+'StepSweep.drift' depends on axioms: [propext, Quot.sound]
+'StepSweep.repeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StepSweep.shifts' depends on axioms: [propext, Quot.sound]
+'StepSweep.affineBlock' depends on axioms: [propext, Quot.sound]
+'StepSweep.fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DriftCell.lean
+'StepSweep.positiveScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StepSweep.negativeScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StepSweep.convexScore' depends on axioms: [propext, Quot.sound]
 match data reproduced
 projection data reproduced
 certified data reproduced
@@ -519,5 +565,11 @@ adaptive data reproduced
 box data reproduced
 variation data reproduced
 joint data reproduced
-PASS 3 signed box pulse families, 56 dense Pearson cases, ties, constants, trillion-sample ramp, monotone OV, five screens, auto and fallback.
+carrier data reproduced
+step data reproduced
+trillion data reproduced
+catalog data reproduced
+drift data reproduced
+PASS 1200 exact dense step comparisons, wide products, ties and overflow fallback.
+PASS 2^40 starts and 65536 intervals, 768 with drift, 3 signed box pulse families, 84 dense Pearson cases, ties, constants, trillion-sample ramp, monotone OV, five screens, auto and fallback.
 All requested checks passed.

@@ -5,7 +5,7 @@ variable {G : Type} [Group G] {d : G} {l g b : List (Row G)} {J : Nat}
 
 /-- Once each individual improvement fits inside an existing run,
     the run grows by the full width of each new row. -/
-theorem propagate (safe : Safe (b++g)) (form : ∀ a∈g, Straight a d)
+theorem propagate {N : Nat} {b g : List (RowN N G)} (safe : Safe (b++g)) (form : ∀ a∈g, Straight a d)
     (fit : J≤total q g)
     (caps : ∀ a∈b, ∀ x, B a x → ∃ i, i≤J ∧ x=mul d i) :
     ∃ w, total q (b++g)≤w ∧ Widths d (b++g) w ∧ Span (b++g) d w := by

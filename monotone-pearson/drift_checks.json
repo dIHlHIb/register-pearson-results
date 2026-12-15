@@ -1,0 +1,24 @@
+{
+  "boxes": 3200,
+  "nonempty": 2066,
+  "thin": 148,
+  "cells": 1200,
+  "switches": 2048,
+  "signals": 600,
+  "drifting": 590,
+  "starts": 23627,
+  "large": {
+    "period": 4294967296,
+    "drift": [
+      0,
+      16384,
+      805306368
+    ],
+    "counts": {
+      "111": 253,
+      "110": 2,
+      "100": 1
+    },
+    "intervals": 768
+  }
+}

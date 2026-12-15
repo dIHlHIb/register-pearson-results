@@ -24,7 +24,8 @@ def direct(text,pat,limit):
         x=contrast(text[j:j+len(pat)])
         xx=sum(u*u for u in x)
         xy=sum(u*v for u,v in zip(x,y))
-        if xy>0 and xy**2*limit.denominator**2>xx*yy*limit.numerator**2:
+        left,right=xy**2*limit.denominator**2,xx*yy*limit.numerator**2
+        if xx and yy and ((xy>0 and left>right) if limit>=0 else (xy>=0 or left<right)):
             if out and j==out[-1][1]+1:
                 out[-1]=(out[-1][0],j)
             else:

@@ -1,8 +1,8 @@
 {
   "top": "exact256",
   "rtl_sha256": "b7e84c7d60c00dad57697700164c8291d34c8df860e39aff99dbac3c0aa450a4",
-  "checker_sha256": "ab6bd4a2123f728314e7bd19c107b70d7ad3e97049cf80eaef9241ceae6589cd",
-  "yosys_creator": "Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+  "checker_sha256": "75ebdebb93dd5b54b4de1455e7a71895eaffb449405c32963886bf737237eb3b",
+  "yosys_creator": "Yosys 0.71",
   "elaboration": "read_verilog adder_tree.v; hierarchy -top exact256; proc; flatten; write_json raw.json",
   "original_full_input_check": "passed",
   "faults": {

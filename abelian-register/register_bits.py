@@ -3,6 +3,7 @@ from dataclasses import dataclass,asdict
 from functools import lru_cache
 import json
 from pathlib import Path
+from math import isqrt
 from band_prices import eligible,verify
 
 
@@ -139,6 +140,15 @@ def band_bound(t,n,D):
                 best,source=low,dict(rule="Reserve.necessary",max_excluded=low,J=need(low))
             if t==256 and D<=3967 and best<1880:
                 best,source=1880,dict(rule="Reserve.next",max_excluded=1880,J=99)
+        if t>=96 and 2*D<31*t:
+            m=ceil(220*t-2*D,24)
+            if m>best:
+                best,source=m,dict(rule="Grid.converse",max_excluded=m)
+    s=isqrt(n+1)
+    if s>=4 and s*(s+1)==n+1 and t>=3*s+1 and 2*D<s*t:
+        m=ceil(n*t-2*D,s)
+        if m>best:
+            best,source=m,dict(rule="Rectangle.converse",max_excluded=m,s=s)
     if 0<n<=100_000_000 and t>=2:
         for r,c in frontier(n)[0]:
             if c<2 or (r+1)*(c+1)!=n+1:

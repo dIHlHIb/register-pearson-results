@@ -14,7 +14,7 @@ theorem mul_add (d : G) (i j : Nat) :
   | zero => simp [mul, zero_add]
   | succ i ih => rw [Nat.succ_add, mul, mul, ih, add_assoc]
 
-private theorem shortCover (p : G → Prop) (v : List G)
+theorem shortCover (p : G → Prop) (v : List G)
     (h : ∀ x, p x → x ∈ v) : card p ≤ v.length := by
   classical
   unfold card
