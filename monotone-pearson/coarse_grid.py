@@ -73,8 +73,15 @@ def classify(x,y,limit,segments,start=0,stop=None,mask=False):
             q=[(limit.denominator*z)**2-(limit.numerator*scale)**2*w*Y
                for z,w in zip(values,X)]
             ends=hi-lo-1
-            inside=list(intersect(positive_intervals(newton_coefficients(values[:4]),ends),
-                positive_intervals(newton_coefficients(q),ends)))
+            plus=positive_intervals(newton_coefficients(values[:4]),ends)
+            if limit < 0:
+                # For a live window, C>0 or C² < threshold² * denominator.
+                smaller=positive_intervals(newton_coefficients([-z for z in q]),ends)
+                inside=[]
+                for i,j in sorted(plus+smaller):
+                    append_interval(inside,i,j)
+            else:
+                inside=list(intersect(plus,positive_intervals(newton_coefficients(q),ends)))
             return list(intersect(inside,live)) if mask else inside
         left=passing(-1)
         right=passing(1) if error else left

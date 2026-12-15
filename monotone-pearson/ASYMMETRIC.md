@@ -1,5 +1,7 @@
 # How many intervals can a compressed template match?
 
+For finite alphabets, bounded integer magnitudes and occupied amplitude scales, see [The number of amplitudes in sliding Pearson matching](ALPHABET.md). These restrictions can reduce the worst-case count even without restricting the window energy ratio.
+
 ## Independent budgets
 
 Slide a template of W samples over a text of length W+n, 0≤n≤W. Both sequences are integer valued. Adjacent arithmetic pieces may have arbitrary jumps. Give the text a budget of r pieces and the template a separate budget of s pieces. All windows and the template are nonconstant. For start i let σᵢ be the Euclidean norm of the centered window and ρᵢ its Pearson correlation with the template. Assume

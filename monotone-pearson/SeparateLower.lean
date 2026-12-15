@@ -25,11 +25,54 @@ private theorem relax {x y : Seq} {i : Nat} (pr : 5*g≤G)
   have := RampEnergy.sqn g
   exact ⟨t.1,Int.le_trans t.2 (Int.mul_le_mul_of_nonneg_right (by omega) (RampEnergy.sqn _))⟩
 
+theorem powerMono {j k : Nat} (e : j≤k) : (2:Int)^j≤2^k := by
+  induction k with
+  | zero => rw [show j=0 by omega]; exact Int.le_refl _
+  | succ k ih =>
+    by_cases t : j=k+1
+    · rw [t]; exact Int.le_refl _
+    have := ih (by omega)
+    have v : 0<(2:Int)^k := Int.pow_pos (by decide)
+    rw [Int.pow_succ]; omega
+
+theorem Choice.amplitude {d P i : Nat} (w : Choice r s W H G S h g a b m q)
+    (hp : 0<H) (pp : 0<P) (n : W=d+q*P) (hi : i<W+(a*P-1)) :
+    0≤spaced d P q b i ∧ spaced d P q b i≤(2:Int)^(H-1) ∧
+      (spaced d P q b i=0 ∨ ∃ t, t<H ∧ spaced d P q b i=(2:Int)^t) := by
+  have z : 0<(2:Int)^(H-1) := Int.pow_pos (by decide)
+  have bp := Nat.lt_of_lt_of_le w.tests w.small
+  have := w.active
+  have aP := Nat.mul_pos w.active pp
+  unfold spaced signal
+  split
+  · unfold train shield
+    have o : ∃ t, t<H ∧ (1:Int)=2^t := ⟨0,hp,by decide⟩
+    (repeat' split) <;> first | omega | exact ⟨by decide,z,Or.inr o⟩
+  rename_i le
+  unfold train
+  split
+  · rename_i cond
+    let j := (i-d-(P-1))/P
+    have lt : j+1<q+a := by
+      have u : j<q+a-1 := by
+        apply (Nat.div_lt_iff_lt_mul pp).mpr
+        rw [Nat.sub_mul,Nat.add_mul,Nat.one_mul]
+        omega
+      omega
+    have l : (j+1-q)/b<h := (Nat.div_lt_iff_lt_mul bp).mpr (by
+      have := w.spread; omega)
+    have := w.levels
+    exact ⟨Int.le_of_lt (Int.pow_pos (by decide)),powerMono (by change (j+1-q)/b≤_; omega),
+      Or.inr ⟨(j+1-q)/b,by omega,rfl⟩⟩
+  omega
+
 /-- Independent budgets for text and template. Both input signals are
 piecewise constant. The lengths, cuts, energy ratio, gap and actual number
 of output intervals are certified simultaneously. -/
-theorem lower (hr : 8≤r) (hs : 9≤s) (width : 4≤W) (st : 1≤H) (pg : 5≤G) :
-    ∃ (x y : Seq) (n : Nat), n≤W ∧ Pieces x (W+n) (r-1) ∧ Pieces y W (s-1) ∧
+theorem lowerBounded (hr : 8≤r) (hs : 9≤s) (width : 4≤W) (st : 1≤H) (pg : 5≤G) :
+    ∃ (x y : Seq) (n : Nat), n≤W ∧ (∀ i, i<W+n → 0≤x i ∧ x i≤(2:Int)^(H-1) ∧
+      (x i=0 ∨ ∃ t, t<H ∧ x i=(2:Int)^t)) ∧
+      (∀ i, -1≤y i ∧ y i≤1) ∧ Pieces x (W+n) (r-1) ∧ Pieces y W (s-1) ∧
       (∀ i, i≤n → MarginZero x y W ((G:Int)*G) i) ∧
       (∀ i j, i≤n → j≤n → cov W (shift x i) (shift x i)≤
         4^(H-1)*cov W (shift x j) (shift x j)) ∧
@@ -55,7 +98,8 @@ theorem lower (hr : 8≤r) (hs : 9≤s) (width : 4≤W) (st : 1≤H) (pg : 5≤G
   obtain ⟨_,_,ans,gap⟩ := pack
   have v (i) (hi : i≤a*P-1) := gap i (show i<a*P by omega)
   have eq : outputs x y W (a*P-1) 0 1=a*m := by unfold y; rw [full]; exact ans
-  refine ⟨x,y,a*P-1,by omega,?_,?_,?_,?_,by rw [eq]; exact w.reaches⟩
+  refine ⟨x,y,a*P-1,by omega,(fun _ h => w.amplitude st pp full h),(by
+    intro i; unfold y wave; (repeat' split) <;> omega),?_,?_,?_,?_,by rw [eq]; exact w.reaches⟩
   · rw [full]
     apply cut (spacedSupport a q b pp w.fit)
     have := w.text
@@ -83,6 +127,16 @@ theorem lower (hr : 8≤r) (hs : 9≤s) (width : 4≤W) (st : 1≤H) (pg : 5≤G
   · rw [full]; exact u.2.1
   · rw [full]; exact t.1
 
+theorem lower (hr : 8≤r) (hs : 9≤s) (width : 4≤W) (st : 1≤H) (pg : 5≤G) :
+    ∃ (x y : Seq) (n : Nat), n≤W ∧ Pieces x (W+n) (r-1) ∧ Pieces y W (s-1) ∧
+      (∀ i, i≤n → MarginZero x y W ((G:Int)*G) i) ∧
+      (∀ i j, i≤n → j≤n → cov W (shift x i) (shift x i)≤
+        4^(H-1)*cov W (shift x j) (shift x j)) ∧
+      Reaches r s W H G (outputs x y W n 0 1) 10000 := by
+  obtain ⟨x,y,n,t,_,_,u,v,w,b,c⟩ := lowerBounded hr hs width st pg
+  exact ⟨x,y,n,t,u,v,w,b,c⟩
+
+#print axioms lowerBounded
 #print axioms lower
 
 end Separate

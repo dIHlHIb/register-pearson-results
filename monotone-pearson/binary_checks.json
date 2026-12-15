@@ -1,0 +1,10 @@
+{
+  "binary_carriers": 26,
+  "carriers": 74,
+  "compressed_reports": 56,
+  "max_reciprocal_gap": 64,
+  "negative_thresholds": 18,
+  "parameter_choices": 960,
+  "signed_costs": 1200,
+  "windows": 2976
+}

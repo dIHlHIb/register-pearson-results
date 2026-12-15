@@ -1,0 +1,60 @@
+{
+  "examples": [
+    {
+      "G": 4096,
+      "W": 1099511627776,
+      "coefficient": 3706066658667275,
+      "count": 166,
+      "gate": [
+        true,
+        true,
+        331
+      ],
+      "minority": 4136465339,
+      "needed_block": 5,
+      "positions": 331,
+      "r": 1495,
+      "s": 1000,
+      "scale": 18446744073709551616,
+      "threshold": "1/2"
+    },
+    {
+      "G": 4096,
+      "W": 1099511627776,
+      "coefficient": 3664345989005273,
+      "count": 166,
+      "gate": [
+        true,
+        true,
+        331
+      ],
+      "minority": 4231560918,
+      "needed_block": 4,
+      "positions": 331,
+      "r": 1495,
+      "s": 1000,
+      "scale": 18446744073709551616,
+      "threshold": "1/2"
+    },
+    {
+      "G": 4096,
+      "W": 1099511627776,
+      "coefficient": 3486727498220131,
+      "count": 166,
+      "gate": [
+        true,
+        true,
+        331
+      ],
+      "minority": 4675559651,
+      "needed_block": 3,
+      "positions": 331,
+      "r": 1495,
+      "s": 1000,
+      "scale": 18446744073709551616,
+      "threshold": "1/2"
+    }
+  ],
+  "five_words": 28,
+  "words": 12
+}

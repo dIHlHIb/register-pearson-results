@@ -1,5 +1,5 @@
 #!/bin/sh
-# Run from any directory. Lean and Python only, unless RUN_MATLAB=1.
+# Run from any directory. The optional native and MATLAB tests need extra tools.
 set -eu
 cd "$(dirname "$0")"
 export PYTHONDONTWRITEBYTECODE=1
@@ -15,12 +15,13 @@ import sys
 
 if sys.version_info < (3, 10):
     raise SystemExit("Python 3.10+ is required")
-for folder in ("abelian-register", "monotone-pearson"):
+for folder in ("abelian-register", "monotone-pearson", "thresholds"):
     root = pathlib.Path(folder)
-    rows = (root / "MANIFEST.sha256").read_text(encoding="utf-8").splitlines()
+    manifest = "SHA256SUMS" if folder == "thresholds" else "MANIFEST.sha256"
+    rows = (root / manifest).read_text(encoding="utf-8").splitlines()
     for row in rows:
         wanted, name = row.split("  ", 1)
-        if pathlib.Path(name).name != name or not name:
+        if not name or ".." in pathlib.Path(name).parts or pathlib.Path(name).is_absolute():
             raise SystemExit("Invalid manifest entry")
         path = root / name
         if hashlib.sha256(path.read_bytes()).hexdigest() != wanted:
@@ -61,6 +62,7 @@ print(len(actual), "dependency checks reproduced")
 PY
     tail -1 "$2"
 }
-run_checks abelian-register/verify_core.sh "$scratch/register" abelian-register/core.log 425
-run_checks monotone-pearson/verify_pearson.sh "$scratch/pearson" monotone-pearson/verification.log 468
-echo 'PASS: both proof builds, axiom checks and requested data checks.'
+run_checks abelian-register/verify_core.sh "$scratch/register" abelian-register/core.log 633
+run_checks monotone-pearson/verify_pearson.sh "$scratch/pearson" monotone-pearson/verification.log 1087
+sh thresholds/verify.sh
+echo 'PASS: three proof builds, axiom checks and requested data checks.'

@@ -1,0 +1,67 @@
+{
+  "checks": {
+    "accepted_hash": 823,
+    "atoms": 11010,
+    "certified": 477,
+    "coarsened": 338,
+    "direct": 86364,
+    "dot_sites": 6352,
+    "early": 17,
+    "inputs": 500,
+    "leaves": 1577,
+    "nonzero_radii": 3576,
+    "prefix_sites": 5065,
+    "products": 108992,
+    "promised": 214,
+    "retries": 46501
+  },
+  "large": {
+    "W": 1099511627776,
+    "grid": 19,
+    "pieces": 6,
+    "result": [
+      [
+        0,
+        137438953471
+      ]
+    ],
+    "width": 137438953472
+  },
+  "offset": {
+    "W": 1099511627862,
+    "direct": {
+      "accepted_hash": 0,
+      "atoms": 583,
+      "direct": 2112,
+      "early": 0,
+      "grid": 33,
+      "leaves": 0,
+      "min_variance": 301936307045756940846905,
+      "pieces": 163,
+      "products": 0,
+      "retries": 0,
+      "variation": 2,
+      "width": 68719476736
+    },
+    "hashed": {
+      "accepted_hash": 341,
+      "atoms": 583,
+      "direct": 0,
+      "early": 322,
+      "grid": 33,
+      "leaves": 322,
+      "min_variance": 301936307045756940846905,
+      "pieces": 257,
+      "products": 10848,
+      "retries": 20252,
+      "variation": 2,
+      "width": 68719476736
+    },
+    "result": [
+      [
+        0,
+        34359738370
+      ]
+    ]
+  }
+}

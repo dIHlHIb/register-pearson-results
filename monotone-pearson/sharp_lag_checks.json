@@ -1,0 +1,89 @@
+{
+  "periods": [
+    {
+      "chord_deviation": "0",
+      "energy": 8,
+      "lag": 1,
+      "one_bit_loss": 2,
+      "pieces": 1,
+      "sharp_drop": 4,
+      "width": 3
+    },
+    {
+      "chord_deviation": "5/2",
+      "energy": 210,
+      "lag": 2,
+      "one_bit_loss": 5,
+      "pieces": 3,
+      "sharp_drop": 48,
+      "width": 18
+    },
+    {
+      "chord_deviation": "16/3",
+      "energy": 1920,
+      "lag": 3,
+      "one_bit_loss": 8,
+      "pieces": 8,
+      "sharp_drop": 288,
+      "width": 72
+    },
+    {
+      "chord_deviation": "4880/41",
+      "energy": 2480992,
+      "lag": 41,
+      "one_bit_loss": 122,
+      "pieces": 4,
+      "sharp_drop": 26896,
+      "width": 492
+    },
+    {
+      "chord_deviation": "195585/256",
+      "energy": 301989376,
+      "lag": 256,
+      "one_bit_loss": 767,
+      "pieces": 2,
+      "sharp_drop": 524288,
+      "width": 1536
+    },
+    {
+      "chord_deviation": "787456/513",
+      "energy": 1215050760,
+      "lag": 513,
+      "one_bit_loss": 1538,
+      "pieces": 1,
+      "sharp_drop": 1052676,
+      "width": 1539
+    }
+  ],
+  "short": {
+    "1": {
+      "best": "2",
+      "checked": 14,
+      "lengths": [
+        2,
+        3
+      ]
+    },
+    "2": {
+      "best": "128/35",
+      "checked": 252,
+      "lengths": [
+        6
+      ]
+    },
+    "3": {
+      "best": "27/5",
+      "checked": 4088,
+      "lengths": [
+        9
+      ]
+    },
+    "4": {
+      "best": "1024/143",
+      "checked": 65520,
+      "lengths": [
+        12
+      ]
+    }
+  }
+}

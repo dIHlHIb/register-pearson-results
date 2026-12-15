@@ -1,0 +1,46 @@
+{
+  "constants": {
+    "d": "1/200",
+    "exp_series_last_power": 16,
+    "q": "99/100",
+    "t": "1991/2000"
+  },
+  "moment_tests": 625,
+  "rates": [
+    {
+      "lower_floor_1e10": 36127730,
+      "rho": "0.01",
+      "upper_floor_1e10": 290494055
+    },
+    {
+      "lower_floor_1e10": 366939180,
+      "rho": "0.1",
+      "upper_floor_1e10": 3117398816
+    },
+    {
+      "lower_floor_1e10": 747551874,
+      "rho": "0.2",
+      "upper_floor_1e10": 7018824866
+    },
+    {
+      "lower_floor_1e10": 904069531,
+      "rho": "0.24",
+      "upper_floor_1e10": 9185310849
+    },
+    {
+      "lower_floor_1e10": 9791499387,
+      "rho": "0.248",
+      "upper_floor_1e10": 9791499387
+    },
+    {
+      "lower_floor_1e10": 9885822586,
+      "rho": "0.249",
+      "upper_floor_1e10": 9885822586
+    },
+    {
+      "lower_floor_1e10": 9985268335,
+      "rho": "0.2499",
+      "upper_floor_1e10": 9985268335
+    }
+  ]
+}

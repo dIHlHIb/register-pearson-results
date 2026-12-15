@@ -1,5 +1,33 @@
 # 压缩波形上的精确滑窗 Pearson 匹配
 
+**重复命中要重复付费吗？** 允许把间距取得足够大时，[相同波形的任意多次放置](JOINT_SIGNALS.md)与单次的渐近最优代价一致。不同尺度的波形则能让共同代价逼近每种波形单独代价之和。Lean 验证了[多尺度内积界](JointBound.lean)和[多次放置的抵消恒等式](JointBinary.lean)。一个[有限构造](SPARSE_BOOK.md)只用 109 个模板段，同一文本可以实现任意间距至少为 12 的命中集合，ρ 约为 0.2530324。文本长度指数增长。归一化、布局和极限见书面证明。[按需读入](sparse_book.py) · [数值核验](JointReply.lean)
+
+**同一条二值文本能装下任意判定串吗？** 可以，归一化比值 ρ 的渐近临界值是 **1/4**。[低于它](UNIVERSAL.md)，只换整数模板即可实现全部 2ᴺ 种答案，所有模板共用两个精确分数。固定内部阈值，且段数预算 k 和间隔倒数 G 都充分大时，若比值高出固定量，绝大多数长串连单独定制文本也无法实现。推广到非零阈值用书面证明。Lean 验证零阈值下的[通用构造](UniversalCommon.lean)、[任意文本上的困难串](UniversalWord.lean)和[万亿位参数](UniversalTrillion.lean)。代价在于[文本段数](STORAGE.md)必须指数增长。对 0.248≤ρ<1/4，最优指数恰为 1−H₂((1−2√ρ)/2)，H₂ 是二元熵。归一化和信息论极限用书面证明。[构造程序](universal_words.py) · [计算指数](storage_rate.py)
+
+**能把曲线的最优倍率算准吗？** 间隔 h 的中心化内积差平方最多为 kE · 16h³/(9h²−1)，其中 k 是模板段数，E 是中心化模板能量。Lean 验证了[上界](SharpBound.lean)和[所有 h、k 的等号构造](SharpExact.lean)。[接近等号时，整条曲线也必须接近直线](SHARP_LAG.md)。[任意有限曲线](PROFILES.md)的渐近最优倍率可用有限个二次约束精确表示。三点时只需[四个二次式](three_scores.py)，[Lean 核验包络](ThreeEnvelope.lean)。[局部到全局](LOCALIZATION.md)的证明把这个结果推广到任意有限支撑信号，同一条文本可以隐藏它的不同平移。稳定性、归约及渐近极限见书面证明。
+
+**一整条指定曲线能不能做出来？** 任意非常数整数曲线都可以用二值文本和分段常数模板精确复现，允许统一的偏移和正倍率。[按尺度累加的变化量](TRACES.md)给出模板段数、能量和可达倍率的双向常数界。Lean 已验证[任意等差段模板的下界](TraceNecessity.lean)和[有限整数构造](TraceFinite.lean)。对 N 点、q 个连续整数等级，最坏情况所需段数为 **Θ(min{N,log q})**。固定每窗中 1 的数量时，覆盖所有长度所需的最小常数段预算为 **1+⌈log₂ q⌉**，当 q 为二的幂时允许等差段也无法改进。[计数证明](CAPACITY.md)另附书面推导。[精确生成器](trace_synthesis.py)和[步长编码器](trace_capacity.py)均可直接使用。
+
+**什么时候必须查遍所有位置？** 给定二值文本，只能按起点查询一个未知等差段模板的 Pearson 相关系数。令 ρ=2M/((1−θ²)kG²)，其中 M 是归一化窗口的最小离差平方和，k 是模板段数预算，全局间隔至少为 1/G。每个固定阈值下，目标比值低于 **0.4782312** 时，存在[同一文本上的一族模板](PEAKS.md)，即使只问有没有命中、每次都返回精确实数，也可能需要查遍全部 N 个位置。一个[有限实例](PeakFinite.lean)有 10¹⁸ 个起点，ρ 恰好为 0.4782。[较小的信号生成器](TRAINS.md)可以直接生成一万亿起点的压缩输入。两类孤立命中的渐近临界值都有收敛的有限优化刻画，当前共同上界为 **0.509**。整数证书与决策树已用 Lean 核对，归一化及极限论证另有书面证明。
+
+**只查两端。** 当 ρ 以固定余量超过 **0.525** 且 k,G 充分大时，[十二次布尔查询](EDGES.md)即可决定有没有命中。若要输出全部 I 个命中区间，[扫描器](edge_search.py)至多查询 10I+12 个位置。实际调用使用有限输入判据。查询下界只针对按点查询相关系数的模型，允许直接读取模板时可以利用不同的算法。
+
+**五次布尔查询，最坏情况下不能再少。** 二值文本、等差段模板及全局间隔承诺下，对至少七个起点给出一个新的[有限判据](BULK.md)。通过后，判定串只能是逐位交替、四周期单脉冲或其取反，或者除首尾以外全部相同。只用[至多五次布尔查询](bulk_search.py)即可恢复整串。同一条文本上，窗口长 402,686,738,432，九个起点恰好允许 16 种答案。[Lean 构造](BulkNine.lean)验证了 16 份模板的分段、相关判定和间隔。[自适应决策树下界](BulkOracle.lean)表明，若只能通过各窗口是否命中来了解模板，四次查询无法保证恢复全部判定。上界的局部排除证书由整数程序验证。
+
+**重复判定的极限。** 任意长度为 q 的非恒定二进制词重复 m 次后，归一化方差边界与[固定有限问题](REPEATS.md)给出的极限相差至多 37q/m。对 [010 的重复](PERIODIC.md)，所有 m≥2、任意正段数比都有精确公式。比值大于 1 时，任何有限重复次数都达不到极限，误差为二阶。对 [0011 的周期片段](STABILIZATION.md)，保证所有起始相位都达到极限的最短长度恰为 5 或 7，取决于段数比。
+
+**三窗的完整公式。** 对所有正段数比，二值文本打破周期二的极限恰有 19 段。只用 11 个简单循环就能精确重建整个函数，少一个都不行。把平均耗费和能量多项式相同的循环视为同一种，最小方案恰有 8 种。详见[完整证明和有限输入实例](CURVE.md)及[精确查询](three_curve.py)。改用直线表作统一上界时，绝对误差 0.01、0.001、0.0001 分别最少需要 [3、8、14 条直线](PRICES.md)。
+
+**什么时候只查两个窗口就够？** 对给定的任意短判定序列，我们把可实现的最大归一化方差下界化为一个有限优化问题。文本为二值，文本和模板都按等差段编码。段数比为 3/2 时，三窗判定偏离周期二的极限为 0.723511755 左右。至少有四个起点时，极限降到四次代数数 0.664841356566226… 。段数比从小到大变化时，最容易打破周期二的四窗模式依次是 0001、0110、0001、0011，三个切换点的代数次数为 4、4、8。参见[四窗切换定理与一般次数界](QUARTIC.md)。在有理段数比下，四窗以内的极限都能用根式表示。五窗首次出现[不能用根式表示的最优值](RADICALS.md)，覆盖包含 3/2 的一整段区间，伽罗瓦群是 S₈。在 3/2 处，至少五个起点时的极限约为 0.6457568095。在 29/20 和 153/100 处，五窗极限达到[代数次数上限 12](TWELVE.md)，伽罗瓦群是 S₁₂。两点各有一个邻域，按分数高度计数时，几乎所有有理段数比也达到该上限。有限输入的快速判据只需要向上取整的整数证书。满足全局间隔承诺且判据通过时，前两次相关比较就确定了所有起点的判定。三窗时，任意正有理段数比对应的极限都是有理数或二次无理数。详见[代数公式与线性区间](ALGEBRAIC.md)、[任意固定判定序列](WORDS.md)、[三种精确渐近常数](TRIPLES.md)、[单调段的另一种证明](RIGIDITY.md)和[线性扫描](binary_cutoff.py)。
+
+**没有全局间隔承诺时也能加速吗？** [混合差分扫描](LAG.md)直接求任意整系数等差段上的严格过阈值区间。在万亿样本、331 个起点的构造输入上，Python 单线程中位时间约为 5.26 毫秒，直接逐窗压缩点积为 241 毫秒。随机稠密输入只有五个起点时，直接计算更快。[原始计时](lag_timing.json)附带[复测程序](bench_lag.py)。
+
+**搜索和输出的关系。** 在窗口方差有下界的条件下，[立方根搜索算法](CUBIC.md)用前缀卷积和两项校正缩小搜索代价。特定参数范围内，期望工作量与读取输入加最坏输出量只差对数因子。另见[固定窗口长度](FIXED.md)、[相邻切换的有限判据](CUTOFF.md)和[接近临界值时的输出数](STABILITY.md)。Lean 证明涵盖主要整数不等式及组合计数，实数归一化、极限推导和程序等价性仍需书面论证。
+
+**二值文本的阈值过渡。** 两边各有 R 段、W≥RG、G≤R，间隔至少为 1/G。当 R、G 充分大时，零阈值下的最坏输出是 Θ(RG)，固定非零内部阈值下变成 **Θ(R G^(2/3))**。过渡发生在 |τ| 与 1/√G 同阶时。放宽到三个间距可选的取值即可恢复 Θ(RG)。下界构造中每个窗口的取值及重数都完全相同。详见[统一定理](BINARY.md)、[带符号求和](BinaryAlternation.lean)、[三次不等式](BinaryCubic.lean)和[构造与计数](BinaryMix.lean)。另有[三个具体大实例](BinaryExamples.lean)，其中一个二值文本在阈值 1/4096 下恰有 2,932,028,211,200 个孤立命中。
+
+**只用几种幅值会少出多少结果？** 若文本只有 k+1 种取值，零阈值的五项紧界中可以把 H 换成 min{k,H}，允许取值间距任意大。若文本是绝对值至多 2^(B−1) 的整数，可以改用 min{B,H}。两个限制同时施加时取三者最小值。模板仍可使用任意实数幅值。对固定非零阈值，按实际占用的幅值尺度数也有紧界，二值文本的更强结论见上文。取值个数与其他参数同时增长时的紧性仍待证明。详见[定理、算法与证明范围](ALPHABET.md)、[整数单侧界](AlphabetUpper.lean)、[分段混合估计](AlphabetCost.lean)及[有限构造](SeparateLower.lean)。
+
 [独立段数定理与完整推导](ASYMMETRIC.md) · [单侧上界](AsymmetricUpper.lean) · [五项下界](SeparateLower.lean)
 
 **文本和模板分别限段。** 文本至多 r 段，模板至多 s 段，沿用下文的窗口长度、范数倍比与阈值间隔，则零阈值下最坏输出区间数为 **Θ(min{W, rs, rG², sHG², G√(rsH)})**，适用 r≥8、s≥9、W≥4、H≥1、G≥5。每个固定的内部阈值也有同阶结论，此时 r、s、G 要充分大，常数可依赖阈值。新上界 O(sHG²) 甚至只需模板分段单调，允许任意整数文本。单侧上界与零阈值的有限下界均从实际整数序列形式化，其他上界和非零阈值的参数校准仍含书面证明。
@@ -93,13 +121,13 @@ Python 的自动入口为 `from adaptive_grid import auto`，随后调用 `inter
 在解压目录执行如下命令。Lean 4.19.0 只用 Std，Python 3.10 以上。环境变量 LEAN 与 MATLAB 可以分别指向可执行文件路径。
 
     sh verify_pearson.sh
-    RUN_MATLAB=1 sh verify_pearson.sh
+    RUN_NATIVE=1 RUN_MATLAB=1 sh verify_pearson.sh
 
 计时单独执行，不对机器相关的数字做相等断言。
 
     matlab -singleCompThread -batch "benchPearson; benchCertificate; benchEvents; benchGrid; benchAdaptive; benchBox; benchCatalog; benchTrillion(false); benchTrillion(true)"
 
-[验证记录](verification.log)包括从空的模块目录编译 117 个模块、441 项公理依赖检查和十四套 Python 对照。程序覆盖[密集逐窗核验与 OV](match_checks.json)、[等重投影](projection_checks.json)、[块误差](certified_checks.json)、[样条事件](events_checks.json)、[分层碰撞](grid_checks.json)、[自动模式](adaptive_checks.json)、[包卷积](box_checks.json)、[变差及插值](variation_checks.json)、[联合下界](joint_checks.json)、[固定正阈值](carrier_checks.json)、[阶跃算法](step_checks.json)、[大规模压缩实例](trillion_checks.json)、[二维整点与漂移](drift_checks.json)和[事件目录](catalog_checks.json)。MATLAB 检查包括 1,200 组原生整数对照、84 组稠密相关对照、相等阈值、常量输入、万亿样本的单斜坡、单调编码实例和筛选回退。
+[验证记录](verification.log)包括从空的模块目录编译 302 个模块、1087 项公理依赖检查、四十九套基础 Python 对照和一套可选的原生实现对照。程序覆盖[密集逐窗核验与 OV](match_checks.json)、[等重投影](projection_checks.json)、[块误差](certified_checks.json)、[样条事件](events_checks.json)、[分层碰撞](grid_checks.json)、[自动模式](adaptive_checks.json)、[包卷积](box_checks.json)、[变差及插值](variation_checks.json)、[联合下界](joint_checks.json)、[固定正阈值](carrier_checks.json)、[独立段数](separate_checks.json)、[取值与尺度](alphabet_checks.json)、[二值阈值过渡](binary_checks.json)、[立方根搜索](cubic_checks.json)、[切换判据](cutoff_checks.json)、[稳定性](stability_checks.json)、[三窗极限](triple_checks.json)、[联合预算](word_checks.json)、[四窗序列](patterns_checks.json)、[搜索判据表](forcing_checks.json)、[独立上界审计](complete_checks.json)、[代数证书](algebraic_checks.json)、[四窗精确值](quartic_checks.json)、[三次切换](phases_checks.json)、[五窗与伽罗瓦群](five_checks.json)、[十二次紧界](twelve_checks.json)、[最小判据表](prices_checks.json)、[三窗完整分类](curve_checks.json)、[周期三精确公式](periodic_checks.json)、[周期四稳定长度](stabilization_checks.json)、[七窗排除](bulk_checks.json)、[九窗查询下界](bulk_family_checks.json)、[混合差分](lag_checks.json)、[阶跃算法](step_checks.json)、[大规模压缩实例](trillion_checks.json)、[二维整点与漂移](drift_checks.json)、[事件目录](catalog_checks.json)、[任意曲线](trace_synthesis_checks.json)、[段数容量](trace_capacity_checks.json)、[锐界](sharp_lag_checks.json)、[三点包络](three_scores_checks.json)、[通用文本](universal_checks.json)、[存储指数](storage_checks.json)、[稀疏命中词典](sparse_book_checks.json)和[编译接口](native_checks.json)。单独选跑的 MATLAB 检查包括 1,200 组原生整数对照、84 组稠密相关对照、相等阈值、常量输入、万亿样本的单斜坡、单调编码实例和筛选回退。
 
 **新结果的证明范围**见 [BOX.md](BOX.md#形式化边界)。[对齐和局部矩](BoxPackets.lean)、[路径到判定](BoxCertificate.lean)、[费用估计](BoxWork.lean) 与 [脉冲下界](PulseFamily.lean) 分开核验。全局分块及部分复杂度推导依赖书面证明。
 

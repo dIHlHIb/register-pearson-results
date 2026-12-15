@@ -1,0 +1,98 @@
+{
+  "checks": {
+    "binary_floor_checks": 3586,
+    "constant_gate_starts": 1305670057985,
+    "inserted_windows": 4032,
+    "monotone_partitions": 1135,
+    "overlap_bands": 69,
+    "overlap_inequalities": 223639,
+    "rank_instances": 28560
+  },
+  "many": [
+    {
+      "G": 512,
+      "W": 17179869184,
+      "coefficient": 24212346477484500,
+      "count": 21,
+      "gate": [
+        true,
+        true,
+        41
+      ],
+      "minority": 12198336,
+      "positions": 41,
+      "r": 188,
+      "s": 128,
+      "scale": 18446744073709551616,
+      "threshold": "1/2"
+    },
+    {
+      "G": 512,
+      "W": 17179869184,
+      "coefficient": -13537363264061354,
+      "count": 65,
+      "gate": [
+        true,
+        true,
+        129
+      ],
+      "minority": 29761193,
+      "positions": 129,
+      "r": 450,
+      "s": 258,
+      "scale": 18446744073709551616,
+      "threshold": "-1/3"
+    },
+    {
+      "G": 512,
+      "W": 17179869184,
+      "coefficient": 0,
+      "count": 129,
+      "gate": [
+        true,
+        true,
+        257
+      ],
+      "minority": 65787925,
+      "positions": 257,
+      "r": 759,
+      "s": 502,
+      "scale": 18446744073709551616,
+      "threshold": "0"
+    },
+    {
+      "G": 512,
+      "W": 17179869184,
+      "coefficient": 43256977319598050,
+      "count": 257,
+      "gate": [
+        true,
+        true,
+        513
+      ],
+      "minority": 73128660,
+      "positions": 513,
+      "r": 1771,
+      "s": 1003,
+      "scale": 18446744073709551616,
+      "threshold": "2/3"
+    },
+    {
+      "G": 4096,
+      "W": 4398046511104,
+      "coefficient": 3002422977266610,
+      "count": 9,
+      "gate": [
+        true,
+        true,
+        17
+      ],
+      "minority": 460518838697,
+      "positions": 17,
+      "r": 65560,
+      "s": 65536,
+      "scale": 18446744073709551616,
+      "threshold": "1/2"
+    }
+  ]
+}

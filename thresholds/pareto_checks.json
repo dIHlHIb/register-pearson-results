@@ -1,0 +1,77 @@
+{
+  "caps_by_hull": 4081,
+  "examples": [
+    {
+      "length": 8,
+      "queries": [
+        [
+          1,
+          4
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        27,
+        25,
+        25,
+        25,
+        25
+      ]
+    },
+    {
+      "length": 14,
+      "queries": [
+        [
+          6,
+          6
+        ]
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        65,
+        64
+      ]
+    },
+    {
+      "length": 10,
+      "queries": [
+        [
+          2,
+          6
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          7,
+          1
+        ]
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        47,
+        46,
+        46
+      ]
+    }
+  ],
+  "feasible": 2249,
+  "infeasible": 1832,
+  "rectangle_cases": 497
+}

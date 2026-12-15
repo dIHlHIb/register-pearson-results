@@ -1,0 +1,140 @@
+{
+  "lag_stats": {
+    "defects": 8,
+    "pairs": 8,
+    "cells": 166
+  },
+  "samples_ms": {
+    "promised": [
+      4.1692,
+      3.9099,
+      3.882,
+      3.8945,
+      3.8781
+    ],
+    "lag_two": [
+      5.34,
+      5.7418,
+      5.2406,
+      5.2609,
+      5.2346
+    ],
+    "direct": [
+      244.0807,
+      240.9931,
+      238.8401,
+      239.7418,
+      241.1737
+    ],
+    "all_pairs": [
+      1918.4214,
+      1921.5173,
+      1933.1475,
+      1918.3883,
+      1929.2182
+    ]
+  },
+  "stress": [
+    {
+      "replacements": 0,
+      "output": 1,
+      "defects": 0,
+      "pairs": 0,
+      "cells": 169,
+      "lag": 4.6614,
+      "direct": 184.7478
+    },
+    {
+      "replacements": 8,
+      "output": 13,
+      "defects": 39,
+      "pairs": 406,
+      "cells": 286,
+      "lag": 4.92,
+      "direct": 184.6667
+    },
+    {
+      "replacements": 64,
+      "output": 8,
+      "defects": 306,
+      "pairs": 3295,
+      "cells": 336,
+      "lag": 5.846,
+      "direct": 186.4188
+    },
+    {
+      "replacements": 512,
+      "output": 10,
+      "defects": 2118,
+      "pairs": 22292,
+      "cells": 336,
+      "lag": 11.001,
+      "direct": 197.4796
+    },
+    {
+      "replacements": 2216,
+      "output": 9,
+      "defects": 4380,
+      "pairs": 46211,
+      "cells": 336,
+      "lag": 17.4374,
+      "direct": 217.6776
+    }
+  ],
+  "short": [
+    {
+      "starts": 1,
+      "lag": 0.6784,
+      "direct": 0.6487,
+      "defects": 0,
+      "pairs": 0,
+      "cells": 1
+    },
+    {
+      "starts": 3,
+      "lag": 1.0077,
+      "direct": 0.972,
+      "defects": 0,
+      "pairs": 0,
+      "cells": 3
+    },
+    {
+      "starts": 5,
+      "lag": 1.6408,
+      "direct": 1.2983,
+      "defects": 595,
+      "pairs": 1188,
+      "cells": 5
+    },
+    {
+      "starts": 12,
+      "lag": 2.5402,
+      "direct": 2.4341,
+      "defects": 605,
+      "pairs": 5373,
+      "cells": 12
+    },
+    {
+      "starts": 48,
+      "lag": 7.0794,
+      "direct": 8.2838,
+      "defects": 637,
+      "pairs": 26685,
+      "cells": 48
+    },
+    {
+      "starts": 180,
+      "lag": 24.0775,
+      "direct": 29.8961,
+      "defects": 769,
+      "pairs": 105381,
+      "cells": 180
+    }
+  ],
+  "median_ms": {
+    "promised": 3.8945,
+    "lag_two": 5.2609,
+    "direct": 240.9931,
+    "all_pairs": 1921.5173
+  }
+}
