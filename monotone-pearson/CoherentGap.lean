@@ -2,15 +2,15 @@ import CoherentPower
 namespace Coherent
 open BlockError CorrelationKernel Pulses MarginRaw
 
-theorem norm {P m r q b i : Nat} (len : P=2*m) (pos : 0<P)
-    (qp : 0<q) (qfit : q≤b) (fit : b≤r) (hi : i<r*P) :
-    let W := r*P+q*P
-    let x := shift (input r P q b) i
+theorem norm {P m r S q b i : Nat} (len : P=2*m) (pos : 0<P)
+    (qp : 0<q) (qfit : q≤b) (fit : b≤r) (hi : i<r*P) (room : r*P≤S) :
+    let W := S+q*P
+    let x := shift (spaced S P q b) i
     let z := (W:Int)*((b:Int)*sq (A b) (i/P))
     0<cov W x x ∧ z≤8*cov W x x ∧ cov W x x≤3*z ∧
       (i/P<b → cov W x x=(W:Int)*(q+b-1)-(q+b-1:Int)*(q+b-1)) := by
-  let W := r*P+q*P
-  let x := shift (input r P q b) i
+  let W := S+q*P
+  let x := shift (spaced S P q b) i
   let j := i/P
   have small : j<r := (Nat.div_lt_iff_lt_mul pos).mpr hi
   have cap : 2*((b-1-j:Nat)+(j+q))≤W := by
@@ -19,9 +19,9 @@ theorem norm {P m r q b i : Nat} (len : P=2*m) (pos : 0<P)
     unfold W; omega
   have wp : (0:Int)<W := by unfold W; omega
   have first : total W x=((b-1-j:Nat):Int)+total (j+q) (heights q b) :=
-    windowTotal pos b q i fit hi id rfl rfl
+    windowTotal pos b q i (Nat.le_trans fit ((Nat.le_div_iff_mul_le pos).mpr room)) (by omega) id rfl rfl
   have second : total W (fun k => x k*x k)=raw q b j :=
-    windowTotal pos b q i fit hi (fun a => a*a) rfl rfl
+    windowTotal pos b q i (Nat.le_trans fit ((Nat.le_div_iff_mul_le pos).mpr room)) (by omega) (fun a => a*a) rfl rfl
   have h := rawBounds qp qfit j
   dsimp only at h
   have pow : (0:Int)<A b j := (growth _).1
@@ -74,12 +74,12 @@ theorem algebra {b q m g W a u e : Int}
   exact Int.le_trans (same (by ac_rfl : 3*(W*(b*(a*a)))*(W*(q*(2*m))) =
     3*2*(W*W)*(b*m*(q*(a*a))))) (Int.le_trans z (same (by ac_rfl)))
 
-theorem gap {P m r q b i g : Nat} (len : P=2*m) (pos : 0<P)
-    (qp : 0<q) (qfit : q≤b) (fit : b≤r) (hi : i<r*P) (pay : b*m≤q*(g*g)) :
-    MarginZero (input r P q b) (wave (r*P+q*P) (q*P)) (r*P+q*P)
+theorem gap {P m r S q b i g : Nat} (len : P=2*m) (pos : 0<P)
+    (qp : 0<q) (qfit : q≤b) (fit : b≤r) (hi : i<r*P) (room : r*P≤S) (pay : b*m≤q*(g*g)) :
+    MarginZero (spaced S P q b) (wave (S+q*P) (q*P)) (S+q*P)
       (24*((g:Int)*g)) i := by
-  let W := r*P+q*P
-  let x := shift (input r P q b) i
+  let W := S+q*P
+  let x := shift (spaced S P q b) i
   let y := wave W (q*P)
   let u := total q (fun k => heights q b (i/P+k))
   have wp : (0:Int)<W := by unfold W; omega
@@ -92,10 +92,10 @@ theorem gap {P m r q b i g : Nat} (len : P=2*m) (pos : 0<P)
     simp [len]
   have xy : cov W x y=(W:Int)*(u*signed i) := by
     rw [cov,show total W y=0 from zero,Int.mul_zero,Int.sub_zero]
-    exact congrArg (fun v => (W:Int)*v) (coherent len pos (r*P) q i (heights q b) (train P P (shield b)))
+    exact congrArg (fun v => (W:Int)*v) (coherent len pos S q i (heights q b) (train P P (shield b)))
   have c : cov W x y*cov W x y=(W:Int)*u*(W*u) := by
     rw [xy]; unfold signed; split <;> simp [Int.mul_neg,Int.neg_mul]
-  obtain ⟨ex,_,lim,_⟩ := norm len pos qp qfit fit hi
+  obtain ⟨ex,_,lim,_⟩ := norm len pos qp qfit fit hi room
   change 0<cov W x x*cov W y y ∧ cov W x x*cov W y y≤_* (cov W x y*cov W x y)
   rw [covY,c]
   have pay' : (b:Int)*m≤q*((g:Int)*g) := by

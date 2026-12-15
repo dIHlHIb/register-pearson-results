@@ -1,5 +1,7 @@
 # 任意分段等差整数波形的间隔敏感搜索
 
+[独立段数定理](ASYMMETRIC.md)把文本和模板的段数分别作为参数，得到五项紧界。新增的 O(sHG²) 一项不要求文本压缩。[Lean 上界](AsymmetricUpper.lean) · [零阈值下界](SeparateLower.lean)
+
 固定总段数预算、模板长度、能量倍比和间隔时，见[四参数联合最坏输出定理](JOINT.md)。
 
 [程序](box_grid.py) · [逐点对照](check_box.py) · [构造与变差](VARIATION.md) · [机器证明范围](#形式化边界)

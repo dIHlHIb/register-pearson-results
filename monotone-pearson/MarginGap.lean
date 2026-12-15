@@ -44,7 +44,7 @@ private theorem triangle {A B x y V : Int}
   rw [Int.mul_comm B A,show 36*y*x*V=36*x*y*V by ac_rfl]
   omega
 
-private theorem increase {G q V a b x : Int}
+theorem increase {G q V a b x : Int}
     (gp : 0<G) (qp : 0<q) (vp : 0<V) (xp : 0≤x)
     (lo : a≤0 ∨ (G*q*a)*(G*q*a)≤36*x*x*V)
     (err : (G*(a-b))*(G*(a-b))<36*V) (hb : 0<b) :

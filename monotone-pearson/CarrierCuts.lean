@@ -99,10 +99,11 @@ theorem textCuts (fit : d.Fits) (pos : 0<d.carrier) (rp : 0<d.rounds) :
   unfold span
   rw [Nat.add_mul]; omega
 
-theorem patternCuts {q c : Nat} (fit : d.Fits)
+theorem groupedCuts {J q c : Nat} (fit : d.Fits)
+    (groups : Pieces d.base d.carrier J)
     (part : Pieces d.template (d.rounds*d.period+d.padding) c)
     (tail : ∀ l, q≤l → l<d.carrier → d.ripple l=0) :
-    Pieces d.template d.width (c+(d.carrier+q*d.period)+1) := by
+    Pieces d.template d.width (c+(J+q*d.period)+1) := by
   let P := d.period
   let s := d.rounds*P+d.padding
   let n := d.carrier*P
@@ -112,8 +113,9 @@ theorem patternCuts {q c : Nat} (fit : d.Fits)
     rw [fit.layout,span,Nat.add_mul]; omega
   rw [len]
   apply part.together
-  let cuts := (List.range d.carrier).map (fun l => n-l*P)
-  refine ⟨cuts++(List.range (q*P)).map (fun i => n-1-i),by simp [cuts,P],?_⟩
+  obtain ⟨jumps,js,mem⟩ := groups
+  let cuts := jumps.map (fun l => n-l*P)
+  refine ⟨cuts++(List.range (q*P)).map (fun i => n-1-i),by simp [cuts,P]; omega,?_⟩
   intro i lo hi ne
   let u := n-1-i
   have eq : i=n-1-u := by unfold u; change i<n at hi; omega
@@ -144,10 +146,42 @@ theorem patternCuts {q c : Nat} (fit : d.Fits)
       have := (Nat.le_div_iff_mul_le hp).mpr (Nat.le_trans (Nat.div_mul_le_self u P) (show u≤u+1 by omega))
       omega
     omega
-  exact List.mem_append_left _ (List.mem_map.mpr ⟨(u+1)/P,
-    List.mem_range.mpr ((Nat.div_lt_iff_lt_mul hp).mpr prev),by rw [mult]; omega⟩)
+  have a := showAt u (by omega) (by omega)
+  have b := showAt (u+1) prev (by omega)
+  rw [←eq] at a
+  rw [show n-1-(u+1)=i-1 by omega] at b
+  have lt := (Nat.div_lt_iff_lt_mul hp).mpr prev
+  have pos : 0<(u+1)/P := by
+    apply Nat.pos_of_ne_zero
+    intro zero
+    rw [zero,Nat.zero_mul] at mult
+    omega
+  have al : u/P=(u+1)/P-1 := by
+    have ht := Nat.div_add_mod u P
+    have bound := Nat.mod_lt u hp
+    have l := (Nat.le_div_iff_mul_le hp).mpr (Nat.le_trans (Nat.div_mul_le_self u P) (show u≤u+1 by omega))
+    apply Nat.le_antisymm (by omega)
+    apply Nat.le_of_not_gt
+    intro wrong
+    have := Nat.mul_le_mul_right P (show u/P+2≤(u+1)/P by omega)
+    rw [Nat.add_mul,Nat.mul_comm (u/P)] at this
+    omega
+  have hit : (u+1)/P∈jumps := by
+    apply mem _ (by omega) lt
+    intro same
+    rw [al] at a
+    exact ne (a.trans (b.trans same).symm)
+  exact List.mem_append_left _ (List.mem_map.mpr ⟨_,hit,by rw [mult]; omega⟩)
+
+theorem patternCuts {q c : Nat} (fit : d.Fits)
+    (part : Pieces d.template (d.rounds*d.period+d.padding) c)
+    (tail : ∀ l, q≤l → l<d.carrier → d.ripple l=0) :
+    Pieces d.template d.width (c+(d.carrier+q*d.period)+1) := by
+  apply d.groupedCuts fit _ part tail
+  exact ⟨List.range d.carrier,by simp,fun i _ hi _ => List.mem_range.mpr hi⟩
 
 #print axioms textCuts
+#print axioms groupedCuts
 #print axioms patternCuts
 end Data
 end Carrier

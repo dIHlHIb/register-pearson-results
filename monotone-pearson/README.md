@@ -1,5 +1,9 @@
 # 压缩波形上的精确滑窗 Pearson 匹配
 
+[独立段数定理与完整推导](ASYMMETRIC.md) · [单侧上界](AsymmetricUpper.lean) · [五项下界](SeparateLower.lean)
+
+**文本和模板分别限段。** 文本至多 r 段，模板至多 s 段，沿用下文的窗口长度、范数倍比与阈值间隔，则零阈值下最坏输出区间数为 **Θ(min{W, rs, rG², sHG², G√(rsH)})**，适用 r≥8、s≥9、W≥4、H≥1、G≥5。每个固定的内部阈值也有同阶结论，此时 r、s、G 要充分大，常数可依赖阈值。新上界 O(sHG²) 甚至只需模板分段单调，允许任意整数文本。单侧上界与零阈值的有限下界均从实际整数序列形式化，其他上界和非零阈值的参数校准仍含书面证明。
+
 [局部周期与漂移](PERIOD.md) · [公开时间戳测量](CATALOG.md) · [固定阈值定理](POSITIVE.md) · [常值段加速及 MATLAB 复现](STEPS.md) · [Lean 主证书](CarrierCertificate.lean)
 
 模板长 10¹⁸ 的合成例有 2⁴⁰ 个候选起点，输入合计 1,546 段。严格按 0.9999 阈值返回 65,536 个区间。运行 `python3 -B trillion.py --full` 或 `matlab -singleCompThread -batch "benchTrillion"` 可核对答案。后者还测量四条压缩计算路径。用 `benchTrillion(true)` 复跑含漂移的 768 区间变体。用 `benchCatalog` 测量 12 个基于公开事件目录的查询。

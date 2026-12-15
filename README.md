@@ -10,7 +10,7 @@ Use a clean checkout, a POSIX shell, Lean **4.19.0** and Python **3.10+**. The r
 sh verify.sh
 ```
 
-The script verifies both SHA-256 manifests, builds the Lean modules in fresh temporary directories with warnings treated as errors, compares 821 axiom dependency reports against the included logs, and reruns the integer tests. A dependency report can use `propext`, `Classical.choice` and `Quot.sound`. The counts describe the checks performed, not a count of independent results.
+The script verifies both SHA-256 manifests, builds the Lean modules in fresh temporary directories with warnings treated as errors, compares 844 axiom dependency reports against the included logs, and reruns the integer tests. A dependency report can use `propext`, `Classical.choice` and `Quot.sound`. The counts describe the checks performed, not a count of independent results.
 
 To include the MATLAB interface tests, use `RUN_MATLAB=1 sh verify.sh`. MATLAB must have a working Python interface. Set `LEAN` or `MATLAB` to specify the corresponding executable. Optional synthesis and machine-specific timing experiments have separate scripts in the two project directories. Timings are examples for the stated synthetic workloads. Absolute times and speedups can differ across machines. The manifests cover the research files, so use the individual project scripts if deliberately editing the sources.
 
@@ -35,7 +35,13 @@ Let t ≥ 2 words in a finite abelian group have arbitrary lengths at least thre
 
 Two integer sequences are given as arithmetic-progression segments, with jumps allowed. Return every maximal interval of starts whose correlation strictly exceeds a threshold. Take at most R segments in total, a fixed template length W, and a text length allowed to vary from W to 2W. Assume nonconstant windows and template, a ratio at most 2^(H−1) between the largest and smallest centered window norms, and distance at least 1/G from the threshold at every start.
 
-For integer R≥16, W≥4, H≥1 and G≥5, the worst number of intervals is
+With [separate budgets](monotone-pearson/ASYMMETRIC.md) of r text pieces and s template pieces the sharp worst-case interval count is
+
+    Θ(min{W, rs, rG², sHG², G√(rsH)}).
+
+At threshold zero this holds for r≥8, s≥9, W≥4, H≥1, G≥5. For each fixed threshold strictly between −1 and 1, r,s,G must be sufficiently large depending on the threshold. The [template-only upper bound](monotone-pearson/AsymmetricUpper.lean) of O(sHG²) works for arbitrary text and even nonlinear monotone template pieces. The [zero-threshold lower bound](monotone-pearson/SeparateLower.lean) constructs integer step signals for the given budgets.
+
+With a **combined** budget R≥16, W≥4, H≥1 and G≥5, the worst number at threshold zero is
 
     Θ(min{W, R², RG², RG√H}).
 
@@ -48,7 +54,7 @@ For integer step signals, it suffices to find a common period of the text slices
 
 [Periodic sweeps](monotone-pearson/PERIOD.md) · [Convexity](monotone-pearson/DriftCell.lean) · [Integer solver](monotone-pearson/integer_cell.py) · [Fixed thresholds](monotone-pearson/POSITIVE.md) · [Integer construction](monotone-pearson/CarrierCertificate.lean) · [Step algorithm and benchmark](monotone-pearson/STEPS.md) · [Model and usage](monotone-pearson/README.md) · [Joint bound](monotone-pearson/JOINT.md) · [Variation proof](monotone-pearson/VARIATION.md) · [Search and proof scope](monotone-pearson/BOX.md) · [Lean witness](monotone-pearson/CoherentSharp.lean) · [Path certificate](monotone-pearson/BoxCertificate.lean) · [Timing and controls](monotone-pearson/MEASUREMENTS.md) · [Build log](monotone-pearson/verification.log)
 
-**Scope of verification.** The formal developments cover the stated register theorems and core Pearson constructions, identities and certificates. The global variation estimates, the complete amortized search analysis, asymptotic parameter choices, rounding, padding in the zero-threshold construction, the integer solver, and the equivalence of the programs to the mathematical models include written arguments or tests. The Lean build does not certify the implementation or establish priority.
+**Scope of verification.** The formal developments cover the stated register theorems and core Pearson constructions, identities and certificates. The other variation bounds involving text compression, the complete amortized search analysis, the nonzero-threshold asymptotic calibration and rounding, the integer solver, and the equivalence of the programs to the mathematical models include written arguments or tests. The Lean build does not certify the implementation or establish priority.
 
 ## Related work
 

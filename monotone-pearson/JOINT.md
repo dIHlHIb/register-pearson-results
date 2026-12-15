@@ -1,5 +1,7 @@
 # 四个预算同时给定时，究竟要写多少区间
 
+[独立段数定理](ASYMMETRIC.md)把文本和模板的段数分别作为参数，得到五项紧界。新增的 O(sHG²) 一项不要求文本压缩。[Lean 上界](AsymmetricUpper.lean) · [零阈值下界](SeparateLower.lean)
+
 [固定阈值推广](POSITIVE.md)给出每个固定 −1<τ<1 在 G 充分大时的同阶下界，允许常数依赖 τ。下文的上界对所有阈值统一成立。
 
 **主结论。** 给定整数 R≥16、W≥4、H≥1、G≥5。考虑以下一类整数波形。
@@ -65,6 +67,6 @@
 
 ## 可复核范围
 
-[Coherent.attain](CoherentSharp.lean)将段切点证书、真实波形的区间计数、逐窗平方间隔和能量上下界联结起来，最小长度版本 W=(r+q)P 已由 Lean 从信号定义核验。它调用[同相求和](Coherent.lean)、[出入窗计数](CoherentMass.lean)、[平方和递推](CoherentPower.lean)和[归一化](CoherentGap.lean)。形式化的 Segments 按可覆盖二阶差分的切点列表计数。上文另按直接可存储的普通段数给界。
+[Coherent.attain](CoherentSharp.lean)将段切点证书、真实波形的区间计数、逐窗平方间隔和能量上下界联结起来，最小长度版本 W=(r+q)P 已由 Lean 从信号定义核验。推广版 `attainAt` 还允许 W≥(r+q)P。它调用[同相求和](Coherent.lean)、[出入窗计数](CoherentMass.lean)、[平方和递推](CoherentPower.lean)和[归一化](CoherentGap.lean)。形式化的 Segments 按可覆盖二阶差分的切点列表计数。上文另按直接可存储的普通段数给界。
 
-[CoherentScale.quota 与 selector](CoherentScale.lean)核验整数配额和四个预算间的常数比较，取整规则满足它们的前提由上文推导。任意 W 的补零、实数范数比的换算和变差上界有书面证明。[独立程序](check_joint.py)按上述公式实际构造并逐点计算，660 组、21,870 个窗口均验证正确，覆盖 536 组补零、145 组同时读到多个脉冲、376 组能量恒定的情形。[原始统计](joint_checks.json)。
+[CoherentScale.quota 与 selector](CoherentScale.lean)核验整数配额和四个预算间的常数比较，取整规则满足它们的前提由上文推导。任意 W 的补零与平方范数倍比另见[独立预算的形式化下界](SeparateLower.lean)。涉及文本段数的变差上界仍含书面证明。[独立程序](check_joint.py)按上述公式实际构造并逐点计算，660 组、21,870 个窗口均验证正确，覆盖 536 组补零、145 组同时读到多个脉冲、376 组能量恒定的情形。[原始统计](joint_checks.json)。

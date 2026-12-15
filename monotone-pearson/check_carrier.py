@@ -19,12 +19,13 @@ def closed(w):
     assert Fraction(w.U*sum(a)+w.B*sum(b),scale)==(w.U+w.B/lam)*series(w.T)
     raw = w.U**2*sum(x*x for x in a)+w.B*sum(x*x for x in b)
     assert Fraction(raw,scale**2)==(w.U**2+w.B/lam**2)*series(w.T,2)
+    common = sum(lam**(-l-(l//w.hold)*w.hold) for l in range(w.L))
     base = sum((w.U*x+w.B*y)*v for x,y,v in zip(a,b,w.v))
-    assert Fraction(base,scale*w.v[0])==(w.U+w.B/lam)*series(w.L,2)
+    assert Fraction(base,scale*w.v[0])==(w.U+w.B/lam)*common
     assert Fraction(a[0]-b[-1],scale)==1-lam**(-w.T)
     assert Fraction(a[0]**2-b[-1]**2,scale**2)==1-lam**(-2*w.T)
     gain = sum((x-y)*v for x,y,v in zip(a,b,w.v))
-    assert Fraction(gain,scale*w.v[0])==(1-1/lam)*series(w.L,2)
+    assert Fraction(gain,scale*w.v[0])==(1-1/lam)*common
 
 
 def trial(w, dense, totals):
@@ -36,7 +37,7 @@ def trial(w, dense, totals):
     W = w.W
     assert a.n == W+w.S-1 and b.n == W and b.sums[-1] == 0
     assert w.Y == W*b.squares[-1]
-    assert len(x) <= 6*(w.T+w.r)+3 and len(y) <= 5+w.L+w.q*w.P
+    assert len(x) <= 6*(w.T+w.r)+3 and len(y) <= 5+(w.L+w.hold-1)//w.hold+w.q*w.P
     baseline = w.profile(0)[0]
     last, top = w.profile(w.r-1)
     h = 1

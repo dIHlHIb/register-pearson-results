@@ -1,0 +1,61 @@
+{
+  "examples": [
+    {
+      "G": 35,
+      "H": 8,
+      "K": 245,
+      "W": 4096,
+      "r": 100000,
+      "s": 9,
+      "template_runs": 3,
+      "text_runs": 587
+    },
+    {
+      "G": 60,
+      "H": 1,
+      "K": 144,
+      "W": 4096,
+      "r": 8,
+      "s": 100000,
+      "template_runs": 289,
+      "text_runs": 3
+    },
+    {
+      "G": 47,
+      "H": 7,
+      "K": 304,
+      "W": 2001,
+      "r": 306,
+      "s": 78,
+      "template_runs": 17,
+      "text_runs": 95
+    },
+    {
+      "G": 45,
+      "H": 5,
+      "K": 11,
+      "W": 71,
+      "r": 88,
+      "s": 100,
+      "template_runs": 3,
+      "text_runs": 33
+    }
+  ],
+  "grouped": {
+    "constant_norm": 0,
+    "geometric_growth": 20,
+    "instances": 20,
+    "intervals_checked": 352,
+    "literal_windows": 960
+  },
+  "parameter_tests": 13750,
+  "zero": {
+    "equal_energy": 52,
+    "examples": 184,
+    "padding": 184,
+    "partial_last_group": 64,
+    "template_heavier": 39,
+    "text_heavier": 141,
+    "windows": 31506
+  }
+}

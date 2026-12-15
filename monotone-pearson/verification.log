@@ -506,7 +506,8 @@ Checking CoherentGap.lean
 'Coherent.algebra' depends on axioms: [propext, Quot.sound]
 'Coherent.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking CoherentSharp.lean
-'Coherent.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coherent.spacedSupport' depends on axioms: [propext, Quot.sound]
+'Coherent.attainAt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Coherent.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking CoherentScale.lean
 'Coherent.quota' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -530,6 +531,7 @@ Checking CarrierScale.lean
 'Carrier.Data.geometricReport' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking CarrierCuts.lean
 'Carrier.Data.textCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.Data.groupedCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Carrier.Data.patternCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking CarrierCertificate.lean
 'Carrier.Data.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -539,6 +541,42 @@ Checking CarrierExample.lean
 Checking CarrierNegative.lean
 'Carrier.Data.negativeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Carrier.sameCuts' does not depend on any axioms
+Checking SeparateScale.lean
+'Separate.Choice.reaches' depends on axioms: [propext, Quot.sound]
+Checking SeparateChoice.lean
+'Separate.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeparatePower.lean
+'Separate.Choice.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeparateLower.lean
+'Separate.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GroupedCarrier.lean
+'Carrier.Data.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking YoungSum.lean
+'PatternBound.young' depends on axioms: [propext, Quot.sound]
+Checking TemplateTV.lean
+'PatternBound.dotVariation' depends on axioms: [propext, Quot.sound]
+'PatternBound.centeredMass' depends on axioms: [propext, Quot.sound]
+Checking WindowTV.lean
+'PatternBound.varEdge' depends on axioms: [propext, Quot.sound]
+'PatternBound.feeBudget' depends on axioms: [propext, Quot.sound]
+Checking MarginChange.lean
+'PatternBound.charge' depends on axioms: [propext, Quot.sound]
+Checking TemplateBound.lean
+'PatternBound.block' depends on axioms: [propext, Quot.sound]
+'PatternBound.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BlockCenter.lean
+'PatternBound.centerBudget' depends on axioms: [propext, Quot.sound]
+Checking SubBlock.lean
+'PatternBound.Profile.localCost' depends on axioms: [propext, Quot.sound]
+Checking NormLayers.lean
+'PatternBound.Profile.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatternBound.Profile.report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatternBound.finiteProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PatternPieces.lean
+'PatternBound.Parts.bound' depends on axioms: [propext, Quot.sound]
+Checking AsymmetricUpper.lean
+'PatternBound.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatternBound.below' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking StepSweep.lean
 'StepSweep.negativeGate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StepSweep.event' depends on axioms: [propext, Quot.sound]
@@ -566,10 +604,9 @@ box data reproduced
 variation data reproduced
 joint data reproduced
 carrier data reproduced
+separate data reproduced
 step data reproduced
 trillion data reproduced
 catalog data reproduced
 drift data reproduced
-PASS 1200 exact dense step comparisons, wide products, ties and overflow fallback.
-PASS 2^40 starts and 65536 intervals, 768 with drift, 3 signed box pulse families, 84 dense Pearson cases, ties, constants, trillion-sample ramp, monotone OV, five screens, auto and fallback.
 All requested checks passed.

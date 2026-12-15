@@ -47,6 +47,7 @@ class Witness:
     target: Fraction
     precision: int = 12
     spare: int = 0
+    hold: int = 1
 
     def __post_init__(self):
         assert 1 <= self.q <= self.L and self.r >= 1 and 1 <= self.m <= self.P//4
@@ -65,6 +66,9 @@ class Witness:
         self.v = [self.amplitude.denominator*scale*n**(self.L-1)]
         for _ in range(self.L-1):
             self.v.append(self.v[-1]*d//n)
+        assert self.hold >= 1
+        if self.hold > 1:
+            self.v = [self.v[(j//self.hold)*self.hold] for j in range(self.L)]
         self.z = [self.amplitude.numerator*scale*n**(self.L-1)]*self.q+[0]*(self.L-self.q)
         self.floor = -self.P*sum(self.v)//self.blank
         self.tune = 0
