@@ -10,7 +10,7 @@ Use a clean checkout, a POSIX shell, Lean **4.19.0** and Python **3.10+**. The r
 sh verify.sh
 ```
 
-The script verifies both SHA-256 manifests, builds the Lean modules in fresh temporary directories with warnings treated as errors, compares 844 axiom dependency reports against the included logs, and reruns the integer tests. A dependency report can use `propext`, `Classical.choice` and `Quot.sound`. The counts describe the checks performed, not a count of independent results.
+The script verifies both SHA-256 manifests, builds the Lean modules in fresh temporary directories with warnings treated as errors, compares 858 axiom dependency reports against the included logs, and reruns the integer tests. A dependency report can use `propext`, `Classical.choice` and `Quot.sound`. The counts describe the checks performed, not a count of independent results.
 
 To include the MATLAB interface tests, use `RUN_MATLAB=1 sh verify.sh`. MATLAB must have a working Python interface. Set `LEAN` or `MATLAB` to specify the corresponding executable. Optional synthesis and machine-specific timing experiments have separate scripts in the two project directories. Timings are examples for the stated synthetic workloads. Absolute times and speedups can differ across machines. The manifests cover the research files, so use the individual project scripts if deliberately editing the sources.
 
@@ -25,9 +25,14 @@ Each of t input positions uses its own table to encode an integer. Only the grou
 
 ### Sharp inverse theorem for consecutive factors
 
-Let t ≥ 2 words in a finite abelian group have arbitrary lengths at least three and total length M. Choose at most one consecutive factor per word, with zero obtained only by taking nothing. With **at most M+2t−2 distinct sums**, all letters are positive multiples of one element, with coefficient total below its order. Even arbitrary subsets give the same set of sums. For every length list there is a cyclic example with **M+2t−1** sums for which the conclusion fails.
+Let the nonempty words in a finite abelian group have lengths mᵢ with total M≥2. From each word choose at most one consecutive factor. Suppose only the all-empty choice gives zero. Count the distinct sums, including zero. The first possible failure of the conclusion below occurs at exactly
 
-[Full proof in English](abelian-register/FACTORS.md) · [中文说明](abelian-register/SEGMENTS.md) · [Lean theorem](abelian-register/SharpInverse.lean) · [Sharp examples](abelian-register/SharpThreshold.lean) · [Corollaries](abelian-register/SharpSubsets.lean)
+    B = M + Σᵢ min(mᵢ,2) − 1     if any word has length at least three,
+    B = 2M                        otherwise.
+
+With fewer than B sums, all letters are positive multiples of one element, with coefficient total below its order. Even arbitrary subsets give the same set of sums. For **every** length list an example in a group of order B has B sums and fails the conclusion. The second case recovers [Lev's unrestricted theorem](https://arxiv.org/abs/2110.01081).
+
+[Full proof in English](abelian-register/ALL-LENGTHS.md) · [Critical-pair and grid lemmas](abelian-register/FACTORS.md) · [中文说明](abelian-register/SEGMENTS.md) · [Lean theorem and sharp examples](abelian-register/AllLengths.lean) · [Short words](abelian-register/ShortWords.lean)
 
 [Model and reproduction](abelian-register/README.md) · [Frontiers and classification](abelian-register/FRONTIER.md) · [Interval theorem](abelian-register/INTERVAL.md) · [Byte proof](abelian-register/GridExact.lean) · [Infinite family](abelian-register/RectExact.lean) · [Endpoint proofs and counts](abelian-register/ENCODERS.md) · [Group reduction](abelian-register/IntervalGroup.lean) · [Build log](abelian-register/core.log)
 

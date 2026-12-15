@@ -536,4 +536,30 @@ Checking SharpThreshold.lean
 Checking SharpSubsets.lean
 'WordSum.arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WordSum.ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MixedBase.lean
+Checking MixedFree.lean
+'WordSum.Mixed.lev' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MixedSaturation.lean
+'WordSum.Mixed.jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MixedModel.lean
+'WordSum.Mixed.more' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MixedReplace.lean
+'WordSum.Mixed.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MixedCharge.lean
+'WordSum.Mixed.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MixedInverse.lean
+'WordSum.Mixed.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.Mixed.selections' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MixedSharp.lean
+'WordSum.Mixed.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FreeSharp.lean
+'WordSum.Mixed.Twice.sharpFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LoneSharp.lean
+'WordSum.Mixed.Lone.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AllLengths.lean
+'WordSum.Mixed.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.Mixed.ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.Mixed.exactness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShortWords.lean
+'WordSum.Mixed.splitShort' depends on axioms: [propext, Quot.sound]
 All core proofs compiled. Register data reproduced.

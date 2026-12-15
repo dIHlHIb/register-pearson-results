@@ -1,5 +1,7 @@
 # A sharp inverse theorem for sums of consecutive factors
 
+[The general theorem](ALL-LENGTHS.md) also handles words of lengths one and two. This proof develops the grid and critical-pair lemmas it uses, and gives a separate proof for long words.
+
 ## Result
 
 Let G be a finite abelian group. Take t ≥ 2 ordered words in G of lengths mᵢ ≥ 3, which need not be equal. Put M = ∑ mᵢ. In each word choose either one nonempty contiguous factor or nothing. Let Bᵢ be the sums available in word i, including 0, and let S be their sumset. Assume that the only choice with sum 0 is the all-empty choice.
