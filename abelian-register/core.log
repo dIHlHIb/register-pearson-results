@@ -516,6 +516,7 @@ Checking SharpHoles.lean
 'WordSum.twoInside' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WordSum.denseCoset' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking SharpCritical.lean
+'WordSum.wordCases' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WordSum.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WordSum.wordCritical' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking SharpBudget.lean
@@ -562,4 +563,50 @@ Checking AllLengths.lean
 'WordSum.Mixed.exactness' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking ShortWords.lean
 'WordSum.Mixed.splitShort' depends on axioms: [propext, Quot.sound]
+Checking BoundaryFree.lean
+'WordSum.Mixed.repeatStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.Mixed.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BoundaryRows.lean
+'WordSum.Mixed.directedLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.Mixed.boundaryRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Boundary.lean
+'WordSum.Mixed.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.Mixed.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BoundaryShape.lean
+'WordSum.Mixed.spikeJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.Mixed.notchAperiodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.Mixed.notchFailure' depends on axioms: [propext, Quot.sound]
+Checking BoundarySharp.lean
+'WordSum.Mixed.sharpAperiodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BoundaryPair.lean
+'WordSum.Mixed.EdgeCase.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.Mixed.threeOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.Mixed.periodGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BoundaryThree.lean
+'WordSum.Mixed.EdgeCase.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.Mixed.EdgeCase.periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BoundaryFamily.lean
+'WordSum.Mixed.EdgeCase.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.Mixed.EdgeCase.protrude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.Mixed.EdgeCase.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BoundaryClass.lean
+'WordSum.Mixed.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BoundaryExample.lean
+'WordSum.Mixed.Twelve.example12' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BoundaryFibers.lean
+'WordSum.Mixed.Single.fiberHoles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.Mixed.Single.twoCosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BoundaryDescent.lean
+'WordSum.Mixed.Single.Limit.baseTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.Mixed.Single.Limit.pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BoundaryChain.lean
+'WordSum.Mixed.Single.lone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.Mixed.Single.blockCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BoundarySingle.lean
+'WordSum.Mixed.Single.classifySingle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BoundaryBlocks.lean
+'WordSum.Mixed.Single.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BoundaryExact.lean
+'WordSum.Mixed.Single.sharpBlocksLong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.Mixed.Single.sharpBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
 All core proofs compiled. Register data reproduced.

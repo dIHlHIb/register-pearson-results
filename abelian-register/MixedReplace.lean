@@ -61,9 +61,9 @@ theorem artificial (z : a.set=ray e n) (mn : a.n≤n)
   rwa [show n=w by omega]
 
 
-theorem restore (z : a.set=ray e n) (q : Free e n)
+theorem restoreBound (z : a.set=ray e n) (q : Free e n)
     (eq : joint (List.replicate n e++p) l=joint p (a::l))
-    (sm : card (joint p (a::l))+2≤price p (a::l))
+    (sm : card (joint p (a::l))≤a.n+2*(mass l+p.length))
     (lift : Lift (List.replicate n e++p) l) : Lift p (a::l) := by
   obtain ⟨d,i,j,v,w,f,s⟩ := lift
   have sz := rowSize a
@@ -86,8 +86,7 @@ theorem restore (z : a.set=ray e n) (q : Free e n)
           omega
       have := ge a.n (by omega)
       rw [massCons]; omega
-  rw [priceCons,←eq,s,raySize f] at sm
-  have lim := ceiling p l
+  rw [←eq,s,raySize f] at sm
   have hp := h.size
   have room : (n+(n-a.n+1))*k≤j+i := by
     have r1 := Nat.mul_le_mul_right (k-1) (show n-a.n+1≤n by omega)
@@ -106,6 +105,14 @@ theorem restore (z : a.set=ray e n) (q : Free e n)
   rw [eq] at s
   have ar : n*k+j+r=j+i := by omega
   exact ⟨d,r,n*k+j,h,ext,by rwa [ar],by rwa [ar]⟩
+
+theorem restore (z : a.set=ray e n) (q : Free e n)
+    (eq : joint (List.replicate n e++p) l=joint p (a::l))
+    (sm : card (joint p (a::l))+2≤price p (a::l))
+    (lift : Lift (List.replicate n e++p) l) : Lift p (a::l) := by
+  rw [priceCons] at sm
+  have := ceiling p l
+  exact restoreBound z q eq (by omega) lift
 
 #print axioms restore
 

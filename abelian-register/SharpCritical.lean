@@ -74,19 +74,19 @@ theorem fullCase (s : Sub H) (h : Critical A a.set) (f : OutFull a.set H)
     exact denseCoset s b sz f hz q
   exact (no (fun z hz => Classical.byContradiction (fun q => u ⟨z,hz,q⟩))).elim
 
-theorem saturated (h : Critical A B) (sat : ∀ z, spanOf B z → plus A B z)
-    (big : Big B) : Periodic (plus A B) := by
-  obtain ⟨x,hx,nz⟩ := big
+theorem allPeriods (h : Critical A B) (sat : ∀ z, spanOf B z → plus A B z)
+    (hx : B x) : period (plus A B) x := by
   have s := spanSub B
   have r := (restrict h s (fun _ => gen)).2
-  refine ⟨x,nz,invariant ?_⟩
+  apply invariant
   rintro _ ⟨u,v,hu,hv,rfl⟩
   by_cases g : spanOf B u
   · exact sat _ (s.add (s.add g (gen hv)) (gen hx))
   exact ⟨_,_,r u hu g _ hx,hv,by rw [add_assoc,add_comm x,add_assoc]⟩
 
-theorem wordCritical (h : Critical A a.set) (sz : card a.set≤a.n+2) :
-    Directed a.set ∨ Isolated A ∨ Periodic (plus A a.set) := by
+theorem wordCases (h : Critical A a.set) :
+    Directed a.set ∨ Isolated A ∨ (∀ y, a.set y → period (plus A a.set) y) ∨
+    ∃ H, Sub H ∧ Big H ∧ OutFull a.set H ∧ ¬∀ z, a.set z → H z := by
   have n := a.long
   have big : Big a.set := ⟨_,(rowWalk a).belongs (show 0<1 by omega) (by omega)⟩
   let K := spanOf a.set
@@ -97,7 +97,8 @@ theorem wordCritical (h : Critical A a.set) (sz : card a.set≤a.n+2) :
     obtain ⟨x,p⟩ : ∃ x, punct X x := m.big
     by_cases b : Big (period (punct X))
     · right
-      apply fullCase (perSub _) h (atomFull m) b sz
+      right; right
+      refine ⟨_,perSub _,b,atomFull m,?_⟩
       intro t
       exact noPeriod p ((sub _ p.1).2 _ (perSub _) t)
     obtain ⟨v,e⟩ := findExit m
@@ -106,23 +107,36 @@ theorem wordCritical (h : Critical A a.set) (sz : card a.set≤a.n+2) :
       obtain ⟨sat,f⟩ := atomZero m b e
       by_cases inside : ∀ z, a.set z → spanOf (punct X) z
       · right; right
-        apply saturated h _ big
+        left
+        intro y hy
+        apply allPeriods h _ hy
         intro u hu
         have hy := hu _ (spanSub _) inside
         have t := (sat _ hy 0).mp (subLeft _ m.crit.2.1 _ m.crit.1)
         rw [zero_add] at t
         exact plusMono (fun y g => (sub y g).1) _ _ t
-      exact .inr (fullCase (spanSub _) h f ⟨_,gen p,p.2⟩ sz inside)
+      exact .inr (.inr (.inr ⟨_,spanSub _,⟨_,gen p,p.2⟩,f,inside⟩))
     obtain ⟨f,w⟩ := atomChain m p (atomSingle m b e z p)
     by_cases inside : ∀ z, a.set z → singleSpan x z
     · exact .inl (w inside)
-    exact .inr (fullCase (spanSub _) h f ⟨_,genSelf _,p.2⟩ sz inside)
+    exact .inr (.inr (.inr ⟨_,spanSub _,⟨_,genSelf _,p.2⟩,f,inside⟩))
   obtain ⟨x,hx,nz⟩ := big
   have out (y) (hy : A y) (ne : y≠0) : ¬K y := fun t => q ⟨_,⟨hy,t⟩,ne⟩
   exact .inr (.inl ⟨x,nz,fun g => out _ g nz (gen hx),
     fun g => out _ g (negNe nz) (s.neg (gen hx)),
     fun y hy ne => rest _ hy (out _ hy ne) x hx⟩)
 
+theorem wordCritical (h : Critical A a.set) (sz : card a.set≤a.n+2) :
+    Directed a.set ∨ Isolated A ∨ Periodic (plus A a.set) := by
+  rcases wordCases h with d|i|p|⟨_,s,b,f,t⟩
+  · exact .inl d
+  · exact .inr (.inl i)
+  · have := a.long
+    have r := (rowWalk a).belongs (show 0<1 by omega) (by omega)
+    exact .inr (.inr ⟨_,r.2,p _ r.1⟩)
+  exact .inr (fullCase s h f b sz t)
+
+#print axioms wordCases
 #print axioms absorb
 #print axioms wordCritical
 

@@ -88,8 +88,9 @@ theorem firstHit (P : Nat → Prop) (h : P n) :
 
 def Dense (B H : G → Prop) := ∀ x y, H x → H y → ¬B x → ¬B y → x=y
 
-theorem denseCoset (s : Sub H) (b : Big H) (sz : card a.set≤a.n+2)
-    (full : OutFull a.set H) (o : a.set v) (out : ¬H v) : Dense a.set H := by
+theorem cosetWitness (s : Sub H) (b : Big H) (sz : card a.set≤a.n+2)
+    (full : OutFull a.set H) (o : a.set v) (out : ¬H v) :
+    ∃ w, H (w+ -v) ∧ ∀ x, H x → ¬a.set x → Missing a (x+w) := by
   let hit (i : Nat) := H (a.p i+ -v)
   have seen : ∃ i, i≤a.n ∧ hit i := by
     obtain ⟨z,hz,ne⟩ := b
@@ -120,6 +121,11 @@ theorem denseCoset (s : Sub H) (b : Big H) (sz : card a.set≤a.n+2)
     · rw [eq] at e
       exact .inl (cancelR _ _ _ (e.trans (zero_add _).symm))
     exact .inr ⟨j,k,by omega,by omega,e.symm⟩
+  exact ⟨_,g,lost⟩
+
+theorem denseCoset (s : Sub H) (b : Big H) (sz : card a.set≤a.n+2)
+    (full : OutFull a.set H) (o : a.set v) (out : ¬H v) : Dense a.set H := by
+  obtain ⟨_,_,lost⟩ := cosetWitness s b sz full o out
   intro x y hx hy p q
   exact cancelR _ _ _ (missingUnique sz (lost x hx p) (lost y hy q))
 

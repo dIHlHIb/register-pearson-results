@@ -10,7 +10,7 @@ Use a clean checkout, a POSIX shell, Lean **4.19.0** and Python **3.10+**. The r
 sh verify.sh
 ```
 
-The script verifies both SHA-256 manifests, builds the Lean modules in fresh temporary directories with warnings treated as errors, compares 862 axiom dependency reports against the included logs, and reruns the integer tests. A dependency report can use `propext`, `Classical.choice` and `Quot.sound`. The counts describe the checks performed, not a count of independent results.
+The script verifies both SHA-256 manifests, builds the Lean modules in fresh temporary directories with warnings treated as errors, compares 893 axiom dependency reports against the included logs, and reruns the integer tests. A dependency report can use `propext`, `Classical.choice` and `Quot.sound`. The counts describe the checks performed, not a count of independent results.
 
 To include the MATLAB interface tests, use `RUN_MATLAB=1 sh verify.sh`. MATLAB must have a working Python interface. Set `LEAN` or `MATLAB` to specify the corresponding executable. For the optional [compiled integer path](monotone-pearson/NATIVE.md) use `RUN_NATIVE=1 sh verify.sh` with a supported C++17 compiler, or `RUN_NATIVE=1 RUN_MATLAB=1 sh verify.sh` to include MEX. Optional synthesis and machine-specific timing experiments have separate scripts in the two project directories. Timings are examples for the stated synthetic workloads. Absolute times and speedups can differ across machines. The manifests cover the research files, so use the individual project scripts if deliberately editing the sources.
 
@@ -30,7 +30,11 @@ Let the nonempty words in a finite abelian group have lengths mᵢ with total M�
     B = M + Σᵢ min(mᵢ,2) − 1     if any word has length at least three,
     B = 2M                        otherwise.
 
-With fewer than B sums, all letters are positive multiples of one element, with coefficient total below its order. Even arbitrary subsets give the same set of sums. For **every** length list an example in a group of order B has B sums and fails the conclusion. The second case recovers [Lev's unrestricted theorem](https://arxiv.org/abs/2110.01081).
+With fewer than B sums, all letters are positive multiples of one element, with coefficient total below its order, and the sums fill the corresponding interval of multiples starting at zero. Even arbitrary subsets give the same set of sums. For **every** length list an example in a group of order B has B sums and fails the conclusion. The second case recovers [Lev's unrestricted theorem](https://arxiv.org/abs/2110.01081).
+
+**Structure at the boundary.** Put C = M + Σ min(mᵢ,2) and let H be the stabilizer of the sumset S. With **|S| < C** the sumset is always **H + {0,d,…,kd}**. Every shape can first violate this at C in any group with an element of order greater than 2C. If H is trivial, straightness holds throughout this range. With at least two words of length three or more, a failure of straightness below C forces a subgroup except for a pair of length-three words with identical factor sets and nine sums. Two copies of (4,9,4) modulo 12 realize the exception.
+
+[Boundary proof and examples](abelian-register/BOUNDARY.md) · [Uniform theorem](abelian-register/BoundaryBlocks.lean) · [Sharpness](abelian-register/BoundaryExact.lean) · [Several long words](abelian-register/BoundaryClass.lean) · [One long word with free letters](abelian-register/BoundarySingle.lean)
 
 [Full proof in English](abelian-register/ALL-LENGTHS.md) · [Critical-pair and grid lemmas](abelian-register/FACTORS.md) · [中文说明](abelian-register/SEGMENTS.md) · [Lean theorem and sharp examples](abelian-register/AllLengths.lean) · [Short words](abelian-register/ShortWords.lean)
 

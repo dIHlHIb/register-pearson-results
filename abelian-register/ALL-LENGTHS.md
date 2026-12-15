@@ -1,5 +1,7 @@
 # A sharp inverse theorem for one interval per word
 
+For the structure at equality and the sharp threshold after taking the quotient by all periods, see [the boundary theorem](BOUNDARY.md).
+
 ## 1. The threshold for every length list
 
 Take nonempty words of lengths m₁,…,mₖ in a finite abelian group G. In each word independently select either nothing or one nonempty consecutive factor. Write S for the set of sums obtained, including 0, and M=Σmᵢ. Suppose only the all-empty selection sums to 0.
