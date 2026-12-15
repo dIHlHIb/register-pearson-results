@@ -437,4 +437,54 @@ Checking RectExact.lean
 'Slope.Rectangle.force' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Slope.Rectangle.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Slope.Rectangle.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpFamily.lean
+Checking SharpWalk.lean
+'WordSum.periodicGrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.isolatedSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpGrid.lean
+'WordSum.Walk.armsLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.Walk.strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpRay.lean
+Checking SharpExtend.lean
+'WordSum.stride' depends on axioms: [propext, Quot.sound]
+'WordSum.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpMin.lean
+'WordSum.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.stepUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpPair.lean
+'WordSum.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.pairCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpSets.lean
+Checking SharpAtom.lean
+'WordSum.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpExit.lean
+'WordSum.atomFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.atomSingle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.atomZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpChain.lean
+'WordSum.atomChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpHoles.lean
+'WordSum.twoInside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.denseCoset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpCritical.lean
+'WordSum.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.wordCritical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpBudget.lean
+'WordSum.addRest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpStart.lean
+'WordSum.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.quietGoal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpInverse.lean
+'WordSum.extendMany' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.inverseOrLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpWitness.lean
+'WordSum.spikeSafe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.spikeNotLift' depends on axioms: [propext, Quot.sound]
+Checking SharpThreshold.lean
+'WordSum.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.Circle.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpSubsets.lean
+'WordSum.arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordSum.ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
 All core proofs compiled. Register data reproduced.

@@ -1,6 +1,6 @@
 # Finite-group sum registers and compressed Pearson matching
 
-Two research artifacts with Lean 4 proofs, executable reference algorithms and reproducible tests. The full mathematical notes are in Chinese. These results have not been peer reviewed.
+Two research artifacts with Lean 4 proofs, executable reference algorithms and reproducible tests. The sharp inverse theorem has a full English proof. Further mathematical notes are in Chinese. These results have not been peer reviewed.
 
 ## Reproduce both projects
 
@@ -10,7 +10,7 @@ Use a clean checkout, a POSIX shell, Lean **4.19.0** and Python **3.10+**. The r
 sh verify.sh
 ```
 
-The script verifies both SHA-256 manifests, builds the Lean modules in fresh temporary directories with warnings treated as errors, compares 759 axiom dependency reports against the included logs, and reruns the integer tests. A dependency report can use `propext`, `Classical.choice` and `Quot.sound`. The counts describe the checks performed, not a count of independent results.
+The script verifies both SHA-256 manifests, builds the Lean modules in fresh temporary directories with warnings treated as errors, compares 790 axiom dependency reports against the included logs, and reruns the integer tests. A dependency report can use `propext`, `Classical.choice` and `Quot.sound`. The counts describe the checks performed, not a count of independent results.
 
 To include the MATLAB interface tests, use `RUN_MATLAB=1 sh verify.sh`. MATLAB must have a working Python interface. Set `LEAN` or `MATLAB` to specify the corresponding executable. Optional synthesis and machine-specific timing experiments have separate scripts in the two project directories. Timings are examples for the stated synthetic workloads. Absolute times and speedups can differ across machines. The manifests cover the research files, so use the individual project scripts if deliberately editing the sources.
 
@@ -21,7 +21,12 @@ Each of t input positions uses its own table to encode an integer. Only the grou
 * For byte inputs, t≥96 and 7t+1≤M≤8t+1, the optimum is **⌈min{31t,28t+24(8t+1−M)}/2⌉**. For 256 bytes this gives 257 exact budgets. Error below 3,968 requires 2,018 states. All optimal encoders are characterized at 255 of those 257 budgets.
 * For inputs in 0…N with N+1=s(s+1), s≥4, t≥3s+1 and (s−1)t+1≤M≤st+1, the optimum is **⌈min{st,(s−1)t+s(st+1−M)}/2⌉**. Both theorems allow arbitrary encoders and decoders and optimize over all abelian groups of the given order.
 * The optimal 11-bit circuit for 256 bytes attains error 3,596. In a generic LUT4 mapping it uses 3,936 tables at depth 22 versus 4,142 at depth 18 for exact summation with the same generator. Optimality concerns error. These numbers do not establish silicon area, timing or power.
-* A separate [inverse theorem](abelian-register/SEGMENTS.md) concerns sums obtained by choosing at most one consecutive block per row of group elements.
+
+### Sharp inverse theorem for consecutive factors
+
+Let t ≥ 2 words in a finite abelian group have arbitrary lengths at least three and total length M. Choose at most one consecutive factor per word, with zero obtained only by taking nothing. With **at most M+2t−2 distinct sums**, all letters are positive multiples of one element, with coefficient total below its order. Even arbitrary subsets give the same set of sums. For every length list there is a cyclic example with **M+2t−1** sums for which the conclusion fails.
+
+[Full proof in English](abelian-register/FACTORS.md) · [中文说明](abelian-register/SEGMENTS.md) · [Lean theorem](abelian-register/SharpInverse.lean) · [Sharp examples](abelian-register/SharpThreshold.lean) · [Corollaries](abelian-register/SharpSubsets.lean)
 
 [Model and reproduction](abelian-register/README.md) · [Frontiers and classification](abelian-register/FRONTIER.md) · [Interval theorem](abelian-register/INTERVAL.md) · [Byte proof](abelian-register/GridExact.lean) · [Infinite family](abelian-register/RectExact.lean) · [Optimal encoders](abelian-register/GridSloped.lean) · [Group reduction](abelian-register/IntervalGroup.lean) · [Build log](abelian-register/core.log)
 

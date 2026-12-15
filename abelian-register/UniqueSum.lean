@@ -102,7 +102,7 @@ private theorem cardSingle (x : G) : card (fun y => y = x) = 1 := by
 @[local simp] private theorem negAdd (x y : G) : -x + (x + y) = y := by rw [← Group.add_assoc, negLeft, leftZero]
 @[local simp] private theorem addNeg (x y : G) : x + (-x + y) = y := by rw [← Group.add_assoc, negRight, leftZero]
 
-private theorem translateCard (a : G) (P : G → Prop) : card (fun x => P (a+x)) = card P := by
+theorem translateCard (a : G) (P : G → Prop) : card (fun x => P (a+x)) = card P := by
   classical
   let ts := Group.elems.map (fun x : G => a + x)
   have inj : ∀ x y : G, a+x = a+y → x=y := fun x y e => by
@@ -121,7 +121,7 @@ private theorem translateCard (a : G) (P : G → Prop) : card (fun x => P (a+x))
   rw [mapc]
   exact (List.Perm.filter _ perm).length_eq
 
-private theorem inclExcl (P Q : G → Prop) :
+theorem inclExcl (P Q : G → Prop) :
     card (fun x => P x ∨ Q x) + card (fun x => P x ∧ Q x) = card P + card Q := by
   classical
   have aux (s : List G) : countIn (fun x => P x ∨ Q x) s + countIn (fun x => P x ∧ Q x) s =
