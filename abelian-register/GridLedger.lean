@@ -88,7 +88,7 @@ private theorem pricesAfter {u v : List (Row G)} (inj : Long d)
 theorem ledger (inj : Long d) (bd : ∀ a∈(c++h)++e, Bounded d a)
     (rich : ∀ a∈c, Rich d a) (hi : ∀ a∈h, High d a) (size : h.length≤c.length)
     (skip : ∀ a∈e, ¬High d a ∧ ¬Rich d a) (ok : Valid ((c++h)++e) D) :
-    55*(c.length+h.length+e.length)+2*total (burden d) (h++e)+14*c.length ≤
+    55*(c.length+h.length+e.length)+2*total (burden d) (h++e)+14*c.length+6*h.length ≤
       2*D+3*total (width d) ((c++h)++e)+3*c.length+2*total (width d) c ∧
     ((∀ a∈c, a.r≠31 ∧ width d a=7) →
     55*(c.length+h.length+e.length)+2*total (burden d) (h++e)+14*c.length ≤

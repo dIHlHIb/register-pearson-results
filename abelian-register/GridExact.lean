@@ -23,7 +23,7 @@ theorem swap {N : Nat} (a b c e : List (RowN N G)) :
   have m : (b++c).Perm (c++b) := List.perm_append_comm
   simpa only [List.append_assoc] using (m.append_left a).append_right e
 
-private theorem deficit (inj : Long d)
+theorem deficit (inj : Long d)
     (bd : ∀ a∈(l++h)++e, Bounded d a)
     (low : ∀ a∈l, Low d a) (hi : ∀ a∈h, High d a) (eq : l.length=h.length)
     (skip : ∀ a∈e, ¬High d a ∧ ¬Rich d a)
@@ -81,7 +81,7 @@ theorem splitForce (inj : Long d) (bd : ∀ a∈l, Bounded d a)
     obtain ⟨eq,form⟩ := funded inj (bounded next) rich (by rwa [←next.length_eq])
       (valid_perm next ok) (by rwa [←basesPerm next]) (by rwa [←totalPerm RowN.r next])
       (by rw [←next.length_eq]; omega) (by rw [←next.length_eq,←totalPerm (width d) next]; omega)
-      (by rwa [←next.length_eq,←totalPerm (width d) next]) bnd.1 bnd.2
+      (by intro he; left; rw [←next.length_eq,←totalPerm (width d) next]; exact margin (by rwa [next.length_eq])) (by have := bnd.1; omega) bnd.2
     rw [←next.length_eq] at eq
     exact Or.inl ⟨eq,fun a m => form a (next.mem_iff.mp m)⟩
   let u := c++f.take (h.length-c.length)

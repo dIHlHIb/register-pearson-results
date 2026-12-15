@@ -7,8 +7,8 @@ variable {G : Type} [Group G] {d : G} {a : Row G} {l b g : List (Row G)}
 variable {D : Nat}
 
 private theorem arithmetic {t c z w q x D : Nat} (many : 96≤t) (cap : q≤7*c)
-    (plateau : 2*D≤31*t) (slope : 2*D+24*w<220*t ∨ 2*D+24*w=220*t ∧ 2*D+3≤31*t)
-    (margin : 2*D=31*t → 8*w+8≤63*t)
+    (plateau : 2*D≤31*t) (slope : 2*D+24*w<220*t ∨ 2*D+24*w=220*t ∧ 2*D+3≤31*t ∨ 2*D=31*t)
+    (margin : 2*D=31*t → 8*w+8≤63*t ∨ (8*w≤63*t ∧ 112≤t ∧ t+16≤8*c))
     (fee : 55*t+2*z+14*c≤2*D+3*w+3*c+2*q)
     (over : x+8*t+q≤t+7*c+w+z+6+(if 2*D=31*t then 1 else 0)) :
     49≤q ∧ x≤q ∧ (55*t+2*z+14*c≤2*D+3*w+2*c+2*q → x+42≤q) := by
@@ -21,7 +21,9 @@ private theorem arithmetic {t c z w q x D : Nat} (many : 96≤t) (cap : q≤7*c)
     omega
   split at over
   · rename_i h
-    have := margin h
+    rcases margin h with w1|⟨w1,m,c1⟩
+    · refine ⟨by omega,by omega,?_⟩
+      intro spare; omega
     refine ⟨by omega,by omega,?_⟩
     intro spare
     omega
@@ -103,8 +105,10 @@ theorem funded (inj : Long d) (bd : ∀ a∈b++g, Bounded d a) (rich : ∀ a∈g
     (size : 96≤(b++g).length) (ok : Valid (b++g) D)
     (root : bases (b++g)=0) (radius : total RowN.r (b++g)≤2*D)
     (plateau : 2*D≤31*(b++g).length) (slope : 2*D+24*total (width d) (b++g)<220*(b++g).length ∨
-      2*D+24*total (width d) (b++g)=220*(b++g).length ∧ 2*D+3≤31*(b++g).length)
-    (margin : 2*D=31*(b++g).length → 8*total (width d) (b++g)+8≤63*(b++g).length)
+      2*D+24*total (width d) (b++g)=220*(b++g).length ∧ 2*D+3≤31*(b++g).length ∨ 2*D=31*(b++g).length)
+    (margin : 2*D=31*(b++g).length → 8*total (width d) (b++g)+8≤63*(b++g).length ∨
+      (8*total (width d) (b++g)≤63*(b++g).length ∧ 112≤(b++g).length ∧
+        (b++g).length+16≤8*g.length))
     (fee : 55*(b++g).length+2*total (burden d) b+14*g.length≤
       2*D+3*total (width d) (b++g)+3*g.length+2*total (width d) g)
     (extra : (∀ a∈g, a.r≠31 ∧ width d a=7) →

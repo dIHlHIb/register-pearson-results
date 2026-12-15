@@ -10,7 +10,7 @@ Use a clean checkout, a POSIX shell, Lean **4.19.0** and Python **3.10+**. The r
 sh verify.sh
 ```
 
-The script verifies both SHA-256 manifests, builds the Lean modules in fresh temporary directories with warnings treated as errors, compares 790 axiom dependency reports against the included logs, and reruns the integer tests. A dependency report can use `propext`, `Classical.choice` and `Quot.sound`. The counts describe the checks performed, not a count of independent results.
+The script verifies both SHA-256 manifests, builds the Lean modules in fresh temporary directories with warnings treated as errors, compares 821 axiom dependency reports against the included logs, and reruns the integer tests. A dependency report can use `propext`, `Classical.choice` and `Quot.sound`. The counts describe the checks performed, not a count of independent results.
 
 To include the MATLAB interface tests, use `RUN_MATLAB=1 sh verify.sh`. MATLAB must have a working Python interface. Set `LEAN` or `MATLAB` to specify the corresponding executable. Optional synthesis and machine-specific timing experiments have separate scripts in the two project directories. Timings are examples for the stated synthetic workloads. Absolute times and speedups can differ across machines. The manifests cover the research files, so use the individual project scripts if deliberately editing the sources.
 
@@ -18,8 +18,9 @@ To include the MATLAB interface tests, use `RUN_MATLAB=1 sh verify.sh`. MATLAB m
 
 Each of t input positions uses its own table to encode an integer. Only the group sum is observed. Error is the maximum absolute error in recovering the ordinary sum over all input tuples.
 
-* For byte inputs, t≥96 and 7t+1≤M≤8t+1, the optimum is **⌈min{31t,28t+24(8t+1−M)}/2⌉**. For 256 bytes this gives 257 exact budgets. Error below 3,968 requires 2,018 states. All optimal encoders are characterized at 255 of those 257 budgets.
+* For byte inputs, t≥96 and 7t+1≤M≤8t+1, the optimum is **⌈min{31t,28t+24(8t+1−M)}/2⌉**. For 256 bytes this gives 257 exact budgets. Error below 3,968 requires 2,018 states. [All optimal encoders](abelian-register/ENCODERS.md) are characterized at **every one of the 257 budgets**. The right endpoint allows a half-integer step with at most one exceptional row.
 * For inputs in 0…N with N+1=s(s+1), s≥4, t≥3s+1 and (s−1)t+1≤M≤st+1, the optimum is **⌈min{st,(s−1)t+s(st+1−M)}/2⌉**. Both theorems allow arbitrary encoders and decoders and optimize over all abelian groups of the given order.
+* Among estimates attaining the best worst-case error, the [minimum number of input bits determining the output](abelian-register/ReadUpper.lean) jumps from **768 to 1,893** when the budget goes from 2,017 to 2,018 states. At 2,048 states it is 2,043 out of 2,048 bits.
 * The optimal 11-bit circuit for 256 bytes attains error 3,596. In a generic LUT4 mapping it uses 3,936 tables at depth 22 versus 4,142 at depth 18 for exact summation with the same generator. Optimality concerns error. These numbers do not establish silicon area, timing or power.
 
 ### Sharp inverse theorem for consecutive factors
@@ -28,7 +29,7 @@ Let t ≥ 2 words in a finite abelian group have arbitrary lengths at least thre
 
 [Full proof in English](abelian-register/FACTORS.md) · [中文说明](abelian-register/SEGMENTS.md) · [Lean theorem](abelian-register/SharpInverse.lean) · [Sharp examples](abelian-register/SharpThreshold.lean) · [Corollaries](abelian-register/SharpSubsets.lean)
 
-[Model and reproduction](abelian-register/README.md) · [Frontiers and classification](abelian-register/FRONTIER.md) · [Interval theorem](abelian-register/INTERVAL.md) · [Byte proof](abelian-register/GridExact.lean) · [Infinite family](abelian-register/RectExact.lean) · [Optimal encoders](abelian-register/GridSloped.lean) · [Group reduction](abelian-register/IntervalGroup.lean) · [Build log](abelian-register/core.log)
+[Model and reproduction](abelian-register/README.md) · [Frontiers and classification](abelian-register/FRONTIER.md) · [Interval theorem](abelian-register/INTERVAL.md) · [Byte proof](abelian-register/GridExact.lean) · [Infinite family](abelian-register/RectExact.lean) · [Endpoint proofs and counts](abelian-register/ENCODERS.md) · [Group reduction](abelian-register/IntervalGroup.lean) · [Build log](abelian-register/core.log)
 
 ## 2. Exact interval reporting for compressed sliding Pearson correlation
 

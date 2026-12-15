@@ -34,12 +34,12 @@ theorem lowWindow (inj : Long d) (bd : Bounded d a) (low : Low d a)
     exact ⟨0,by omega⟩
   exact ⟨0,fun x => Classical.choose (get x),.inl ⟨rfl,rfl⟩,fun x => Classical.choose_spec (get x)⟩
 
-private theorem highPhase {f : Nat → Nat} (inj : Long d)
-    (fill : IntervalRows.Filled 255 f) (last : f 255=8)
+theorem highStep {ρ : Nat} (small : ρ≤30) {f : Nat → Nat} (inj : Long d)
+    (fill : IntervalRows.Filled 255 f)
     (label : ∀ x, x≤255 → a.f x=mul d (f x)+a.f 0)
-    (rad : a.r≤28)
-    (reverseCost : ∀ x y k, x≤255 → y≤255 → 1≤k → k≤2 → f y=f x+k → x+29*k≤y+28) :
-    Window d a.f 8 := by
+    (rad : a.r≤ρ)
+    (reverseCost : ∀ x y k, x≤255 → y≤255 → 1≤k → k≤2 → f y=f x+k → x+(ρ+1)*k≤y+ρ) :
+    Phase 255 ρ d a.f := by
   have mono (x y : Nat) (hx : x≤255) (hy : y≤255) (lt : f x<f y) : x<y := by
     suffices ∀ n x, x≤255 → f x+n+1=f y → x<y from this (f y-f x-1) x hx (by omega)
     intro n
@@ -47,14 +47,16 @@ private theorem highPhase {f : Nat → Nat} (inj : Long d)
     | zero =>
       intro i hi e
       have := reverseCost i y 1 hi hy (by decide) (by decide) (by omega)
+      simp only [Nat.mul_one,Nat.mul_succ] at this
       omega
     | succ n ih =>
       intro i hi e
       obtain ⟨z,hz,eq⟩ := fill.2.2 (f i+1) (by have := fill.2.1 y hy; omega)
       have := reverseCost i z 1 hi hz (by decide) (by decide) eq
+      simp only [Nat.mul_one,Nat.mul_succ] at this
       have := ih z hz (by omega)
       omega
-  have step (x y : Nat) (le : x≤y) (hy : y≤255) (near : y≤x+(28+1)) :
+  have step (x y : Nat) (le : x≤y) (hy : y≤255) (near : y≤x+(ρ+1)) :
       a.f y=a.f x ∨ a.f y=d+a.f x := by
     have lower : f x≤f y := by
       apply Nat.le_of_not_gt
@@ -66,6 +68,7 @@ private theorem highPhase {f : Nat → Nat} (inj : Long d)
       intro gt
       obtain ⟨z,hz,eq⟩ := fill.2.2 (f x+2) (by have := fill.2.1 y hy; omega)
       have := reverseCost x z 2 (by omega) hz (by decide) (by decide) eq
+      simp only [Nat.mul_one,Nat.mul_succ] at this
       by_cases same : f y=f x+2
       · have := reverseCost x y 2 (by omega) hy (by decide) (by decide) same
         omega
@@ -76,7 +79,7 @@ private theorem highPhase {f : Nat → Nat} (inj : Long d)
     · left; rw [eq]
     right
     rw [show f y=f x+1 by omega,mul,add_assoc]
-  have per (i) (fit : i+(28+1)≤255) : a.f (i+(28+1))=d+a.f i := by
+  have per (i) (fit : i+(ρ+1)≤255) : a.f (i+(ρ+1))=d+a.f i := by
     rcases step i _ (by omega) fit (by omega) with eq|eq
     · exact (a.sep _ _ fit (by omega) eq).elim
     exact eq
@@ -84,7 +87,15 @@ private theorem highPhase {f : Nat → Nat} (inj : Long d)
     have ne := inj 0 2 (by decide) (by decide)
     simp only [mul,rightZero] at ne
     exact Ne.symm ne
-  obtain ⟨h,cap,phase⟩ := phaseTable (r:=28) (by decide) step per two
+  exact phaseTable (r:=ρ) (by omega) step per two
+
+theorem highPhase {f : Nat → Nat} (inj : Long d)
+    (fill : IntervalRows.Filled 255 f) (last : f 255=8)
+    (label : ∀ x, x≤255 → a.f x=mul d (f x)+a.f 0)
+    (rad : a.r≤28)
+    (reverseCost : ∀ x y k, x≤255 → y≤255 → 1≤k → k≤2 → f y=f x+k → x+29*k≤y+28) :
+    Window d a.f 8 := by
+  obtain ⟨h,cap,phase⟩ := highStep (ρ:=28) (by decide) inj fill label rad reverseCost
   have same := cancelR _ _ _ ((phase 255 (by decide)).symm.trans (label _ (by decide)))
   rw [last] at same
   have small : h≤5 := by

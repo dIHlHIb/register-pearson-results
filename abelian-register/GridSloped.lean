@@ -7,7 +7,7 @@ variable {G : Type} [Group G] {d : G} {a : Row G} {l b g r : List (Row G)} {D t 
 open Counting RegisterLower
 variable {e : Code G}
 
-private theorem reset (z : ∀ a∈l, ∃ i, i≤7 ∧ a.base=mul (-d) i)
+theorem reset (z : ∀ a∈l, ∃ i, i≤7 ∧ a.base=mul (-d) i)
     (h : ∀ a∈g, a.base=0) :
     ∃ i, i≤7*l.length ∧ bases (l++g)=mul (-d) i ∧ (i=0 → ∀ a∈l, a.base=0) := by
   induction l with
@@ -46,7 +46,7 @@ theorem windowSlots {f : Nat → G} {c : Nat} (inj : Long d) (w : Window d f c) 
   rw [if_pos (by rw [eq,show q 255=8 by omega])]
   omega
 
-private theorem tally {c : Nat} (f : ∀ a∈l, slots d a.f=c) :
+theorem tally {c : Nat} (f : ∀ a∈l, slots d a.f=c) :
     ((l.map RowN.f).map (slots d)).sum=c*l.length := by
   induction l with
   | nil => simp
@@ -55,7 +55,7 @@ private theorem tally {c : Nat} (f : ∀ a∈l, slots d a.f=c) :
     simp only [List.map_cons,List.sum_cons,List.length_cons,Nat.mul_succ,f a (by simp)]
     omega
 
-private theorem indexed (v : Nat → Nat) (t : Nat) :
+theorem indexed (v : Nat → Nat) (t : Nat) :
     ((List.range t).reverse.map v).sum=count t v := by
   induction t with
   | zero => rfl

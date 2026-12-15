@@ -1,4 +1,5 @@
 phase tests reproduced
+optimal encoder counts reproduced
 interval and affine tests reproduced
 counter network checks reproduced
 Checking Counting.lean
@@ -421,6 +422,54 @@ Checking GridCircuit.lean
 'GridCircuit.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GridCircuit.compressor' does not depend on any axioms
 'GridCircuit.decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TopRow.lean
+'Slope.Grid.topRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TopMoves.lean
+'Slope.Grid.Ready.upTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.noMix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TopBalance.lean
+'Slope.Grid.balanceMoves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TopBand.lean
+'Slope.Grid.Ready.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.Ready.limited' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TopExact.lean
+'Slope.Grid.topNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.halfSufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.topClassification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.topByte' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CrossBase.lean
+'Slope.Grid.baseIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CrossSmall.lean
+'Slope.Grid.takePay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.nearCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CrossSplit.lean
+Checking CrossPair.lean
+'Slope.Grid.sizesAtCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.Crossing.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CrossHigh.lean
+'Slope.Grid.Crossing.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CrossLow.lean
+'Slope.Grid.Crossing.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.Limit.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CrossNeed.lean
+'Slope.Grid.crossNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CrossExact.lean
+'Slope.Grid.crossSufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.crossClassification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.crossByte' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReadMask.lean
+'Slope.Grid.restrictBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReadRow.lean
+'Slope.Grid.highEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.halfEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReadLower.lean
+'Slope.Grid.readPlateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.readSloped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.readTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReadUpper.lean
+'Slope.Grid.plateauSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.slopeSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slope.Grid.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking RectLift.lean
 'Slope.Rectangle.rectify' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking RectTrade.lean
