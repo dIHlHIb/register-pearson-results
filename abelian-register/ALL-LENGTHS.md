@@ -21,7 +21,7 @@ Examples of the first possible failure size are 9 for lengths (3,3), 6 for (3,1)
 
     C = 2u + Σlong (m+2),       M = u + Σlong m.
 
-We prove the conclusion whenever |S|≤C−2. If t=0 we prove the additional case |S|=C−1. That case of unrestricted subset sums is [Lev's Theorem 2](https://arxiv.org/pdf/2110.01081). We include a proof to make the reduction self-contained. The unrestricted theorem by itself cannot be applied at the outset. In the mixed sharp examples in Section 7, an unrestricted choice can sum to zero although no permitted nonempty one can.
+We prove the conclusion whenever |S|≤C−2. If t=0 we prove the additional case |S|=C−1. That case of unrestricted subset sums is [Lev's Theorem 2](https://arxiv.org/pdf/2110.01081). Section 3 proves this base case directly. The unrestricted theorem by itself cannot be applied at the outset. In the mixed sharp examples in Section 7, an unrestricted choice can sum to zero although no permitted nonempty one can.
 
 ## 2. Tools from the factor problem
 
@@ -40,7 +40,7 @@ If the remainder is straight with interval [0,L]d, L≥u−1, its translate by a
 
     Dₐ = S ∖ {σ},       Dₐ + a = S ∖ {0}.
 
-The second identity follows from equal sizes and the exclusion of zero. For distinct letters a,b, first subtract a from b and then subtract b from the nonzero element b−a. This puts −a in S ∖ {σ}=Dₐ, a contradiction. All letters are equal and the conclusion follows.
+The second identity follows from equal sizes and the exclusion of zero. Suppose there are distinct letters a,b. Choosing b alone gives b∈S ∖ {0}. From Dₐ+a=S ∖ {0} we get b−a∈Dₐ⊆S. Since b−a≠0, the identity Dᵦ+b=S ∖ {0} now gives −a∈Dᵦ=S ∖ {σ}=Dₐ. Taking a together with this selection would give a nonempty zero sum. All letters are equal and the conclusion follows.
 
 ## 4. Removing directed rows
 
@@ -68,7 +68,7 @@ For a subfamily comprising the free letters and some long words, let P be its co
 
 Indeed, any of the conditions for the full family contradicts the assumed counterexample. Adding one more nondirected word of length m preserves their disjunction.
 
-For the first condition, if straightness fails, tool 3 gives at least 2D+m+1 points. We have 2D≥P+1 since at least one long word is present. For the third condition, the period gives at least P−1+2m≥P+m+2. In the second condition, Scherk gives at least P+m+1. The only shortfall requires both |Y|=P and criticality. Tool 4 excludes every possibility except periodicity of the new set, since an isolated zero would imply |Y|≥2D+1>P. This gives the third condition, so a loss of one cannot accumulate.
+For the first condition, if straightness fails, tool 3 gives at least 2D+m+1 points. We have 2D≥P+1 since at least one long word is present. For the third condition, the period gives at least P−1+2m points. Subtracting the new cost P+m+2 leaves m−3≥0. In the second condition, Scherk gives at least P+m+1. The only shortfall requires both |Y|=P and criticality. Tool 4 excludes every possibility except periodicity of the new set, since an isolated zero would imply |Y|≥2D+1>P. This gives the third condition, so a loss of one cannot accumulate.
 
 Apply this argument first to the free letters alone, with sumset F. We may suppose |F|<2u. By Section 3, F=[0,L]d with L≥u and L+1<2u. Thus u≥2. Add any first long word A. If none of the three conditions holds, tool 3 yields
 
@@ -87,8 +87,8 @@ Each exit gives u distinct new points z+d,…,z+ud. These strings are disjoint f
 ## 7. Exactness
 
 * **Long words and at least two independent choices of word or letter.** Take the cyclic group of order C−1. Give each long word two end letters 2 and interior letters 1. Give every free letter value 2. Before reduction the total is C. Any selection short of the full one loses at least two units, so only the empty selection gives zero. Omitting just one internal 1 makes an unrestricted nonempty zero sum. This rules out any positive representation below the order. The positive theorem forces the set of sums to cover the whole group.
-* **Only one long word, no free letters.** Work modulo m+1. Use prefix sums 0,2,1,3,4,…,m. They are all distinct and give the whole group. A positive lift below the order would assign weight one to every letter. Its first two nonzero prefixes would imply 2·2=1 modulo m+1, impossible for m≥3.
-* **Only free letters, u≥2.** In the direct product of groups of orders 2 and u take one generator of the first factor and u−1 copies of a generator of the second. The sums cover all 2u elements with unique zero. Any proposed direction has order greater than a coefficient total of at least u. No letter can equal it, as every letter has order at most u. All coefficients would then be at least two, impossible in a group of order 2u.
+* **Only one long word, no free letters.** Work modulo m+1. Use prefix sums 0,2,1,3,4,…,m. They are all distinct and give the whole group. A positive lift below the order would assign weight one to every letter. The first prefix gives d=2. The second gives 2d=1, hence 4≡1 and 3≡0 modulo m+1. This is impossible for m≥3.
+* **Only free letters, u≥2.** In the direct product of groups of orders 2 and u take one generator of the first factor and u−1 copies of a generator of the second. The sums cover all 2u elements with unique zero. Any proposed direction has order greater than a coefficient total of at least u. No letter can equal it, as every letter has order at most u. Thus each of the u coefficients is at least two. Their sum is at least 2u, whereas the order of the direction is at most the group size 2u.
 
 ## 8. Formal verification
 

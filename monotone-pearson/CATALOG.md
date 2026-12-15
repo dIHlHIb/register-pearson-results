@@ -1,5 +1,7 @@
 # 真实时间戳上的 MATLAB 查询
 
+另见[编译版实验](NATIVE.md)。同一组查询还比较了两种预处理后的 C++ 密集算法、排序事件法和分块法。下文记录的是原 MATLAB 入口，在毫秒刻度走 Python 后备路径。
+
 [复现脚本](benchCatalog.m) · [每个模板的计时](catalog_timing.csv) · [Python 双算法对照](check_catalog.py) · [精确答案](catalog_checks.json)
 
 用 [USGS 地震目录](https://earthquake.usgs.gov/fdsnws/event/1/)给出的实际发生时刻构造一条活动计数序列。这个例子只测信号查询。没有做地震预测或地震学推断。

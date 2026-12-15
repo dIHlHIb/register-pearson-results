@@ -62,5 +62,5 @@ PY
     tail -1 "$2"
 }
 run_checks abelian-register/verify_core.sh "$scratch/register" abelian-register/core.log 394
-run_checks monotone-pearson/verify_pearson.sh "$scratch/pearson" monotone-pearson/verification.log 464
+run_checks monotone-pearson/verify_pearson.sh "$scratch/pearson" monotone-pearson/verification.log 468
 echo 'PASS: both proof builds, axiom checks and requested data checks.'

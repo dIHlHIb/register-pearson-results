@@ -594,6 +594,11 @@ Checking DriftCell.lean
 'StepSweep.positiveScore' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StepSweep.negativeScore' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StepSweep.convexScore' depends on axioms: [propext, Quot.sound]
+Checking CellSearch.lean
+'CellSearch.firstSpec' depends on axioms: [propext, Quot.sound]
+'CellSearch.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CellSearch.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CellSearch.report' depends on axioms: [propext, Classical.choice, Quot.sound]
 match data reproduced
 projection data reproduced
 certified data reproduced
@@ -609,4 +614,5 @@ step data reproduced
 trillion data reproduced
 catalog data reproduced
 drift data reproduced
+C++ integer tests reproduced
 All requested checks passed.
