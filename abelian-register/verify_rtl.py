@@ -68,7 +68,7 @@ class Circuit:
             if op == "$scopeinfo":
                 require(not cell["connections"], "scope marker has signals")
                 continue
-            require(op in {"$lt", "$mux", "$and", "$not", "$add", "$mul"},
+            require(op in {"$eq", "$ge", "$logic_or", "$lt", "$mux", "$and", "$not", "$add", "$mul"},
                     f"unsupported operator {op}")
             con = cell["connections"]
             param = {k: int(v, 2) for k, v in cell["parameters"].items()}
@@ -110,13 +110,18 @@ class Circuit:
             def operand(pin, size):
                 return [read(b) for b in con[pin][:size]] + [0] * max(0, size-len(con[pin]))
 
-            if op == "$lt":
+            if op in {"$eq", "$lt", "$ge"}:
                 size = max(len(con["A"]), len(con["B"]))
                 a, b = operand("A", size), operand("B", size)
-                lt = 0
+                lt, eq = 0, mask
                 for left, right in zip(a, b):
+                    eq &= mask ^ (left ^ right)
                     lt = ((mask ^ left) & right) | ((mask ^ (left ^ right)) & lt)
-                result = [lt] + [0] * (width-1)
+                value = {"$lt": lt, "$ge": mask ^ lt, "$eq": eq}[op]
+                result = [value] + [0] * (width-1)
+            elif op == "$logic_or":
+                require(width == len(con["A"]) == len(con["B"]) == 1, "wide logical or")
+                result = [read(con["A"][0]) | read(con["B"][0])]
             elif op == "$mux":
                 select = read(con["S"][0])
                 result = [(a & (mask ^ select)) | (b & select)

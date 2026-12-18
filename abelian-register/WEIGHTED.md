@@ -4,18 +4,18 @@ Every input belongs to {0,…,N}. Each of the t rows may write to every lane, us
 
 ## Which 11-bit split is best?
 
-With t=256 and N=255, the single lane has optimum 3,596 by the [byte theorem](FRONTIER.md). If at least two lanes of positive width are required, **10+1 uniquely minimizes optimal error**, up to permutation. With completely unrestricted encoders and decoding its exact value is open. A [sparse constraint on 518 cells](SPARSE.md) gives the exact value 6,527 even with arbitrary lookup. All six remaining intervals for these input parameters are shown below.
+With t=256 and N=255, the single lane has optimum 3,596 by the [byte theorem](FRONTIER.md). If at least two lanes of positive width are required, **10+1 uniquely minimizes optimal error**, up to permutation. Its [unrestricted optimum](DYADIC.md) is **6,527**. The table lists it along with the five intervals still open.
 
 | Layout | Necessary D | Achievable D | Difference |
 |---|---:|---:|---:|
-| 10+1 | 6,518 | 6,527 | 9 |
+| 10+1 | 6,527 | 6,527 | 0 |
 | 9+2 | 10,792 | 10,858 | 66 |
 | 9+1+1 | 10,825 | 10,859 | 34 |
 | 8+3 | 16,064 | 16,096 | 32 |
 | 8+2+1 | 16,142 | 16,160 | 18 |
 | 8+1+1+1 | 16,171 | 16,192 | 21 |
 
-The three intervals with largest width 8 are disjoint. The two with largest width 9 overlap. In the other 49 partitions the widest lane has at most 7 bits, so K=Σ(2^bᵢ−1)≤142 and the [dense formula](LANES.md) applies, giving at least 23,552. Including the single lane, 50 of the 56 unordered partitions have exact answers. [Separation with the widest lane placed first](WeightBest.lean) · [Two-scale constructions](LayerByte.lean) · [Three disjoint intervals](QuadExact.lean) · [Independent partition enumeration](check_exponent.py)
+The three intervals with largest width 8 are disjoint. The two with largest width 9 overlap. In the other 49 partitions the widest lane has at most 7 bits, so K=Σ(2^bᵢ−1)≤142 and the [dense formula](LANES.md) applies, giving at least 23,552. Including the single lane, 51 of the 56 unordered partitions have exact answers. [Separation with the widest lane placed first](WeightBest.lean) · [Two-scale constructions](LayerByte.lean) · [Three disjoint intervals](QuadExact.lean) · [Independent partition enumeration](check_exponent.py)
 
 There are two additional exact regimes beyond that formula. Both hold at arbitrary bit widths.
 
@@ -26,7 +26,7 @@ Run `python3 -B lanes.py 255 256 10 1` or `python3 -B lanes.py 255 171 9 1`. The
 
 ### Relating the two models
 
-The interval above uses the finite layout formulation throughout. The sparse and affine restrictions are separately proved in the Readout model. A 10+1 row table gives a Readout row by lifting the first residue to 0 through 1,023 and reading the second residue as a bit. In the other direction reduce each integer entry modulo 1,024. The sum of the first coordinates reduces to the same residue and addition of the bits is XOR. For unrestricted decoding, clipping any signed output to the range of possible sums never increases absolute error. This identification is a mathematical observation outside the formal development. Clipping need not preserve the special affine decoder form.
+The table above uses the finite layout formulation throughout. The sparse and affine restrictions are separately proved in the Readout model. A 10+1 row table gives a Readout row by lifting the first residue to 0 through 1,023 and reading the second residue as a bit. In the other direction reduce each integer entry modulo 1,024. The sum of the first coordinates reduces to the same residue and addition of the bits is XOR. For unrestricted decoding, clipping any signed output to the range of possible sums never increases absolute error. [LookupBridge](LookupBridge.lean) and [FiberPair](FiberPair.lean) connect the collision proofs to the actual input vectors and the independent modular lanes. Clipping need not preserve the special affine decoder form.
 
 ## 1. Three price inequalities
 
@@ -44,7 +44,7 @@ For every C,P≥0 integral with C≤r(i)+Pi for all i,
 
 [One bit](WeightLane.lean) · [Any auxiliary lanes](WeightWide.lean) · [Quadratic rule](QuadCost.lean)
 
-For 10+1 take w=3, P=10, C=91. Through i=9 the guaranteed separations are 255, 127, 85, 63, 51, 42, 31, 25, 21, 18. This gives 2D≥256·91−10·1026=13,036. The same prices give 2D≥91t−10(2^a+2) for arbitrary main width. For 9+2 and 9+1+1 use the second rule with w=3, P=22, C=129. The third rule with P=⌊N/2⌋−⌊N/(m+2)⌋ and C=⌊N/2⌋+P gives the three lower bounds at width 8.
+For 10+1 take w=3, P=10, C=91. Through i=9 the guaranteed separations are 255, 127, 85, 63, 51, 42, 31, 25, 21, 18. This gives 2D≥256·91−10·1026=13,036. The [block argument](DYADIC.md) improves this bound to 13,054. The same prices give 2D≥91t−10(2^a+2) for arbitrary main width. For 9+2 and 9+1+1 use the second rule with w=3, P=22, C=129. The third rule with P=⌊N/2⌋−⌊N/(m+2)⌋ and C=⌊N/2⌋+P gives the three lower bounds at width 8.
 
 ## 2. The translation rank argument
 
@@ -76,4 +76,4 @@ For the two-lane formula take u=⌊N/2⌋+1, v=⌊N/4⌋+1 and one coarse slot p
 
 [Row-dependent prices](RESIDUES.md) give stronger bounds when the low three main bits fail to separate distant byte values. They apply to individual proposed tables.
 
-The calculator also tests [mixed caps with flags](WeightMixed.lean). It searches positive integer prices and weights 1…12. For fixed weight the best guaranteed unrounded separation is concave in the price. The minimum of ⌊N/(i+1)⌋+Pi is attained by testing the two positive denominators nearest √(N/P), since one can minimize before rounding down. The program tests a finite family of layered plans, so a displayed upper bound can sometimes be improved. [Regression data](exponent_checks.json) include exhaustive small groups, all 56 partitions, two families of equalities and test vectors for the six open layouts.
+The calculator also tests [mixed caps with flags](WeightMixed.lean). It searches positive integer prices and weights 1…12. For fixed weight the best guaranteed unrounded separation is concave in the price. The minimum of ⌊N/(i+1)⌋+Pi is attained by testing the two positive denominators nearest √(N/P), since one can minimize before rounding down. The program tests a finite family of layered plans, so a displayed upper bound can sometimes be improved. [Regression data](exponent_checks.json) include exhaustive small groups, all 56 partitions, two families of equalities and test vectors for the five open layouts.

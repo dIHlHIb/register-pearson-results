@@ -1,0 +1,4 @@
+split52 {"lut4_count": 4053, "miter": 0, "miter_after_inverting_report_bit_8": 1}
+phased52 {"lut4_count": 4052, "miter": 0, "miter_after_inverting_report_bit_8": 1}
+rounded51 {"lut4_count": 4332, "miter": 0, "miter_after_inverting_report_bit_8": 1}
+split51 {"lut4_count": 5079, "miter": 0, "miter_after_inverting_report_bit_8": 1}

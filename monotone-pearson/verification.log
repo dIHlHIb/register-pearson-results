@@ -1387,6 +1387,238 @@ Checking JointReply.lean
 'TripleSearch.Joint.spike' depends on axioms: [propext, Quot.sound]
 'TripleSearch.Joint.exactReply' depends on axioms: [propext, Quot.sound]
 'TripleSearch.Joint.price' depends on axioms: [propext, Quot.sound]
+Checking BankCell.lean
+'TripleSearch.Frame.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleSearch.Frame.signalAP' depends on axioms: [propext, Quot.sound]
+Checking BankValue.lean
+'TripleSearch.Frame.answerPage' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.pairAP' depends on axioms: [propext, Quot.sound]
+Checking BankLayout.lean
+'TripleSearch.Frame.padProgram' depends on axioms: [propext, Quot.sound]
+Checking BankPower.lean
+'TripleSearch.Frame.balance' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.programPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BankProduct.lean
+'TripleSearch.Frame.readProgram' depends on axioms: [propext, Quot.sound]
+Checking BankTheorem.lean
+'TripleSearch.Frame.commonText' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FrameIdentity.lean
+'TripleSearch.Frame.identity' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.tight' depends on axioms: [propext, Quot.sound]
+Checking MotifSum.lean
+'TripleSearch.Frame.sumK' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.scaleK' depends on axioms: [propext, Quot.sound]
+Checking ShortCut.lean
+'TripleSearch.Frame.cutExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleSearch.Frame.correctCut' depends on axioms: [propext, Quot.sound]
+Checking ShortBill.lean
+'TripleSearch.Frame.linearSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleSearch.Frame.shortBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ConePolynomial.lean
+'TripleSearch.Frame.linearEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleSearch.Frame.powEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ConeChange.lean
+'TripleSearch.Frame.changeEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleSearch.Frame.doubleForm' depends on axioms: [propext, Quot.sound]
+Checking ConeCheck.lean
+'TripleSearch.Frame.validTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleSearch.Frame.intervalSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MotifEnergy.lean
+'TripleSearch.Frame.autoEq' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.delta' depends on axioms: [propext, Quot.sound]
+Checking MotifData.lean
+'TripleSearch.Frame.validLines' depends on axioms: [propext, Quot.sound]
+Checking ConeData.lean
+'TripleSearch.Frame.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleSearch.Frame.boundaryCases' does not depend on any axioms
+Checking ShortRows.lean
+'TripleSearch.Frame.shortRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShortTable.lean
+'TripleSearch.Frame.row4' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.row5' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.row6' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.row7' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.row8' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.medium' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ChannelVertex.lean
+'TripleSearch.Frame.vertex' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.constants' does not depend on any axioms
+Checking ChannelNumbers.lean
+'TripleSearch.Frame.margins' does not depend on any axioms
+'TripleSearch.Frame.expUpper' does not depend on any axioms
+'TripleSearch.Frame.sinhUpper' does not depend on any axioms
+'TripleSearch.Frame.sinhLower' does not depend on any axioms
+'TripleSearch.Frame.expLower' does not depend on any axioms
+Checking ConeRun.lean
+Verified 84 interval inequalities
+Verified 90 interval inequalities
+Checking FrameChannels.lean
+'TripleSearch.Frame.adjoint' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.gapAdjoint' depends on axioms: [propext, Quot.sound]
+Checking FrameBlocks.lean
+'TripleSearch.Frame.arrangeWorks' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.arrangeGap' depends on axioms: [propext, Quot.sound]
+Checking FrameSix.lean
+'TripleSearch.Frame.analysis' depends on axioms: [propext, Quot.sound]
+Checking FrameChoice.lean
+'TripleSearch.Frame.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TypeRounding.lean
+'TripleSearch.Frame.roundUp' depends on axioms: [propext, Quot.sound]
+Checking TypeExchange.lean
+'TripleSearch.Frame.weightRows' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.countGood' depends on axioms: [propext, Quot.sound]
+Checking GameSeparation.lean
+'TripleSearch.Frame.centeredTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GameNoise.lean
+'TripleSearch.Frame.invertNoise' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.distinguish' depends on axioms: [propext, Quot.sound]
+Checking GameRatio.lean
+'TripleSearch.Frame.strictRatio' depends on axioms: [propext, Quot.sound]
+Checking MajorityScore.lean
+'TripleSearch.Frame.payoff5' does not depend on any axioms
+'TripleSearch.Frame.disagree3' does not depend on any axioms
+'TripleSearch.Frame.flipBounds' does not depend on any axioms
+Checking MajorityMass.lean
+'TripleSearch.Frame.complementary' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.branchTotal' depends on axioms: [propext, Quot.sound]
+Checking MajorityLog.lean
+'TripleSearch.Frame.tailPrice' does not depend on any axioms
+'TripleSearch.Frame.entropicRates' does not depend on any axioms
+Checking MajorityRun.lean
+Verified both majority entropy certificates
+Checking MomentMajorant.lean
+'TripleSearch.Frame.exactMajorant' does not depend on any axioms
+'TripleSearch.Frame.majorantPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReversePair.lean
+'TripleSearch.Frame.nextSafe' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.safePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReverseStep.lean
+'TripleSearch.Frame.nodeBills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleSearch.Frame.allBills' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReverseLaw.lean
+'TripleSearch.Frame.advanceLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReverseInitial.lean
+'TripleSearch.Frame.leadingLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReverseChannel.lean
+'TripleSearch.Frame.updateLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleSearch.Frame.historyLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SexticRay.lean
+'TripleSearch.Frame.threeRays' does not depend on any axioms
+'TripleSearch.Frame.sexticPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReverseSeries.lean
+'TripleSearch.Frame.evenTerms' does not depend on any axioms
+'TripleSearch.Frame.quarticCertificate' does not depend on any axioms
+'TripleSearch.Frame.quarticGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleSearch.Frame.rootSigns' does not depend on any axioms
+Checking MomentNewton.lean
+'TripleSearch.Frame.extrapolate' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.increments' depends on axioms: [propext, Quot.sound]
+Checking MomentCheck.lean
+'TripleSearch.Frame.scanBase' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.allLengths' depends on axioms: [propext, Quot.sound]
+Checking MomentMiddle.lean
+'TripleSearch.Frame.middleSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MomentRun.lean
+Verified 378 forward differences
+Verified all support cuts for lengths 9 through 19
+Checking Motif10.lean
+'TripleSearch.Frame.certificate10' does not depend on any axioms
+Checking Motif36.lean
+'TripleSearch.Frame.certificate36' does not depend on any axioms
+Checking MotifFrame.lean
+'TripleSearch.Frame.reconstruct' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.banks' depends on axioms: [propext, Quot.sound]
+Checking MotifShift.lean
+'TripleSearch.Frame.cascade' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.adjointList' depends on axioms: [propext, Quot.sound]
+Checking MotifPattern.lean
+'TripleSearch.Frame.realizeMotif' depends on axioms: [propext, Quot.sound]
+Checking MotifPrice.lean
+'TripleSearch.Frame.viable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MotifCombine.lean
+'TripleSearch.Frame.quoted' depends on axioms: [propext, Quot.sound]
+Checking MotifBound.lean
+'TripleSearch.Frame.selectPhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleSearch.Frame.longConstants' does not depend on any axioms
+'TripleSearch.Frame.shortConstants' does not depend on any axioms
+Checking ScaleBox.lean
+'TripleSearch.Frame.residualPrice' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.boxPrice' depends on axioms: [propext, Quot.sound]
+Checking ScalePrice.lean
+'TripleSearch.Frame.mainPrice' depends on axioms: [propext, Quot.sound]
+Checking ScaleMaximum.lean
+'TripleSearch.Frame.oneException' depends on axioms: [propext, Quot.sound]
+Checking ScaleGap.lean
+'TripleSearch.Frame.solo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ScaleAverage.lean
+'TripleSearch.Frame.averageBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleSearch.Frame.representation' depends on axioms: [propext, Quot.sound]
+Checking ScaleCover.lean
+'TripleSearch.Frame.Cover.front' depends on axioms: [propext, Quot.sound]
+Checking ScaleChunks.lean
+'TripleSearch.Frame.shortChunks' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.chunks' depends on axioms: [propext, Quot.sound]
+Checking ScaleTrim.lean
+'TripleSearch.Frame.keepPiece' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.trimError' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ScaleTheorem.lean
+'TripleSearch.Frame.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RateTruncate.lean
+'TripleSearch.Frame.truncateAP' depends on axioms: [propext, Quot.sound]
+Checking RateChunks.lean
+'TripleSearch.Frame.rateReduction' depends on axioms: [propext, Quot.sound]
+Checking RateAdaptive.lean
+'TripleSearch.Frame.adaptive' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.fixedAverage' depends on axioms: [propext, Quot.sound]
+Checking SexticMoment.lean
+'TripleSearch.Frame.singleCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleSearch.Frame.momentCharge' depends on axioms: [propext, Quot.sound]
+Checking SexticTable.lean
+'TripleSearch.Frame.highMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BlockDual.lean
+'TripleSearch.Frame.averageSquare' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.phaseEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BlockSeam.lean
+'TripleSearch.Frame.patchBound' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.interiorEnergy' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.seamEnergy' depends on axioms: [propext, Quot.sound]
+Checking BlockMass.lean
+'TripleSearch.Frame.patchJensen' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.absorbSeam' depends on axioms: [propext]
+Checking WaveCut.lean
+'TripleSearch.Frame.Wave.roundDown' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.Wave.sound' depends on axioms: [propext, Quot.sound]
+Checking WaveData.lean
+'TripleSearch.Frame.Wave.inspected' depends on axioms: [propext, Quot.sound]
+Checking WaveBounds.lean
+'TripleSearch.Frame.Wave.machin' does not depend on any axioms
+'TripleSearch.Frame.Wave.taylor' does not depend on any axioms
+'TripleSearch.Frame.Wave.reciprocal' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.Wave.gain' does not depend on any axioms
+Checking WaveRun.lean
+Verified 1024 cells and 16384 partitions
+Checking PhaseLeg.lean
+'TripleSearch.Frame.Phase.interpolate' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.Phase.phaseBudget' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.Phase.lagStep' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.Phase.lagSum' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.Phase.lagValue' depends on axioms: [propext, Quot.sound]
+Checking PhaseGrid.lean
+'TripleSearch.Frame.Phase.tailPrice' does not depend on any axioms
+Checking PhaseRun.lean
+Verified the frequency envelope for long segments
+Verified 8192 intervals for all lengths through 640
+Checking TestPeriod.lean
+'TripleSearch.Frame.TestPeriod.block' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.TestPeriod.residues' depends on axioms: [propext, Quot.sound]
+Checking TestPrice.lean
+'TripleSearch.Frame.TestPeriod.smallPass' does not depend on any axioms
+'TripleSearch.Frame.TestPeriod.slopeMass' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.TestPeriod.longCase' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.TestPeriod.diffuse' does not depend on any axioms
+Checking TestGap.lean
+'TripleSearch.Frame.TestPeriod.mixed' depends on axioms: [propext, Quot.sound]
+'TripleSearch.Frame.TestPeriod.oddDecrease' depends on axioms: [propext, Quot.sound]
 match data reproduced
 projection data reproduced
 certified data reproduced
@@ -1436,5 +1668,6 @@ three_scores data reproduced
 universal data reproduced
 storage data reproduced
 sparse_book data reproduced
+bank data reproduced
 C++ integer tests reproduced
 All requested checks passed.

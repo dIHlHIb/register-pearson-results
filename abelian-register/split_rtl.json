@@ -1,0 +1,50 @@
+{
+  "yosys": "Yosys 0.71",
+  "passes": "read_verilog adder_tree.v split_tree.v; hierarchy -top TOP; proc; flatten; write_json raw.json",
+  "source_sha256": {
+    "adder_tree.v": "b7e84c7d60c00dad57697700164c8291d34c8df860e39aff99dbac3c0aa450a4",
+    "split_tree.v": "e940d8dd3afcecfc48dacc9243742732f88a8dec99accd34981082da67b05449"
+  },
+  "variants": {
+    "split51": {
+      "byte_checks": 65536,
+      "flag_checks": 256,
+      "adders": 255,
+      "decoder_checks": 2048,
+      "signed_error_extrema": [
+        -6527,
+        6527
+      ]
+    },
+    "rounded51": {
+      "byte_checks": 65536,
+      "flag_checks": 256,
+      "adders": 255,
+      "decoder_checks": 2048,
+      "signed_error_extrema": [
+        -6527,
+        6527
+      ]
+    },
+    "split52": {
+      "byte_checks": 65536,
+      "flag_checks": 256,
+      "adders": 255,
+      "decoder_checks": 2048,
+      "signed_error_extrema": [
+        -6527,
+        6527
+      ]
+    },
+    "phased52": {
+      "byte_checks": 65536,
+      "flag_checks": 256,
+      "adders": 255,
+      "decoder_checks": 2048,
+      "signed_error_extrema": [
+        -6527,
+        6527
+      ]
+    }
+  }
+}

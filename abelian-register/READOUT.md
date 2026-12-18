@@ -4,7 +4,7 @@ Take 256 input bytes. Each row may store any integer and any bit as functions of
 
     U z + V(b).
 
-The common multiplier U and the two offsets are arbitrary signed integers. No clipping or other postprocessing is included. The **minimum worst-case absolute error is exactly 6,527**. This theorem allows a signed output. The attaining decoder always gives a nonnegative result. For unrestricted decoding the current interval is [6,518, 6,527]. [Formal model](ReadRows.lean) · [Necessary and sufficient theorem](ReadSharp.lean) · [Arbitrary decoder bound](WEIGHTED.md)
+The common multiplier U and the two offsets are arbitrary signed integers. No clipping or other postprocessing is included. The **minimum worst-case absolute error is exactly 6,527**. This theorem allows a signed output. The attaining decoder always gives a nonnegative result. The [unrestricted optimum](DYADIC.md) is also 6,527. The separate argument below uses the form of the decoder. [Formal model](ReadRows.lean) · [Necessary and sufficient theorem](ReadSharp.lean) · [Arbitrary decoder bound](WEIGHTED.md)
 
 ## Encoder
 

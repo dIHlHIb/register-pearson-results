@@ -19,8 +19,8 @@ def vectors():
         yield list(rng.randbytes(256))
 
 
-def check(top,net):
-    cases=list(vectors())
+def check(top,net,reference=None,limit=4096,extra=()):
+    cases=list(vectors())+list(extra)
     mask=(1<<len(cases))-1
     # Bit j of each integer simulates test vector j.
     values={'0':0,'1':mask}
@@ -56,7 +56,9 @@ def check(top,net):
     for j,v in enumerate(cases):
         got=sum((x>>j&1)<<i for i,(x,_) in enumerate(out))
         ref=sum(v)
-        if top=='exact256':
+        if reference is not None:
+            want=reference(v)
+        elif top=='exact256':
             want=ref
         elif top=='clip32':
             want=32*(sum(x>>5 for x in v[:248])+sum(min(x>>5,6) for x in v[248:]))+4096
@@ -70,7 +72,8 @@ def check(top,net):
             active=255 if top=='shift255' else 256
             offset=(active*31+(256-active)*255)//2
             want=(sum(x//32 for x in v[:active])<<5)+offset
-        assert got==want and abs(ref-got)<=4096
+        if got!=want or abs(ref-got)>limit:
+            raise ValueError(f"wrong output for {top} on vector {j}")
         worst=max(worst,abs(ref-got))
     return dict(lut4_count=len(gates),lut_depth=max(d for x,d in out),
                 cases=len(cases),largest_observed_error=worst)

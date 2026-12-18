@@ -9,7 +9,7 @@ For arbitrary 256 byte tables in C₁₀₂₄ × C₂ and an arbitrary integer 
 | Main residue modulo 8 and the flag | 71 | 13,036 + 10K | K≤1 |
 | Main residue modulo 8 alone | 71 | 12,996 + 10K | K≤5 |
 
-The tests apply to both coordinates of completely unrelated row tables. A candidate improving the reference must therefore change at least 127 of the clipped rows in the [sparse test](SPARSE.md) and simultaneously keep all four counts small. These conditions are necessary. The unconditional interval is still [6,518, 6,527].
+The tests apply to both coordinates of completely unrelated row tables. A candidate improving the reference must therefore change at least 127 of the clipped rows in the [sparse test](SPARSE.md) and simultaneously keep all four counts small. These conditions are necessary. The [unconditional diameter theorem](DYADIC.md) now excludes any strict improvement. These tests can also be used separately at larger error budgets.
 
 Run `python3 -B collision.py candidate.json --cells` to evaluate the sparse and residue tests, or omit --cells to additionally compute the exact optimum of the specified tables. The [file format and example](SPARSE.md) use integer labels and bit values. The returned residue_lower takes the largest of four integer bounds, including the more sensitive rule below.
 

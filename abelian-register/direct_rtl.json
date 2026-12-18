@@ -1,0 +1,26 @@
+{
+  "direct52": [
+    {
+      "top": "direct52",
+      "tables": 2370,
+      "registered_bits": 0
+    },
+    {
+      "top": "direct52_pipe",
+      "tables": 2370,
+      "registered_bits": 11
+    }
+  ],
+  "direct4": [
+    {
+      "top": "direct4",
+      "tables": 2362,
+      "registered_bits": 0
+    },
+    {
+      "top": "direct4_pipe",
+      "tables": 2362,
+      "registered_bits": 11
+    }
+  ]
+}

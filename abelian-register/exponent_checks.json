@@ -27,11 +27,18 @@
       },
       "exponent": 1024,
       "leading_twice_error": 13056,
-      "lower": 3966,
+      "lower": 6527,
       "max_input": 255,
+      "one_lane_upper": 6552,
       "order": 2048,
       "rows": 256,
-      "upper": 6552
+      "split_design": {
+        "bias": 6527,
+        "flag_offset": 50,
+        "main_gain": 52,
+        "special_cap": 3
+      },
+      "upper": 6527
     },
     {
       "design": {
@@ -43,7 +50,7 @@
       },
       "exponent": 256,
       "leading_twice_error": 32512,
-      "lower": 3966,
+      "lower": 10792,
       "max_input": 255,
       "order": 2048,
       "rows": 256,
@@ -480,6 +487,7 @@
       },
       {
         "all_upper_bounds": {
+          "economical": 6527,
           "flags": 6528,
           "mixed": 6527,
           "one_lane": 6552,
@@ -487,7 +495,15 @@
           "unary": 32128
         },
         "design": "mixed",
-        "exact": false,
+        "dyadic": {
+          "bias": 6527,
+          "diameter": 13054,
+          "flag_offset": 50,
+          "main_gain": 52,
+          "support_min_lower": 1504,
+          "support_min_upper": 1537
+        },
+        "exact": true,
         "exponent": 1024,
         "flags": {
           "active": 1,
@@ -497,7 +513,7 @@
           "radix": 3
         },
         "layers": null,
-        "lower": 6518,
+        "lower": 6527,
         "max_input": 255,
         "mixed": {
           "active": 1,
@@ -830,6 +846,7 @@
   "weighted": {
     "affine_entries": 65536,
     "direct_minima": 1653,
+    "dyadic_layouts": 171,
     "exact_layouts": [
       [
         [
@@ -1385,6 +1402,14 @@
       ],
       [
         [
+          10,
+          1
+        ],
+        6527,
+        6527
+      ],
+      [
+        [
           11
         ],
         3596,
@@ -1490,14 +1515,6 @@
         ],
         10792,
         10858
-      ],
-      [
-        [
-          10,
-          1
-        ],
-        6518,
-        6527
       ]
     ],
     "pair_cases": 792,

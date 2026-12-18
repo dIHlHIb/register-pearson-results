@@ -3,6 +3,8 @@ optimal encoder counts reproduced
 interval and affine tests reproduced
 counter network checks reproduced
 exponent tests reproduced
+split-register input tests reproduced
+zero-bias moments reproduced
 Checking Counting.lean
 'Counting.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Counting.union_bound' depends on axioms: [propext, Quot.sound]
@@ -930,4 +932,321 @@ Checking ResidueTest.lean
 'RegisterLimit.Weighted.residueTests' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RegisterLimit.Weighted.gradedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RegisterLimit.Weighted.redesign' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BinaryOrder.lean
+'RegisterLimit.Binary.fullPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BinaryCover.lean
+'RegisterLimit.Binary.Projects.root' depends on axioms: [propext]
+Checking BinaryProject.lean
+'RegisterLimit.Binary.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BinaryModel.lean
+'RegisterLimit.Binary.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BinarySplit.lean
+'RegisterLimit.Binary.binaryLayout' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BinaryTransport.lean
+'RegisterLimit.Binary.mainLane' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GroupSpace.lean
+'RegisterLimit.Weighted.axesWide' depends on axioms: [propext, Quot.sound]
+Checking GroupReach.lean
+'RegisterLimit.Weighted.blockApprox' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GroupPrice.lean
+'RegisterLimit.Weighted.Ticket.ofApprox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Weighted.Ticket.bound' depends on axioms: [propext, Quot.sound]
+Checking GroupPower.lean
+'RegisterLimit.Weighted.Paid.jump' depends on axioms: [propext, Quot.sound]
+Checking GroupObstruction.lean
+'RegisterLimit.Weighted.blockGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Weighted.groupBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Weighted.groupExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GroupCells.lean
+'RegisterLimit.Weighted.Thin.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GroupRegular.lean
+'RegisterLimit.Weighted.regularApprox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Weighted.regularCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PairedRows.lean
+'RegisterLimit.Readout.Same.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PairedScale.lean
+'RegisterLimit.Readout.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PairedSupply.lean
+'RegisterLimit.Readout.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PairedUniform.lean
+'RegisterLimit.Readout.universalStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Readout.commonStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PairedPad.lean
+'RegisterLimit.Readout.localDiameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Calibrate.lean
+'RegisterLimit.Readout.calibrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LocalChoice.lean
+'RegisterLimit.Readout.chooseClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LocalAtom.lean
+'RegisterLimit.Readout.manyLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LocalUnit.lean
+'RegisterLimit.Readout.shortAtom' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LocalFrame.lean
+'RegisterLimit.Readout.reframe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LocalShort.lean
+'RegisterLimit.Readout.Framed.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LocalTurn.lean
+'RegisterLimit.Readout.Framed.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LocalTrace.lean
+'RegisterLimit.Readout.circuit16' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LocalWidth.lean
+'RegisterLimit.Readout.Aligned.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LocalShape.lean
+'RegisterLimit.Readout.Aligned.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShapeOrder.lean
+'RegisterLimit.Readout.Ordered.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShapeCuts.lean
+'RegisterLimit.Readout.Ordered.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShapeBids.lean
+'RegisterLimit.Readout.Ordered.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShapePhase.lean
+'RegisterLimit.Readout.Ordered.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShapeEdges.lean
+'RegisterLimit.Readout.Stable.negPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShapeLaw.lean
+'RegisterLimit.Readout.Ordered.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StackReach.lean
+'RegisterLimit.Readout.Stack.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StackChoice.lean
+'RegisterLimit.Readout.toggleThree' depends on axioms: [propext, Quot.sound]
+Checking TopTrim.lean
+'RegisterLimit.Readout.Ordered.byTrim' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TopTags.lean
+'RegisterLimit.Readout.topPick' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TopFill.lean
+'RegisterLimit.Readout.structureCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StackCredit.lean
+'RegisterLimit.Readout.Mixed.creditBid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StackRule.lean
+'RegisterLimit.Readout.Rule.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StackPair.lean
+'RegisterLimit.Readout.StackLift.twinChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StackLift.lean
+'RegisterLimit.Readout.StackLift.lifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StackOdd.lean
+'RegisterLimit.Readout.Exact.pureLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpPrice.lean
+'RegisterLimit.Readout.Exact.bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpSwitch.lean
+'RegisterLimit.Readout.Exact.noQuiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpOffer.lean
+'RegisterLimit.Readout.Exact.defeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpPure.lean
+'RegisterLimit.Readout.Exact.noStack' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MixChoices.lean
+'RegisterLimit.Readout.Exact.firstSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MixRegular.lean
+'RegisterLimit.Readout.Exact.sharpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MixRoom.lean
+'RegisterLimit.Readout.Exact.noUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MixBill.lean
+'RegisterLimit.Readout.Exact.noMix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LookupSharp.lean
+'RegisterLimit.Readout.lookupCollision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Readout.diameterExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Readout.lookupLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Readout.lookupExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LookupBridge.lean
+'RegisterLimit.Weighted.pairCollision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Weighted.pairExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Weighted.tenOneExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Weighted.bestSplitSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BinaryEleven.lean
+'RegisterLimit.Binary.elevenGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.exponentTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.elevenClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.noncyclicExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiberModel.lean
+'RegisterLimit.Binary.fiberEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LiftPairs.lean
+'RegisterLimit.Readout.liftPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LiftSwap.lean
+'RegisterLimit.Readout.wideStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LiftUnit.lean
+'RegisterLimit.Readout.wideCalibrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LiftPad.lean
+'RegisterLimit.Readout.widePad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LiftLocal.lean
+'RegisterLimit.Readout.Calibrated.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LiftMoves.lean
+'RegisterLimit.Readout.Offset.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LiftCluster.lean
+'RegisterLimit.Readout.cluster' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LiftEight.lean
+'RegisterLimit.Readout.noSixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LiftCount.lean
+'RegisterLimit.Readout.goodRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LiftGap.lean
+'RegisterLimit.Readout.silentGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LiftTeam.lean
+'RegisterLimit.Readout.chooseTeam' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LiftHalf.lean
+'RegisterLimit.Readout.mergeHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LiftInduction.lean
+'RegisterLimit.Readout.dyadicForced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiberPair.lean
+'RegisterLimit.Binary.pairDiameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiberLanes.lean
+'RegisterLimit.Binary.secondBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiberGroups.lean
+'RegisterLimit.Binary.errorClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiberExact.lean
+'RegisterLimit.Binary.optimalDiameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.optimalError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.worstCollision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LowWire.lean
+'RegisterLimit.Binary.economyWorks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StableRows.lean
+'RegisterLimit.Readout.forwardRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StableLimit.lean
+'RegisterLimit.Readout.halfBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StablePad.lean
+'RegisterLimit.Readout.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StableBid.lean
+'RegisterLimit.Readout.bidTeam' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StableTrade.lean
+'RegisterLimit.Readout.noTrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StablePrice.lean
+'RegisterLimit.Readout.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StableGrid.lean
+'RegisterLimit.Readout.gridBulk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StableUnit.lean
+'RegisterLimit.Readout.anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StableAlign.lean
+'RegisterLimit.Readout.Ruler.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StableFlag.lean
+'RegisterLimit.Readout.Ruler.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StableOrigin.lean
+'RegisterLimit.Readout.Ruler.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StableCoordinates.lean
+'RegisterLimit.Readout.Ruler.inverse' depends on axioms: [propext, Quot.sound]
+Checking StableMap.lean
+'RegisterLimit.Readout.projectEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StableProjection.lean
+'RegisterLimit.Readout.fiveStable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Readout.uniformGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StableTheorem.lean
+'RegisterLimit.Binary.nearStructure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.optimalStructure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WireUpper.lean
+'RegisterLimit.Binary.taps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.tapPrice' depends on axioms: [propext, Quot.sound]
+'RegisterLimit.Binary.cheapReads' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WireCode.lean
+'RegisterLimit.Binary.priceTests' depends on axioms: [propext, Quot.sound]
+Checking WireCharge.lean
+'RegisterLimit.Binary.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WireBound.lean
+'RegisterLimit.Binary.omissionBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WireExact.lean
+'RegisterLimit.Binary.requiredTaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.supportBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WireGrid.lean
+'RegisterLimit.Binary.division' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WireLocks.lean
+'RegisterLimit.Binary.lowMissing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WirePhases.lean
+'RegisterLimit.Binary.sparseAxis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WireStructure.lean
+'RegisterLimit.Binary.sparseImplementation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Correction52.lean
+'RegisterLimit.Correction52.realization' does not depend on any axioms
+'RegisterLimit.Correction52.checked' depends on axioms: [propext]
+'RegisterLimit.Correction52.lower' depends on axioms: [propext, Quot.sound]
+Checking CutDelta.lean
+'RegisterLimit.Readout.Cut.Sharp.twist' depends on axioms: [propext, Quot.sound]
+Checking CutGauge.lean
+'RegisterLimit.Readout.Cut.Sharp.projected' depends on axioms: [propext, Quot.sound]
+Checking CutCards.lean
+'RegisterLimit.Readout.Cut.deal' depends on axioms: [propext, Quot.sound]
+Checking CutPairs.lean
+'RegisterLimit.Readout.Cut.Bank.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CutBank.lean
+'RegisterLimit.Readout.Cut.Bank.buffer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CutSurplus.lean
+'RegisterLimit.Readout.Cut.surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CutBroad.lean
+'RegisterLimit.Readout.Cut.Bulk.broad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CutSetup.lean
+'RegisterLimit.Readout.Cut.Broad.setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CutFold.lean
+'RegisterLimit.Readout.Cut.oddSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CutTrace.lean
+'RegisterLimit.Readout.Cut.sameStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CutReturn.lean
+'RegisterLimit.Readout.Cut.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CutCarry.lean
+'RegisterLimit.Readout.Cut.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CutLocal.lean
+'RegisterLimit.Readout.Cut.floor49' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CutCross.lean
+'RegisterLimit.Readout.Cut.cross50' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CutResidual.lean
+'RegisterLimit.Readout.Cut.hasActive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CutGrade.lean
+'RegisterLimit.Readout.Cut.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CutTaps.lean
+'RegisterLimit.Readout.Cut.regularGrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CutAlphabet.lean
+'RegisterLimit.Readout.Cut.specialNeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CutTotal.lean
+'RegisterLimit.Readout.Cut.Linear.grades' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CutRuler.lean
+'RegisterLimit.Readout.Cut.nearPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CutReserve.lean
+'RegisterLimit.Readout.Cut.pairBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CutExceptions.lean
+'RegisterLimit.Readout.Cut.mostly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CutPrices.lean
+'RegisterLimit.Readout.Cut.Priced.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CutAxis.lean
+'RegisterLimit.Readout.Cut.improved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CutAssembly.lean
+'RegisterLimit.Readout.Cut.fromGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TapExact.lean
+'RegisterLimit.Binary.minimumTaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TinyRow.lean
+'RegisterLimit.Readout.Cut.Sized.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TinyShape.lean
+'RegisterLimit.Readout.Cut.twinPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TinyEven.lean
+'RegisterLimit.Readout.Cut.Crew.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TinyPrice.lean
+'RegisterLimit.Readout.Cut.Crew.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TinyGroup.lean
+'RegisterLimit.Readout.Cut.Full.setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TinyJoin.lean
+'RegisterLimit.Readout.Cut.shortJoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TinyTrace.lean
+'RegisterLimit.Readout.Cut.byteRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TapByte.lean
+'RegisterLimit.Binary.byteRigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.exactTaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ByteProfile.lean
+'RegisterLimit.Binary.coarsen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ByteWitness.lean
+'RegisterLimit.Binary.distinctProfiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ByteCover.lean
+'RegisterLimit.Binary.leastLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ByteCost.lean
+'RegisterLimit.Binary.exactLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProfileSpan.lean
+'RegisterLimit.Binary.spanPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProfileLimit.lean
+'RegisterLimit.Binary.localSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProfileTaps.lean
+'RegisterLimit.Binary.fiveBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProfileWrap.lean
+'RegisterLimit.Binary.wrapWorks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProfileTrade.lean
+'RegisterLimit.Binary.fiveCorner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.oneBitGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProfileCompact.lean
+'RegisterLimit.Binary.compactWorks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.compactJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.tightSixLess' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ZeroBias.lean
+'RegisterLimit.Binary.CenteredEstimate.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.CenteredEstimate.unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.CenteredEstimate.unbiasedRun' depends on axioms: [propext, Classical.choice, Quot.sound]
 All core proofs compiled. Register data reproduced.

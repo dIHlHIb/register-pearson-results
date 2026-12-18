@@ -1,0 +1,58 @@
+{
+  "split51": {
+    "input_bits": 2048,
+    "main_max": 1023,
+    "signed_errors": [
+      -6527,
+      6527
+    ],
+    "mapped": {
+      "lut4_count": 5079,
+      "lut_depth": 26,
+      "cases": 1302,
+      "largest_observed_error": 6527
+    }
+  },
+  "rounded51": {
+    "input_bits": 1794,
+    "main_max": 1023,
+    "signed_errors": [
+      -6527,
+      6527
+    ],
+    "mapped": {
+      "lut4_count": 4332,
+      "lut_depth": 26,
+      "cases": 1302,
+      "largest_observed_error": 6527
+    }
+  },
+  "split52": {
+    "input_bits": 1537,
+    "main_max": 1023,
+    "signed_errors": [
+      -6527,
+      6527
+    ],
+    "mapped": {
+      "lut4_count": 4053,
+      "lut_depth": 25,
+      "cases": 1302,
+      "largest_observed_error": 6527
+    }
+  },
+  "phased52": {
+    "input_bits": 1537,
+    "main_max": 1023,
+    "signed_errors": [
+      -6527,
+      6527
+    ],
+    "mapped": {
+      "lut4_count": 4052,
+      "lut_depth": 24,
+      "cases": 1302,
+      "largest_observed_error": 6527
+    }
+  }
+}

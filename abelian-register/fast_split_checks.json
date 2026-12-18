@@ -1,0 +1,36 @@
+{
+  "direct52": {
+    "row_luts": 785,
+    "tree_luts": 1514,
+    "decoder_luts": 71,
+    "lut4_count": 2370,
+    "lut_depth": 28,
+    "stage_depths": [
+      17,
+      15
+    ],
+    "register_bits": 11,
+    "max_main": 1023,
+    "signed_residual": [
+      -6527,
+      6527
+    ]
+  },
+  "direct4": {
+    "row_luts": 785,
+    "tree_luts": 1514,
+    "decoder_luts": 63,
+    "lut4_count": 2362,
+    "lut_depth": 27,
+    "stage_depths": [
+      17,
+      15
+    ],
+    "register_bits": 11,
+    "max_main": 1023,
+    "signed_residual": [
+      -6527,
+      6527
+    ]
+  }
+}

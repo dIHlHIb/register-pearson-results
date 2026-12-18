@@ -2,6 +2,8 @@
 
 [Universal threshold](UNIVERSAL.md) · [Finite construction](UniversalCommon.lean) · [Energy inequality](UniversalBound.lean) · [Rate calculator](storage_rate.py)
 
+For the all-word problem, [the single-transition theorem](SWITCH.md) now gives the full optimality range of the upper construction, including every ρ≥0.177241 below 1/4. See also [the direct proof from one fifth](FIFTH.md) and [updated bounds](bank_rate.py). This note retains the near-saturation argument for a positive fraction of the words.
+
 ## 1. Exponential cost in the number of runs
 
 For N consecutive Pearson decisions, count the constant runs r in the common binary text of length W+N−1. Let the template have at most k disjoint arithmetic pieces. No constraint on the values within each arithmetic piece is used for lower bounds. Fix θ strictly between −1 and 1. Use the [same parameters](UNIVERSAL.md) and require that the text realize every word at a ratio at least ρ. That is, for each word there is a template giving the requested decisions with margin at least γ=1/G, with common θ, k, W, text, γ and binary window energy lower bound M.

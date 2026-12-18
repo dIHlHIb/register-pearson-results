@@ -17,8 +17,9 @@ def Reads (n : Nat) (b : Nat → Mask) (e : Code G) (dec : G → Nat) :=
   ∀ x y, RegisterLower.Fits n 255 x → RegisterLower.Fits n 255 y →
     (∀ i, i<n → agree (b i) (x i) (y i)) → dec (msg n e x)=dec (msg n e y)
 
-theorem restrictBits {b : Nat → Mask} (a : Reads n b e dec) (w : Register.Works n 255 D e dec) :
-    ∃ f : Code G, Register.Works n 255 D f dec ∧ ∀ i, LocalBits (b i) (f i) := by
+theorem restrictSame {b : Nat → Mask} (a : Reads n b e dec) (w : Register.Works n 255 D e dec) :
+    ∃ f : Code G, Register.Works n 255 D f dec ∧ (∀ i, LocalBits (b i) (f i)) ∧
+    ∀ x, RegisterLower.Fits n 255 x → dec (msg n e x)=dec (msg n f x) := by
   let part (i x y : Nat) := y≤255 ∧ agree (b i) x y
   have pick (i x : Nat) : ∃ y, x≤255 → part i x y ∧ ∀ z, part i x z → y≤z := by
     by_cases h : x≤255
@@ -28,7 +29,7 @@ theorem restrictBits {b : Nat → Mask} (a : Reads n b e dec) (w : Register.Work
   let v := fun i x => (pick i x).choose
   have info (i x : Nat) (hx : x≤255) : part i x (v i x) ∧ ∀ z, part i x z → v i x≤z :=
     (pick i x).choose_spec hx
-  refine ⟨fun i x => e i (v i x),?_,?_⟩
+  refine ⟨fun i x => e i (v i x),?_,?_,?_⟩
   · intro x hx
     let y := fun i => v i (x i)
     have t := a x y hx (fun i hi => (info i _ (hx i hi)).1.1)
@@ -36,12 +37,20 @@ theorem restrictBits {b : Nat → Mask} (a : Reads n b e dec) (w : Register.Work
     have u := w x hx
     rw [t] at u
     exact u
-  intro i x y p q z
-  have f := info i x p
-  have g := info i y q
-  exact congrArg (e i) (Nat.le_antisymm
+  · intro i x y p q z
+    have f := info i x p
+    have g := info i y q
+    exact congrArg (e i) (Nat.le_antisymm
     (f.2 _ ⟨g.1.1,fun j r s => (z j r s).trans (g.1.2 j r s)⟩)
     (g.2 _ ⟨f.1.1,fun j r s => (z j r s).symm.trans (f.1.2 j r s)⟩))
+  intro x hx
+  exact a x (fun i => v i (x i)) hx (fun i hi => (info i _ (hx i hi)).1.1)
+    (fun i hi => (info i _ (hx i hi)).1.2)
+
+theorem restrictBits {b : Nat → Mask} (a : Reads n b e dec) (w : Register.Works n 255 D e dec) :
+    ∃ f : Code G, Register.Works n 255 D f dec ∧ ∀ i, LocalBits (b i) (f i) := by
+  obtain ⟨f,g,l,_⟩ := restrictSame a w
+  exact ⟨f,g,l⟩
 
 variable {b : Mask} {f : Nat → G}
 def edge (x j : Nat) :=

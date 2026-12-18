@@ -62,7 +62,7 @@ print(len(actual), "dependency checks reproduced")
 PY
     tail -1 "$2"
 }
-run_checks abelian-register/verify_core.sh "$scratch/register" abelian-register/core.log 633
-run_checks monotone-pearson/verify_pearson.sh "$scratch/pearson" monotone-pearson/verification.log 1087
+run_checks abelian-register/verify_core.sh "$scratch/register" abelian-register/core.log 806
+run_checks monotone-pearson/verify_pearson.sh "$scratch/pearson" monotone-pearson/verification.log 1230
 sh thresholds/verify.sh
 echo 'PASS: three proof builds, axiom checks and requested data checks.'

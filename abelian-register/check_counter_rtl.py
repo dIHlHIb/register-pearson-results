@@ -9,9 +9,9 @@ import subprocess
 from counter_tree import Network, check, require
 
 
-def audit(mode, pipeline, folder):
-    network = Network(mode)
-    facts = check(network)
+def audit(mode, pipeline, folder, factory=Network, certify=check):
+    network = factory(mode)
+    facts = certify(network)
     top = mode + ("_pipe" if pipeline else "")
     with (folder / "counter.v").open("w", encoding="ascii") as out:
         with redirect_stdout(out):

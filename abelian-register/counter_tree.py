@@ -123,6 +123,30 @@ def evaluate(nodes, names, start, stop, inputs):
     return v
 
 
+def check_groups(net, names, end, live, width, total):
+    """Consume precisely the multiset of inputs and verify each weighted counter."""
+    for w, xs, s, c in net.groups:
+        for x in xs:
+            require(live[(w, x)] > 0)
+            live[(w, x)] -= 1
+        require(0 <= w < width and (c is None) == (w+1 == width))
+        require(names[end] == s and net.nodes[s][1] == xs)
+        end += 1
+        if c is not None:
+            require(names[end] == c and net.nodes[c][1] == xs)
+            end += 1
+        for mask in range(1 << len(xs)):
+            value = (net.nodes[s][0] >> mask) & 1
+            if c is not None:
+                value += 2*((net.nodes[c][0] >> mask) & 1)
+            require((value << w) % (1 << width) == (mask.bit_count() << w) % (1 << width))
+        live[(w, s)] += 1
+        if c is not None:
+            live[(w+1, c)] += 1
+    require(end == net.tree_end and +live == Counter(enumerate(total)))
+    return end
+
+
 def check(net):
     # Check the actual gates at the three cuts. All primary assignments
     # are covered by independence of lanes and the weighted sum invariant.
@@ -148,25 +172,7 @@ def check(net):
         hi += max(codes)
         errors.append([x - gain(net.mode)*codes[x] for x in range(256)])
     require(end == net.row_end and hi < (1 << net.width))
-    for w, xs, s, c in net.groups:
-        for x in xs:
-            require(live[(w, x)] > 0)
-            live[(w, x)] -= 1
-        require(0 <= w < net.width and (c is None) == (w+1 == net.width))
-        require(names[end] == s and net.nodes[s][1] == xs)
-        end += 1
-        if c is not None:
-            require(names[end] == c and net.nodes[c][1] == xs)
-            end += 1
-        for mask in range(1 << len(xs)):
-            value = (net.nodes[s][0] >> mask) & 1
-            if c is not None:
-                value += 2*((net.nodes[c][0] >> mask) & 1)
-            require((value << w) % (1 << net.width) == (mask.bit_count() << w) % (1 << net.width))
-        live[(w, s)] += 1
-        if c is not None:
-            live[(w+1, c)] += 1
-    require(end == net.tree_end and +live == Counter(enumerate(net.total)))
+    end = check_groups(net, names, end, live, net.width, net.total)
     offset = {"exact": 0, "shift": 3968, "fast29": 3584+12*net.shifts}[net.mode]
     require(net.bus == [f"state[{i}]" for i in range(net.width)])
     require(gain(net.mode)*hi+offset < 65536)

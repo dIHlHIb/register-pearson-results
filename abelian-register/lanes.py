@@ -4,7 +4,7 @@ from bisect import bisect_right
 from itertools import accumulate
 import json
 from math import isqrt
-from exponent import estimate, optimum
+from exponent import dyadic_byte, estimate, optimum
 
 
 def row_price(n, p):
@@ -124,7 +124,7 @@ def layout(n, t, widths):
     # Each bound here corresponds to an actual construction on these lanes.
     binary = (n*t-h*min(t, slots)+1)//2
     unary = (max(0, n*t-slots)+1)//2
-    candidates = {"threshold":binary, "unary":unary, "one_lane":scalar["upper"]}
+    candidates = {"threshold":binary, "unary":unary, "one_lane":scalar.get("one_lane_upper",scalar["upper"])}
     flags = mixed = cert = None
     if len(widths)>=2:
         penalty = n//2-n//(len(widths)+2)
@@ -151,6 +151,14 @@ def layout(n, t, widths):
         mixed = mixed_plan(n,t,exponent,lo,r)
         if mixed:
             candidates["mixed"] = (mixed["cost"]+1)//2
+    detail = {}
+    if dyadic_byte(n, t, order) and exponent == 4*t:
+        # Binary.supportBand and Binary.laneDiameterExact. The special
+        # row uses one more input bit than any of the ordinary rows.
+        candidates["economical"] = 51*t//2-1
+        detail["dyadic"] = {"diameter":51*t-2, "support_min_lower":6*t-32,
+                            "support_min_upper":6*t+1, "main_gain":52,
+                            "flag_offset":50, "bias":51*t//2-1}
     design = min(candidates, key=candidates.get)
     high = candidates[design]
     if floor > high:
@@ -158,7 +166,7 @@ def layout(n, t, widths):
     return {"max_input":n, "rows":t, "widths":widths, "order":order,
             "exponent":exponent, "slots":slots, "lower":floor, "upper":high,
             "exact":floor == high, "design":design, "all_upper_bounds":candidates, "flags":flags,
-            "mixed":mixed, "layers":layered, "weight_certificate":cert}
+            "mixed":mixed, "layers":layered, "weight_certificate":cert, **detail}
 
 
 def fixed_width(n, t, total, widest):
@@ -185,6 +193,13 @@ def evaluate(n, xs, widths, mode=None):
     readings = [0]*len(widths)
     if mode=="layers" and plan[mode]:
         return layer_eval(xs,widths,plan[mode])
+    if mode == "economical" and "dyadic" in plan:
+        main = widths.index(max(widths))
+        side = widths.index(1)
+        coarse = min(xs[0]//52,3)
+        readings[main] = coarse + sum(x//52 for x in xs[1:])
+        readings[side] = int(xs[0] >= 52*coarse+50)
+        return readings, 52*readings[main]+50*readings[side]+plan["dyadic"]["bias"]
     if mode == "one_lane":
         scalar = estimate(n, len(xs), plan["order"], plan["exponent"])
         q = scalar["design"]

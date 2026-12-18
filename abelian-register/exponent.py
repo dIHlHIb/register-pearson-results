@@ -38,6 +38,10 @@ def optimum(n, t, budget):
     return Design(w, h, c, r, t)
 
 
+def dyadic_byte(n, t, order):
+    return n == 255 and t >= 256 and (t & (t-1)) == 0 and order == 8*t
+
+
 def estimate(n, t, order, exponent):
     """The caller supplies the group order and exponent, or both equal for cyclic."""
     if exponent <= 0 or order <= 0 or order % exponent:
@@ -64,9 +68,20 @@ def estimate(n, t, order, exponent):
     s = isqrt(n+1)
     if n+1 == s*(s+1) and s >= 4 and t >= 3*s+1:
         low = max(low, (min(s*t,(s-1)*t+s*(s*t+1-order))+1)//2)
+    upper = (design.cost + 1) // 2
+    details = {}
+    if dyadic_byte(n, t, order) and exponent < order:
+        if exponent == 4*t:
+            low = max(low, 51*t//2-1)
+            details = {"one_lane_upper": upper,
+                       "split_design": {"main_gain": 52, "flag_offset": 50,
+                                        "bias": 51*t//2-1, "special_cap": 3}}
+            upper = 51*t//2-1
+        else:
+            low = max(low, 85*t//2-88)
     return {"max_input": n, "rows": t, "order": order, "exponent": exponent,
-            "leading_twice_error": base, "lower": low, "upper": (design.cost + 1) // 2,
-            "design": asdict(design)}
+            "leading_twice_error": base, "lower": low, "upper": upper,
+            "design": asdict(design), **details}
 
 
 if __name__ == "__main__":

@@ -1,0 +1,14 @@
+{
+  "direct52": {
+    "lut4_count": 2637,
+    "lut_depth": 20,
+    "cases": 1300,
+    "largest_observed_error": 6527
+  },
+  "direct4": {
+    "lut4_count": 2641,
+    "lut_depth": 20,
+    "cases": 1300,
+    "largest_observed_error": 6527
+  }
+}

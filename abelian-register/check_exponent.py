@@ -167,7 +167,10 @@ def check_lanes(groups):
             assert left["exponent"]==right["exponent"]==e
             assert right["lower"]-left["upper"]==64*(k-1-b)
     assert layout(255,256,[10,1])["upper"] == 6527
-    assert layout(255,256,[10,1])["lower"] == 6518
+    assert layout(255,256,[10,1])["lower"] == 6527
+    split = estimate(255,256,2048,1024)
+    assert split["upper"] == split["lower"] == 6527
+    assert split["one_lane_upper"] == layout(255,256,[10,1])["all_upper_bounds"]["one_lane"] == 6552
     assert layout(255,256,[11])["lower"] == 3596
     for m in range(1793,2050):
         ref = (min(31*256,28*256+24*(2049-m))+1)//2
@@ -250,11 +253,11 @@ def check_weighted():
             opened.append(result)
         if widths[0] <= 9:
             assert val["lower"] >= 10792
-    assert len(exact)==50 and len(opened)==6
+    assert len(exact)==51 and len(opened)==5
     assert sorted(opened)==[([8,1,1,1],16171,16192),([8,2,1],16142,16160),
-        ([8,3],16064,16096),([9,1,1],10825,10859),([9,2],10792,10858),([10,1],6518,6527)]
+        ([8,3],16064,16096),([9,1,1],10825,10859),([9,2],10792,10858)]
     probes = 0
-    for widths,lo,hi in opened:
+    for widths,lo,hi in opened+[([10,1],6527,6527)]:
         for ws in (widths,widths[::-1]):
             for m in range(256):
                 xs = [(m+29*i+i*i)%256 for i in range(256)]
@@ -275,7 +278,25 @@ def check_weighted():
     assert sum(map(max,residuals))==13054 and sum(map(min,residuals))==0
     for xs in ([0]*256,[r.index(max(r)) for r in residuals]):
         assert abs(evaluate(255,xs,[10,1])[1]-sum(xs))==6527
-    return {"direct_minima":cases,"price_comparisons":weights,"pair_cases":pairs,
+    dyadic = 0
+    for k in range(8,65):
+        t = 1<<k
+        for widths in ([k+2,1], [1,0,k+2], [0,k+2,0,1]):
+            plan = layout(255,t,widths)
+            d = 51*t//2-1
+            assert plan["lower"] == plan["upper"] == d
+            assert plan["dyadic"]["diameter"] == 2*d
+            assert plan["all_upper_bounds"]["economical"] == d
+            assert plan["all_upper_bounds"]["mixed"] == d
+            if t<=4096:
+                for x in ([0]*t,[49]+[51]*(t-1),[255]*t,[(i*47+50)%256 for i in range(t)]):
+                    lane,z = evaluate(255,x,widths,"economical")
+                    assert all(0<=a<1<<w for a,w in zip(lane,widths))
+                    assert abs(z-sum(x))<=d
+            dyadic += 1
+        for n,u in ((254,t),(255,t-1),(255,t+1)):
+            assert "dyadic" not in layout(n,u,[k+2,1])
+    return {"dyadic_layouts":dyadic, "direct_minima":cases,"price_comparisons":weights,"pair_cases":pairs,
             "third_cases":thirds,"exact_layouts":exact,"open_layouts":opened,
             "test_vectors":probes,"exhaustive_groups":extra,"affine_entries":65536}
 

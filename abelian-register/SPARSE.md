@@ -11,7 +11,7 @@ Subtract the value of each encoder at zero from all its entries, in both coordin
 
 If **128 or more rows pass the four-input test and at least one of those passes the ten-input test**, error at most 6,526 is impossible. Any 128 rows suffice. These tests read 127·4 + 10 = **518** table positions including 128 row origins. They constrain differences relative to each origin, leaving its absolute value free. The other **65,018** positions and the entire decoder are unrestricted. The optimum in this class is exactly 6,527. Their locations matter. This is a sufficient condition and there is no minimality claim for 518.
 
-In particular, consider the 254 clipped rows of the reference design. The two special rows may be replaced freely. Any strict improvement must break the ten-input test on **at least 127** clipped rows. In fact either all 254 fail it, or at least 127 of them fail the four-input test. Whether any improvement exists is open. The [unconditional interval](WEIGHTED.md) remains [6,518, 6,527].
+In particular, consider the 254 clipped rows of the reference design. The two special rows may be replaced freely. Any strict improvement must break the ten-input test on **at least 127** clipped rows. In fact either all 254 fail it, or at least 127 of them fail the four-input test. The [unconditional theorem](DYADIC.md) excludes a strict improvement even if all rows are changed. The argument below is a separate proof for the stated sparse test.
 
 [Formal table tests and edit bound](HalfCells.lean) · [Permutation and counting](HalfDistance.lean) · [Exact theorem](HalfExact.lean) · [Input and decoder model](ReadBulk.lean)
 

@@ -22,11 +22,11 @@ For 256 byte inputs the following are rigorous bounds. Single-lane 11-bit equali
 | 4+1+1+1+1 | 256 | 16 | 19 | 31,424 | 31,424 |
 | eight 1-bit lanes | 256 | 2 | 8 | 32,128 | 32,128 |
 | 11 | 2,048 | 2,048 | 2,047 | 3,596 | 3,596 |
-| 10+1 | 2,048 | 1,024 | 1,024 | 6,518 | 6,527 |
+| 10+1 | 2,048 | 1,024 | 1,024 | 6,527 | 6,527 |
 | 6+5 | 2,048 | 64 | 94 | 26,624 | 26,624 |
 | 6+1+1+1+1+1 | 2,048 | 64 | 68 | 28,288 | 28,288 |
 
-The 11 and 10+1 rows both have K > t and N > 2. Their displayed values require the separate arguments linked above. The dense formula alone does not give equality in these rows.
+The 11 and [10+1](DYADIC.md) rows both have K > t and N > 2. Their displayed values require the separate arguments linked above. The dense formula alone does not give equality in these rows.
 
 Run `python3 -B lanes.py 255 256 6 5`. The [calculator](lanes.py) also exposes `evaluate(n,xs,widths)` for raw values. It combines the bounds in this note with those in [the exponent calculator](exponent.py). When the endpoints differ, it only reports an interval. The parameter N=0 is trivial.
 
@@ -83,4 +83,4 @@ For larger alphabets with K>t, use a main cyclic lane of size E and a secondary 
 
 Then the main sum never wraps. Add u times the flag count, multiply by g, and add the midpoint of a residual interval of length t·max(g−1,N−cg). The [formal proof](FlagLift.lean) allows any secondary exact bit counter. [Local arithmetic](FlagRows.lean)
 
-For 10+1 bits choose r=1, g=52, c=4 and u=3. The main count is at most 1022 and each residual is at most 51. This gives error 6,528 versus 6,552 from ignoring the small lane. [Mixing caps](WeightMixed.lean) improves this to 6,527, which is [optimal with a common integer multiplier and parity-dependent offsets](READOUT.md). The unrestricted interval has width nine. No area or timing advantage is assumed.
+For 10+1 bits choose r=1, g=52, c=4 and u=3. The main count is at most 1022 and each residual is at most 51. This gives error 6,528 versus 6,552 from ignoring the small lane. [Mixing caps](WeightMixed.lean) improves this to 6,527, which is [optimal even under arbitrary decoding](DYADIC.md). The [gain-52 construction](SPLIT-HARDWARE.md) reaches the same error with fewer input bits.

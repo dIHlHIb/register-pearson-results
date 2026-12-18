@@ -1,0 +1,12 @@
+{
+  "direct52": {
+    "lut4_count": 2637,
+    "miter": 0,
+    "miter_after_inverting_report_bit_8": 1
+  },
+  "direct4": {
+    "lut4_count": 2641,
+    "miter": 0,
+    "miter_after_inverting_report_bit_8": 1
+  }
+}
