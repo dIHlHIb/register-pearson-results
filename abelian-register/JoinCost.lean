@@ -54,7 +54,8 @@ theorem noBright (h : Better s true) (l : Large s 190 Ordered)
     (p : Pile s a b c) (q : Patterns a b c) : False := by
   have T : ∀ f, Traces f (normal f) := by
     intro f i j _ _ a b;simp [normal,coord,a,b]
-  apply ((p.trace T).sorted q).no (l.map normal (fun f g => ⟨f,g,rfl⟩))
+  apply ((p.trace T).sorted q).no (Q:=64) (by decide)
+    ((l.map normal (Q:=Cut.Sized) (fun f g => ⟨f,g,rfl⟩)).reduce (by decide) (fun _ u => u))
   have a : Gauge 1024 1 0 normal := by
     intro f
     refine ⟨rfl,?_⟩

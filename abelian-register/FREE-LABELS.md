@@ -1,9 +1,10 @@
 # How many input bits does one fewer class cost?
 
-Each of 256 rows maps its byte independently to a residue modulo 1,024
-and one flag bit. The main values add modulo 1,024, the flags combine by
-XOR and an arbitrary lookup estimates the ordinary sum. For this split register the
-minimum worst-case absolute error is **6,527**. Keep this error fixed.
+Let t be a power of two, t ≥ 256. Each row maps a byte independently
+to a residue modulo 4t and one flag bit. Sum residues modulo 4t, XOR
+flags and apply an arbitrary lookup to estimate the ordinary integer sum.
+Fix the [smallest possible worst-case absolute error](DYADIC.md), D = 51t/2 − 1,
+equivalently 2D+2 = 51t.
 
 Two values of one byte are equivalent if they produce the same final
 estimate for every common setting of the other bytes. Count equivalence
@@ -11,22 +12,42 @@ classes separately in each row and add the counts. A support budget limits
 the number of input bits sufficient to determine the final estimate, with
 one fixed mask for all inputs.
 
-| Static support budget | Minimum total classes |
-|---|---:|
-| At most 1,536 | [Infeasible](TapByte.lean) |
-| Any budget from 1,537 through 1,578 | 1,283 |
-| Any budget from 1,794 through 2,048 | 1,282 |
+At this error the [minimum total class count](UniformLabels.lean) is
+**5t+2**. At the [minimum support](TapByte.lean) of **6t+1** bits,
+the [minimum class count](ByteCost.lean) is **5t+3**. Let R* be the
+smallest support sufficient for 5t+2 classes. Then
 
-Thus saving the last class costs **at least 42 extra input bits** relative
-to the minimum support. The smallest budget attaining 1,282 lies between 1,579 and 1,794 inclusive.
-These quantities concern the function. They do not predict gate count,
-delay or a hardware speedup.
+    7t − 26 ≤ R* ≤ 7t + 2
+    t − 27 ≤ R* − (6t + 1) ≤ t + 1.
 
-[Error and support](TapByte.lean) · [Unrestricted optimum](FreeExact.lean) · [Budget interval](Wider.lean)
+The [support theorem](SupportSlope.lean) fixes the leading coefficient
+for unrestricted lookups. The relative increase in support tends to 1/6.
+The interval for R* has width 28 at every size. Each row needs at least
+five classes at the class optimum, so the only possible allocations have
+one seven-class row or two six-class rows, with five classes elsewhere.
+The construction below realizes the latter. The lower bound does not
+establish feasibility of the former.
+
+| Bytes | Minimum support | Possible range for R* | Classes at minimum support | Minimum classes |
+|---:|---:|---:|---:|---:|
+| 256 | 1,537 | 1,766–1,794 | 1,283 | 1,282 |
+| 512 | 3,073 | 3,558–3,586 | 2,563 | 2,562 |
+| 1,024 | 6,145 | 7,142–7,170 | 5,123 | 5,122 |
+| 4,096 | 24,577 | 28,646–28,674 | 20,483 | 20,482 |
+
+At **256 bytes** the error is **6,527**. The optimum is 1,283 classes
+throughout budgets 1,537–1,765 and 1,282 throughout 1,794–2,048.
+A larger budget can use the same mask. At 2,048 bits the entire input
+is available. The budgets 1,766–1,793 remain undecided. These are properties of the
+decoded function. They do not predict gate count, delay or power.
+
+See [the proof of the support bounds](CLASS-PRICE.md) and
+[the Lean statements](SupportSlope.lean). Run `sh verify.sh` at the
+root to check the complete collection.
 
 ## Construction
 
-For a byte x put v = ⌊x/51⌋. On the first row send (v mod 3, [v≥3]),
+For the 256-byte example, put v = ⌊x/51⌋ for byte x. On the first row send (v mod 3, [v≥3]),
 on the second (v, 0), and on every other row (⌊2⌊x/2⌋/51⌋, 0).
 The last rule ignores bit zero. Its intervals have lengths 52, 50, 52,
 50 and 52. Only 2·8+254·7 = 1,794 input bits are used. The main sum
@@ -40,7 +61,7 @@ the rounded-down even byte by 51 is at most 50, and dropping the low
 bit loses at most one more unit. The class count is at most 6+6+254·5.
 [Gain.lean](Gain.lean) proves the construction with at most 5t+2 classes and 7t+2 bits
 for all t≥2 with main modulus 4t a power of two and 2D≥51t−2.
-The matching lower bound on the unrestricted class count is specific to t=256.
+The matching class lower bound applies to the powers of two t ≥ 256 at minimum error.
 
 ## An exact threshold for gain 51
 
@@ -71,7 +92,7 @@ for k=0. Adding the number 8−k of read bits gives at least 58.
 Different rows can realize their residual extrema independently, and
 the total spread is at most 2D.
 
-## Lower bound without a mask
+## Lower bound without a mask at 256 bytes
 
 **The four cases.** Replace each byte by a representative of its class.
 This preserves the output, so a row with n available labels now uses at
@@ -170,7 +191,17 @@ five inputs requiring five distinct labels. None can use those two
 labels, so six labels do not suffice.
 [Missing residue](ResidueGap.lean) · [Both exclusions](Block.lean) · [Coordinate changes](JoinCost.lean)
 
-## Why 41 more bits still leave the same minimum
+## Extending the class result to every larger power of two
+
+Write t = 4Q. For Q ≥ 128, [a common choice of coordinates](WideOrder.lean)
+gives at least 4Q−190 ordered rows. The arithmetic above uses only
+2Q+29 ordinary ordered rows and at most five exceptional rows. The
+class charge is independent of t. The Q long pairs now reach 8Q,
+half the main modulus. The small steps, the bounded lifts within
+each group and both spacing contradictions are unchanged.
+[Uniform lower bound and equivalences](UniformLabels.lean)
+
+## A separate certificate for the first 41 extra bits
 
 The [support proof](EXACT-TAPS.md) bounds the number of omitted bits
 among bits 2…7 by 32 in total. At support at most 1,578 this leaves

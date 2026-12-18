@@ -175,7 +175,7 @@ each set of four the entries are distinct. These eight profiles yield
 
 The order of optimization matters. For 256 rows, minimizing the class
 count at optimum error gives **1,282**. To attain that value the output
-must depend on at least 1,579 input bits. A construction uses 1,794. The exact threshold is open.
+must depend on at least 1,766 input bits. A construction uses 1,794. The exact threshold is open.
 [Unrestricted classes and support gap](FREE-LABELS.md)
 
 ## 6. What does the extra input bit buy?
@@ -213,8 +213,10 @@ require six labels, or a single toggle would span more than 51.
 
 At minimum error with unrestricted support, rounding the [sum bound](ProfileLimit.lean)
 gives at least 5t+1 classes. The [gain-51 construction](Gain.lean) uses at
-most 5t+2 for all these sizes. At 256 rows the [matching lower bound](FreeExact.lean)
-rules out 5t+1. For larger powers the one-class gap remains.
+most 5t+2 for all these sizes. The [matching lower bound](UniformLabels.lean)
+rules out 5t+1 for every power of two t ≥ 256. On C(4t) × C(2) at
+error 51t/2−1 the [price of reaching 5t+2](CLASS-PRICE.md) lies
+between t−27 and t+1 extra input bits above the minimum 6t+1.
 
 ### An additional tradeoff at the same relaxed error
 

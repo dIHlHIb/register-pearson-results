@@ -71,17 +71,17 @@ theorem longMoves (h : Extras n t) (d : Nat) (l : d≤n) :
       rw [show (8:Int)+8*d=8*(↑(d+1):Int) by omega] at H
       apply H.down;simp only [List.length_cons];omega
 
-def Stock (s : List Row) (U P N : Int) (b : Bool) :=
-  ∀ d, -7≤d → U*d≤512 → Move s U P N b d
+def Stock (Q : Nat) (s : List Row) (U P N : Int) (b : Bool) :=
+  ∀ d, -7≤d → U*d≤8*(Q:Int) → Move s U P N b d
 
-theorem makeStock (h : Extras 64 t) (r : ∀ f∈s, Plays f U P N b) (k : s.length=7)
-    (a : (U=1 ∧ (P=50 ∨ P=51)) ∨ (U=2 ∧ P=102)) : Stock (t++s) U P N b := by
+theorem makeStock (h : Extras Q t) (r : ∀ f∈s, Plays f U P N b) (k : 7≤s.length)
+    (a : (U=1 ∧ (P=50 ∨ P=51)) ∨ (U=2 ∧ P=102)) : Stock Q (t++s) U P N b := by
   intro d l u
-  obtain ⟨j,v,e,w,W⟩ : ∃ j : Nat, j≤64 ∧ ∃ e : Int, -7≤e ∧ e≤7 ∧
+  obtain ⟨j,v,e,w,W⟩ : ∃ j : Nat, j≤Q ∧ ∃ e : Int, -7≤e ∧ e≤7 ∧
       8*j+U*e=U*d ∧ e%2=d%2 ∧
       (if 0≤d then P*d else N*d)≤408*j+(if 0≤e then P*e else N*e) := by
     by_cases m : d<0
-    · exact ⟨0,by decide,d,l,by omega,by simp⟩
+    · exact ⟨0,Nat.zero_le _,d,l,by omega,by simp⟩
     rcases a with ⟨rfl,h⟩|⟨rfl,rfl⟩
     · refine ⟨(d/8).toNat,by omega,d%8,by omega,by omega,by omega,by omega,?_⟩
       rcases h with rfl|rfl <;> split <;> split <;> omega

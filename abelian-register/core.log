@@ -1289,4 +1289,60 @@ Checking GainSupport.lean
 'RegisterLimit.Binary.GainSupport.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RegisterLimit.Binary.GainSupport.formula' depends on axioms: [propext, Quot.sound]
 'RegisterLimit.Binary.GainSupport.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideOrder.lean
+'RegisterLimit.Readout.Cut.orderedAxis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UniformLabels.lean
+'RegisterLimit.Binary.uniformLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.uniformExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.uniformConflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rated.lean
+'RegisterLimit.Readout.Cut.Rated.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Spread.lean
+'RegisterLimit.Readout.Cut.forcedSpread' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Claim.lean
+'RegisterLimit.Readout.Cut.nearOrRemote' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cheap.lean
+'RegisterLimit.Readout.Cut.cheapSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Readout.Cut.cheapMany' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Account.lean
+'RegisterLimit.Readout.Cut.Rated.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Clearing.lean
+'RegisterLimit.Readout.Cut.clearBill' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Worth.lean
+'RegisterLimit.Readout.Cut.longOrShort' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PairCheck.lean
+'RegisterLimit.Readout.Cut.pairedAlignment' depends on axioms: [propext, Quot.sound]
+Checking Steps.lean
+'RegisterLimit.Readout.Cut.oddSupply' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RawStep.lean
+'RegisterLimit.Readout.Cut.rawStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Census.lean
+'RegisterLimit.Readout.Cut.Saved.expose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Offsets.lean
+'RegisterLimit.Readout.Cut.walks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Readout.Cut.bulkOffsets' depends on axioms: [propext, Quot.sound]
+Checking Repay.lean
+'RegisterLimit.Readout.Cut.repay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Deficit.lean
+'RegisterLimit.Readout.Cut.scarce' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Scarcity.lean
+'RegisterLimit.Binary.baseScarce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.stillScarce' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Savings.lean
+'RegisterLimit.Binary.localSaving' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tabulate.lean
+'RegisterLimit.Binary.tabulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SixBill.lean
+'RegisterLimit.Binary.threeReads' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShortCount.lean
+'RegisterLimit.Binary.shortCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SupportSlope.lean
+'RegisterLimit.Binary.oneClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.example256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.classRigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.rowLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.supportSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.priceBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.lowerRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.upperRange' depends on axioms: [propext, Classical.choice, Quot.sound]
 All core proofs compiled. Register data reproduced.

@@ -26,12 +26,12 @@ theorem neutral (s : List Row) (h : ∀ f∈s,Few f 5) :
     have B := ih (fun f p => h _ (List.mem_cons_of_mem _ p))
     exact (A.add B).down (by rw [List.length_cons];omega)
 
-def Ready (s : List Row) (U P N : Int) :=
-  ∃ b t u, (t++u).Perm s ∧ Stock t U P N b ∧ Offer u 0 false (51*(u.length:Int))
+def Ready (Q : Nat) (s : List Row) (U P N : Int) :=
+  ∃ b t u, (t++u).Perm s ∧ Stock Q t U P N b ∧ Offer u 0 false (51*(u.length:Int))
 
-theorem stockOf (q : Extras 64 t) (h : ∀ f∈s,Few f 5)
+theorem stockOf (q : Extras Q t) (h : ∀ f∈s,Few f 5)
     (p : Large s 13 (fun f => ∃ b, Plays f U P N b))
-    (w : (U=1 ∧ (P=50 ∨ P=51)) ∨ (U=2 ∧ P=102)) : Ready (t++s) U P N := by
+    (w : (U=1 ∧ (P=50 ∨ P=51)) ∨ (U=2 ∧ P=102)) : Ready Q (t++s) U P N := by
   have E : Large s 13 (fun f => Plays f U P N false ∨ Plays f U P N true) := by
     apply p.reduce (by decide)
     rintro f ⟨b,k⟩
@@ -42,18 +42,18 @@ theorem stockOf (q : Extras 64 t) (h : ∀ f∈s,Few f 5)
     rcases E.splitTwo (k:=7) (m:=7) (by decide) with a|a
     · exact ⟨_,a⟩
     exact ⟨_,a⟩
-  refine ⟨b,t++v,u,by rw [List.append_assoc];exact r.append_left t,makeStock q l k w,?_⟩
+  refine ⟨b,t++v,u,by rw [List.append_assoc];exact r.append_left t,makeStock q l (by omega) w,?_⟩
   exact neutral u (fun f a => h f (r.subset (List.mem_append.mpr (.inr a))))
 
-theorem reserve (h : ∀ f∈s,Few f 5) (a : Large s 157 Sized) :
-    Ready s 1 50 52 ∧ (Ready s 1 51 52 ∨ Ready s 2 102 102) := by
-  obtain ⟨t,u,e,q,k⟩ := extras (n:=64) (a.reduce (by decide) (fun _ p => p))
+theorem reserve (h : ∀ f∈s,Few f 5) (a : Large s (2*Q+29) Sized) :
+    Ready Q s 1 50 52 ∧ (Ready Q s 1 51 52 ∨ Ready Q s 2 102 102) := by
+  obtain ⟨t,u,e,q,k⟩ := extras (n:=Q) (a.reduce (by omega) (fun _ p => p))
   have l := a.after (k:=25) e (by omega)
   have v : ∀ f∈u,Few f 5 := fun f b => h f (e.subset (List.mem_append.mpr (.inr b)))
   have B : Large u 25 Good := by
     obtain ⟨r,p,z,g⟩ := l
     exact ⟨_,p,z,fun f m => ⟨g f m,v _ (p.sub m)⟩⟩
-  have E {U P N} (p : Ready (t++u) U P N) : Ready s U P N := by
+  have E {U P N} (p : Ready Q (t++u) U P N) : Ready Q s U P N := by
     obtain ⟨b,r,g,l,h,w⟩ := p
     exact ⟨b,r,g,l.trans e,h,w⟩
   constructor
@@ -72,9 +72,9 @@ theorem reserve (h : ∀ f∈s,Few f 5) (a : Large s 157 Sized) :
   · exact .inl (E (stockOf q v a (by decide)))
   exact .inr (E (stockOf q v a (by decide)))
 
-theorem Ready.bill {H : Int} (p : Ready s U P N)
-    (a : Sharp 1024 (f::(v++s))) (h : Offer v 0 false z) (l : 51*(v.length:Int)+49≤z+H) :
-    ∃ b, Toll f U P N b H := by
+theorem Ready.bill {H : Int} (p : Ready Q s U P N)
+    (a : Sharp (16*(Q:Int)) (f::(v++s))) (h : Offer v 0 false z) (l : 51*(v.length:Int)+49≤z+H) :
+    ∃ b, Toll Q f U P N b H := by
   obtain ⟨b,t,u,e,k,w⟩ := p
   have r : (t++(v++u)).Perm (v++s) := by
     rw [←List.append_assoc]

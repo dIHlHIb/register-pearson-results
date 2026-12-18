@@ -8,12 +8,12 @@ variable {n m k i j Q : Nat}
 
 theorem unitBlock {P : Int} (h : Few f n) (k : 5≤n) (l : 38≤m)
     (u : ∀ i, i<n → i*m≤255) (r : (P=50 ∧ m≤47) ∨ (P=51 ∧ m≤50))
-    (p : Toll f 1 P 52 b (m-1)) : False := by
+    (big : 64≤Q) (p : Toll Q f 1 P 52 b (m-1)) : False := by
   have D (i j : Nat) (x : i≤255) (y : j≤255) (e : color f b i=color f b j) (d : Int)
-      (v : (f.m i-f.m j)%1024=d%1024) (a : -7≤d) (w : d≤512) :
+      (v : (f.m i-f.m j)%(16*(Q:Int))=d%(16*(Q:Int))) (a : -7≤d) (w : d≤(8*(Q:Int))) :
       (if 0≤d then P*d else 52*d)≤(i:Int)-j+((m:Int)-1) :=
-    p _ _ x y d a (by omega) (by simpa using v) (colorWire e v)
-  have Y := unwrap f.m (fun i => (color f b i).toNat) (L:=1024) (by decide)
+    p _ _ x y d a (by omega) (by simpa using v) (colorWire (Q:=Q) e v)
+  have Y := unwrap f.m (fun i => (color f b i).toNat) (L:=(16*(Q:Int))) (by omega)
     (by
       intro i j x y e z a v w
       have E := (show ∀ a b : Bool, a.toNat=b.toNat → a=b by decide) _ _ e
@@ -48,13 +48,13 @@ theorem unitBlock {P : Int} (h : Few f n) (k : 5≤n) (l : 38≤m)
     have v := S j i y x (Eq.symm a)
     rcases r with ⟨rfl,_⟩|⟨rfl,_⟩ <;> split at v <;> omega
 
-theorem doubleBlock (h : Few f 6) (p : Toll f 2 102 102 b 49) : False := by
+theorem doubleBlock (h : Few f 6) (big : 64≤Q) (p : Toll Q f 2 102 102 b 49) : False := by
   have D (i j : Nat) (x : i≤255) (y : j≤255) (e : hue f b i=hue f b j) (d : Int)
-      (v : (f.m i/2-f.m j/2)%512=d%512) (a : -7≤d) (w : d≤256) :
+      (v : (f.m i/2-f.m j/2)%(8*(Q:Int))=d%(8*(Q:Int))) (a : -7≤d) (w : d≤4*(Q:Int)) :
       102*d≤(i:Int)-j+49 := by
-    obtain ⟨k,l⟩ := hueWire e v
+    obtain ⟨k,l⟩ := hueWire (Q:=Q) e v
     simpa using p _ _ x y d a (by omega) k l
-  obtain ⟨q,A,B⟩ := unwrap (fun i => f.m i/2) (hue f b) (L:=512) (by decide)
+  obtain ⟨q,A,B⟩ := unwrap (fun i => f.m i/2) (hue f b) (L:=(8*(Q:Int))) (by omega)
     (by
       intro i j x y e z a v w
       have := D i j x y e z a (by omega) (by omega)
