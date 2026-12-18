@@ -96,17 +96,17 @@ can attain ordinary difference at least
 
 **The 256-row case uses a different block.** Extend the local estimates
 in the [base case](DYADIC.md) through diameter 13,054. At least 190
-rows have five ordered levels. At least 157 of these have equal entries
-at 100 and 103. For such a row, if the level at 103 is one, use
+rows have five ordered levels. For the wider support budget of 1,578, at most 74 low bits are read.
+At least 116 ordered rows still have equal entries at 100 and 103. For such a row, if the level at 103 is one, use
 (103,0), (103,52), (255,0), (255,52) as the four comparisons.
 Otherwise the level at 152 is three and use (255,152), (203,152),
 (255,0), (203,0). Their main steps are 1,0,4,3 and the last XOR is
 the XOR of the other three. Step −3 at ordinary difference −105 is
-also available. Match four Boolean attributes to form 70 pairs, then
-take 20 more pairs needing only steps 0 and 8 from the remaining
-ordered rows. These 40 rows need not have equal entries at 100 and 103. This gives g = 180,
-b = 76. The same lower prices hold from −400 through 720, with
-breakpoint 120. The even-step induction starts with two pairs because
+also available. Match four Boolean attributes to form 50 pairs, then
+take 43 more pairs needing only steps 0 and 8 from the remaining
+ordered rows. These 86 rows need not have equal entries at 100 and 103. This gives g = 186,
+b = 70. The same lower prices hold from −280 through 744, with
+breakpoint 90. The even-step induction starts with two pairs because
 one pair alone need not supply step four.
 [Levels](TinyRow.lean) · [Comparisons](TinyShape.lean) · [Even steps](TinyEven.lean) · [Prices](TinyPrice.lean) · [Selection](TinyJoin.lean)
 
@@ -173,9 +173,10 @@ each set of four the entries are distinct. These eight profiles yield
 5(t−1)+8. Distinguishing contexts can vary with the pair.
 [Endpoint argument](CutAlphabet.lean) · [Profile reduction](ByteProfile.lean) · [Witnesses](ByteWitness.lean) · [Counting](ByteCover.lean) · [Upper bound and equality](ByteCost.lean)
 
-The order of optimization matters. At t = 256 the gain-51 construction
-uses at most 6+6+254·5 = 1,282 local messages, with larger input support.
-No unconditional 1,283 lower bound is intended.
+The order of optimization matters. For 256 rows, minimizing the class
+count at optimum error gives **1,282**. To attain that value the output
+must depend on at least 1,579 input bits. A construction uses 1,794. The exact threshold is open.
+[Unrestricted classes and support gap](FREE-LABELS.md)
 
 ## 6. What does the extra input bit buy?
 
@@ -210,11 +211,10 @@ absent, the [six paired inputs](WireCode.lean) for that bit would
 require six labels, or a single toggle would span more than 51.
 [Distance test](ProfileSpan.lean) · [Summation and equality](ProfileLimit.lean) · [Masks](ProfileTaps.lean)
 
-This leaves a separate question. At minimum error **without** minimizing
-support, the local sum is at least 5t+1. At 256 rows the gain-51 example
-gives 5t+2. The former inequality follows immediately by rounding
-the [sum bound](ProfileLimit.lean). The latter is a count by inspection
-of the [gain-51 tables](split_chips.py). The proof of 5t+3 explicitly uses the support restriction.
+At minimum error with unrestricted support, rounding the [sum bound](ProfileLimit.lean)
+gives at least 5t+1 classes. The [gain-51 construction](Gain.lean) uses at
+most 5t+2 for all these sizes. At 256 rows the [matching lower bound](FreeExact.lean)
+rules out 5t+1. For larger powers the one-class gap remains.
 
 ### An additional tradeoff at the same relaxed error
 

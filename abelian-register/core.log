@@ -1218,6 +1218,7 @@ Checking TinyGroup.lean
 Checking TinyJoin.lean
 'RegisterLimit.Readout.Cut.shortJoin' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking TinyTrace.lean
+'RegisterLimit.Readout.Cut.byteRowsWide' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RegisterLimit.Readout.Cut.byteRows' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking TapByte.lean
 'RegisterLimit.Binary.byteRigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1249,4 +1250,43 @@ Checking ZeroBias.lean
 'RegisterLimit.Binary.CenteredEstimate.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RegisterLimit.Binary.CenteredEstimate.unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RegisterLimit.Binary.CenteredEstimate.unbiasedRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Fee.lean
+'RegisterLimit.Binary.fourPatterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gain.lean
+'RegisterLimit.Binary.gainSupported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.gainJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap.lean
+'RegisterLimit.Readout.Cut.noTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Exchange.lean
+'RegisterLimit.Readout.Cut.makeStock' depends on axioms: [propext, Quot.sound]
+Checking Unwrap.lean
+Checking ResidueGap.lean
+'RegisterLimit.Readout.Cut.residueGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Toll.lean
+'RegisterLimit.Readout.Cut.paid' depends on axioms: [propext, Quot.sound]
+Checking Block.lean
+'RegisterLimit.Readout.Cut.unitBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Readout.Cut.doubleBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Deck.lean
+Checking Issue.lean
+'RegisterLimit.Readout.Cut.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Pile.lean
+'RegisterLimit.Binary.pileRows' depends on axioms: [propext, Quot.sound]
+Checking SortCost.lean
+'RegisterLimit.Readout.Cut.Sorted.no' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JoinCost.lean
+'RegisterLimit.Binary.noPile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FreeExact.lean
+'RegisterLimit.Binary.freeLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.freeExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.freeConflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Wider.lean
+'RegisterLimit.Binary.upperPlateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.supportGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.jointPlateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.exactTriple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GainSupport.lean
+'RegisterLimit.Binary.GainSupport.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RegisterLimit.Binary.GainSupport.formula' depends on axioms: [propext, Quot.sound]
+'RegisterLimit.Binary.GainSupport.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 All core proofs compiled. Register data reproduced.

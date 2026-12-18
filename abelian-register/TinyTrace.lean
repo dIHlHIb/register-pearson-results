@@ -7,7 +7,7 @@ variable {n m k i j Q : Nat}
 def normal (g : Row) : Row := ⟨coord g,g.bit⟩
 
 theorem restore {F : Row → Row} (a : ∀ f, Traces f (F f))
-    (l : missing Still s≤33) (p : missing Still (s.map F)≤33 → Required (s.map F)) :
+    (l : missing Still s≤74) (p : missing Still (s.map F)≤74 → Required (s.map F)) :
     Required s := by
   have r (u : List Row) : missing Still (u.map F)≤missing Still u := by
     induction u with
@@ -20,7 +20,7 @@ theorem restore {F : Row → Row} (a : ∀ f, Traces f (F f))
       rw [if_neg e];split <;> omega
   exact (p (Nat.le_trans (r s) l)).back a
 
-theorem bright (h : Better s true) (p : Large s 190 Ordered) (l : missing Still s≤33) :
+theorem bright (h : Better s true) (p : Large s 190 Ordered) (l : missing Still s≤74) :
     Required s := by
   apply restore (F:=normal) (by intro f i j _ _ a b;simp [normal,coord,a,b]) l
   intro y
@@ -39,7 +39,7 @@ theorem bright (h : Better s true) (p : Large s 190 Ordered) (l : missing Still 
   rw [Int.dvd_iff_emod_eq_zero] at *
   simp at k;omega
 
-theorem byteRows (h : Better s true) (l : missing Still s≤33) : Required s := by
+theorem byteRowsWide (h : Better s true) (l : missing Still s≤74) : Required s := by
   obtain ⟨a,A⟩ := calibrate h
   apply restore (F:=scaleTable a) (by intro f i j _ _ v w;simp [scaleTable,v,w]) l
   intro e
@@ -55,5 +55,9 @@ theorem byteRows (h : Better s true) (l : missing Still s≤33) : Required s := 
   · exact R k
   exact restore (F:=Readout.turn n) (by intro f i j _ _ v w;simp [Readout.turn,v,w]) k R
 
+theorem byteRows (h : Better s true) (l : missing Still s≤33) : Required s :=
+  byteRowsWide h (by omega)
+
+#print axioms byteRowsWide
 #print axioms byteRows
 end RegisterLimit.Readout.Cut

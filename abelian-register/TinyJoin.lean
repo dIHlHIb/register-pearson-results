@@ -5,7 +5,7 @@ variable {s t u v : List Row} {f g : Row} {x y a d z M w r : Int} {b c : Bool}
 variable {n m k i j Q : Nat}
 
 theorem shortJoin (h : Sharp 1024 s) (big : s.length=256)
-    (v : Large s 190 Sized) (o : missing Still s≤33) : Required s := by
+    (v : Large s 190 Sized) (o : missing Still s≤74) : Required s := by
   have q (t : List Row) : missing GoodTag t≤missing Sized t+missing Still t := by
     induction t with
     | nil => simp [missing]
@@ -14,10 +14,10 @@ theorem shortJoin (h : Sharp 1024 s) (big : s.length=256)
       split <;> split <;> split <;> first | omega | (unfold GoodTag at *;simp_all)
   have y := q s
   have := v.count
-  obtain ⟨t,u,e,a,l⟩ := crews (s:=s) (n:=70) (Large.obtainMany (by omega))
+  obtain ⟨t,u,e,a,l⟩ := crews (s:=s) (n:=50) (Large.obtainMany (by omega))
   have L := e.length_eq
   rw [List.length_append] at L
-  obtain ⟨w,r,q,g,d⟩ := extras (n:=20) (v.after e (by omega))
+  obtain ⟨w,r,q,g,d⟩ := extras (n:=43) (v.after e (by omega))
   have P : ((w++t)++r).Perm s := by
     exact ((show ((w++t)++r).Perm (r++(w++t)) from List.perm_append_comm).trans (by
       rw [←List.append_assoc];exact ((show (r++w).Perm (w++r) from List.perm_append_comm).trans q).append_right t |>.trans
@@ -36,7 +36,7 @@ theorem shortJoin (h : Sharp 1024 s) (big : s.length=256)
       simp [shear,c,d])
   have H : ∀ f∈w,Need f 2 := by
     clear P p W d q K L e l m z y
-    generalize 20=n at g
+    generalize 43=n at g
     induction g with
     | nil => simp
     | cons j _ ih =>
@@ -48,7 +48,7 @@ theorem shortJoin (h : Sharp 1024 s) (big : s.length=256)
       exact ih _ e
   have A : ∀ f∈t,Need f 2 := by
     clear P p W d q K L e l m z y
-    generalize 70=n at a
+    generalize 50=n at a
     induction a with
     | nil => simp
     | cons j _ ih =>

@@ -24,16 +24,16 @@ theorem extras (h : Large s (2*n+4) Sized) :
     exact ⟨f::g::a,b,((r.cons g).cons f).trans m,.cons p k,by simp [l];omega⟩
 
 
-theorem Full.bound (p : Full t 180) (len : t.length=180) (h : Sharp M (t++s)) (q : Delta s x d false)
-    (e : d%M=z%M) (l : -400≤ -z) (u : -z≤720) :
-    x+(if -z≤(120:Int) then -52*z else -50*z)+2≤51*(s.length:Int) := by
+theorem Full.bound (p : Full t 186) (len : t.length=186) (h : Sharp M (t++s)) (q : Delta s x d false)
+    (e : d%M=z%M) (l : -280≤ -z) (u : -z≤744) :
+    x+(if -z≤(90:Int) then -52*z else -50*z)+2≤51*(s.length:Int) := by
   obtain ⟨a,v,k⟩ := p (-z) l u
   have r := h (v.add q) (by rw [show -z+d=d-z by omega];exact congrDiff.mp e)
   rw [List.length_append,Int.natCast_add] at r
   split at * <;> omega
 
 
-theorem Full.setup (p : Full t 180) (h : Sharp 1024 (t++s)) (len : t.length=180) (k : s.length=76) :
+theorem Full.setup (p : Full t 186) (h : Sharp 1024 (t++s)) (len : t.length=186) (k : s.length=70) :
     Setup 1024 s := by
   refine ⟨by omega,by omega,?_⟩
   intro x d q
