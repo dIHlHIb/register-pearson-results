@@ -1,5 +1,7 @@
 # Sum registers, compressed Pearson matching and read-once threshold programs
 
+**Additional Pearson proofs by dIHlHIb.** AI-generated, with no human review. Run `nice -n 10 sh check_pearson_proofs.sh` with Lean 4.19.0. [PEARSON-LEAN.md](PEARSON-LEAN.md) describes the normalized jump bound, two search-cost estimates and the kernel-checked 512-word majority certificate. The other variation and search steps, asymptotic coding arguments and remaining SWITCH tables still have gaps in formal coverage. These standalone proofs are separate from the archived builds below.
+
 Three research artifacts with Lean 4 proofs, executable reference algorithms and reproducible tests. The sharp inverse theorem has a full English proof. Further mathematical notes are in English and Chinese. These results have not been peer reviewed.
 
 [Sum registers](abelian-register/README.md) · [Pearson matching](monotone-pearson/README.md) · [Threshold programs](thresholds/README.md) · [Threshold paper](thresholds/output/pdf/Thresholds.pdf)
