@@ -1,6 +1,6 @@
 # Independent modular lanes and the cost of splitting a register
 
-A lane of b bits adds modulo 2ᵇ. Different lanes have independent carries. An arbitrary input encoder may modify every lane and the decoder is an unrestricted function of the final tuple. The error is worst-case absolute error for the ordinary sum of t integers in 0,…,N.
+A lane of b bits adds modulo 2ᵇ. Different lanes have independent carries. An arbitrary input encoder may modify every lane and the decoder may be any function from the final tuple to the nonnegative integers. The error is worst-case absolute error for the ordinary sum of t integers in 0,…,N.
 
 For widths b₁,…,bⱼ put K=Σᵢ(2^bᵢ−1). Write h=⌈N/2⌉. Then
 
@@ -42,7 +42,7 @@ The complementary differences have total zero. On each row any subset of its two
 
 This proof uses two steps. With three steps an arbitrary subset can omit the middle one, so the same reasoning would require another argument.
 
-If G supports exact counting of K binary inputs, use these as slots. When t≥K, send the bit indicating x≥h in each of K rows. Multiplying the count by h leaves residuals in [0,N−h] on active rows and [0,N] elsewhere. Add a midpoint of the residual interval. For any t, another construction assigns up to N slots to each row, filling min(Nt,K) slots. A row with s slots sends the first min(x,s) ones of its unary code through the binary counter, summing the contributions locally. This leaves a residual range of at most max(0,Nt−K). Hence when D(G)≤K+1 we obtain the stated equalities.
+If G supports exact counting of K binary inputs, use these as slots. When t≥K, send the bit indicating x≥h in each of K rows. Multiplying the count by h leaves residuals in [0,N−h] on active rows and [0,N] elsewhere. Add the midpoint of the residual interval rounded down to an integer. For any t, another construction assigns up to N slots to each row, filling min(Nt,K) slots. A row with s slots sends the first min(x,s) ones of its unary code through the binary counter, summing the contributions locally. This leaves a residual range of at most max(0,Nt−K). Hence when D(G)≤K+1 we obtain the stated equalities.
 
 For the arbitrary-group budget, D(G)≤|G| by distinct partial sums and a cyclic counter attains K=M−1. For a noncyclic group a zero-sum-free sequence of length greater than |G|/2 would lie on a single progression by [Lev's theorem](https://arxiv.org/abs/2110.01081). Its generator would have order greater than half the group size, impossible here. The proof is included in [Lean](MixedFree.lean). For even k the group Cₖ × C₂ is noncyclic and counts k−1 and 1 bits separately.
 
@@ -81,6 +81,6 @@ For larger alphabets with K>t, use a main cyclic lane of size E and a secondary 
 
     c<2u,        (u−1)r+c(t−r)<E.
 
-Then the main sum never wraps. Add u times the flag count, multiply by g, and add the midpoint of a residual interval of length t·max(g−1,N−cg). The [formal proof](FlagLift.lean) allows any secondary exact bit counter. [Local arithmetic](FlagRows.lean)
+Then the main sum never wraps. Add u times the flag count, multiply by g, and add the midpoint of a residual interval of length t·max(g−1,N−cg), rounded down to an integer. The [formal proof](FlagLift.lean) allows any secondary exact bit counter. [Local arithmetic](FlagRows.lean)
 
 For 10+1 bits choose r=1, g=52, c=4 and u=3. The main count is at most 1022 and each residual is at most 51. This gives error 6,528 versus 6,552 from ignoring the small lane. [Mixing caps](WeightMixed.lean) improves this to 6,527, which is [optimal even under arbitrary decoding](DYADIC.md). The [gain-52 construction](SPLIT-HARDWARE.md) reaches the same error with fewer input bits.
